@@ -2,13 +2,13 @@
 export type ApiErrorKind = "http" | "network" | "invalid_body";
 
 const FALLBACK_CODE_BY_STATUS: Record<number, string> = {
-  401: "unauthorized",
+  401: "unauthenticated",
   403: "forbidden",
   404: "not_found",
   409: "conflict",
-  413: "payload_too_large",
+  413: "file_too_large",
   415: "unsupported_media_type",
-  422: "validation_error",
+  422: "invalid_input",
   429: "rate_limited",
   503: "service_unavailable",
   504: "deadline_exceeded",

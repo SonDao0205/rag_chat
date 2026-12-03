@@ -17,13 +17,13 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 logger = logging.getLogger(__name__)
 
 STATUS_CODES = {
-    401: "unauthorized",
+    401: "unauthenticated",
     403: "forbidden",
     404: "not_found",
     409: "conflict",
-    413: "payload_too_large",
+    413: "file_too_large",
     415: "unsupported_media_type",
-    422: "validation_error",
+    422: "invalid_input",
     429: "rate_limited",
     503: "service_unavailable",
     504: "deadline_exceeded",
@@ -81,7 +81,7 @@ def register_error_handlers(app: FastAPI) -> None:
     async def handle_validation_error(
         request: Request, exc: RequestValidationError
     ) -> JSONResponse:
-        return _error_response(request, 422, "validation_error", "Dữ liệu đầu vào không hợp lệ.")
+        return _error_response(request, 422, "invalid_input", "Dữ liệu đầu vào không hợp lệ.")
 
     @app.exception_handler(Exception)
     async def handle_unexpected_error(request: Request, exc: Exception) -> JSONResponse:

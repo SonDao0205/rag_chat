@@ -1,15 +1,10 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { request } from "../api/client";
 import { ApiError } from "../api/errors";
-import { getContract, loadExample, loadFixture, registerContract } from "../testing/contracts";
+import { getContract, loadExample, loadFixture } from "../testing/contracts";
 import { mockFetchWithFixtures, type MockFetch } from "../testing/mockFetch";
-import tempLoginFixture from "../testing/__fixtures__/auth.login.json";
-import tempPlannerFixture from "../testing/__fixtures__/planner.draft.json";
-import type { Contract } from "../testing/contracts";
 
-// Fixture giả tạm trong frontend; người ghép thay bằng fixture thật từ contracts/.
-registerContract(tempLoginFixture as Contract);
-registerContract(tempPlannerFixture as Contract);
+// Fixture lấy từ contracts/ ở gốc repo (P0-C) qua alias @contracts.
 
 let mock: MockFetch | null = null;
 
@@ -22,17 +17,20 @@ describe("nạp fixture hợp đồng", () => {
   it("loadFixture lấy response theo contract và name", () => {
     const fixture = loadFixture("auth.login", "success");
     expect(fixture.status).toBe(200);
-    expect(fixture.body).toMatchObject({ role: "user" });
+    expect(fixture.body).toMatchObject({ role: "user", token_type: "Bearer" });
   });
 
   it("loadExample lấy giá trị từ hợp đồng internal", () => {
-    expect(loadExample("chat.planner", "simple_plan")).toMatchObject({ top_k: 5 });
+    expect(loadExample("chat.internal.planner_output", "multi_intent_plan")).toMatchObject({
+      classification: "multi_intent",
+      plan_valid: true,
+    });
   });
 
   it("báo lỗi khi thiếu contract hoặc name", () => {
     expect(() => getContract("auth.khong-co")).toThrow("Không tìm thấy hợp đồng");
     expect(() => loadFixture("auth.login", "khong-co")).toThrow("không có response");
-    expect(() => loadFixture("chat.planner", "simple_plan")).toThrow("internal");
+    expect(() => loadFixture("chat.internal.planner_output", "multi_intent_plan")).toThrow("internal");
     expect(() => loadExample("auth.login", "success")).toThrow("http");
   });
 });
@@ -42,11 +40,11 @@ describe("mock fetch dùng fixture", () => {
     mock = mockFetchWithFixtures({
       "POST /auth/login": { contract: "auth.login", name: "success" },
     });
-    const result = await request<{ token: string }>("/auth/login", {
+    const result = await request<{ access_token: string }>("/auth/login", {
       method: "POST",
-      body: { username: "sv001", password: "mat-khau-gia" },
+      body: { username: "sv_example_01", password: "MatKhauMau#01" },
     });
-    expect(result.token).toBe("jwt-gia");
+    expect(result.access_token).toBe("<jwt>");
     expect(mock.calls[0]?.url).toBe("http://localhost:8000/auth/login");
   });
 
@@ -61,8 +59,9 @@ describe("mock fetch dùng fixture", () => {
       expect(error).toBeInstanceOf(ApiError);
       const apiError = error as ApiError;
       expect(apiError.status).toBe(429);
-      expect(apiError.retryAfterSeconds).toBe(30);
-      expect(apiError.request_id).toBe("req_fx_429");
+      expect(apiError.code).toBe("rate_limited");
+      expect(apiError.retryAfterSeconds).toBe(60);
+      expect(apiError.request_id).toBe("req_example");
     }
   });
 

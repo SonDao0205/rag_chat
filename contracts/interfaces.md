@@ -141,4 +141,3 @@ Các mục dưới đây là tên trường hoặc hành vi tài liệu chưa qu
 - P2-E chốt cách mã hóa mảng trong multipart và danh mục mã lỗi tác vụ trước khi P2-G làm giao diện.
 - P3-G chốt cấu trúc `location` của trích dẫn và tập giá trị `rating` trước khi P3-H làm giao diện.
 - Các hợp đồng đang `draft`. Sau khi người dùng duyệt qua PR, đổi `status` thành `approved` và ghi version vào nhật ký kế hoạch.
-

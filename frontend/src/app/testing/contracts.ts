@@ -20,7 +20,7 @@ export interface HttpContract {
   kind: "http";
   version: string;
   status: string;
-  source: string;
+  source: string[];
   request?: unknown;
   responses: ContractResponse[];
 }
@@ -30,7 +30,7 @@ export interface InternalContract {
   kind: "internal";
   version: string;
   status: string;
-  source: string;
+  source: string[];
   examples: ContractExample[];
 }
 

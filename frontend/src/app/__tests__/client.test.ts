@@ -115,13 +115,13 @@ describe("chuẩn hóa lỗi thành ApiError", () => {
 
   it("phân biệt các mã 401 403 404 409 413 415 422 khi body thiếu code", async () => {
     const expected: Array<[number, string]> = [
-      [401, "unauthorized"],
+      [401, "unauthenticated"],
       [403, "forbidden"],
       [404, "not_found"],
       [409, "conflict"],
-      [413, "payload_too_large"],
+      [413, "file_too_large"],
       [415, "unsupported_media_type"],
-      [422, "validation_error"],
+      [422, "invalid_input"],
     ];
     for (const [status, code] of expected) {
       vi.unstubAllGlobals();

@@ -78,4 +78,4 @@ def test_validation_error_shape(tmp_path: Path) -> None:
     assert response.status_code == 422
     body = response.json()
     assert set(body) == {"code", "message", "request_id"}
-    assert body["code"] == "validation_error"
+    assert body["code"] == "invalid_input"
