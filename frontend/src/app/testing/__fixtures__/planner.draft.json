@@ -1,0 +1,13 @@
+{
+  "contract": "chat.planner",
+  "kind": "internal",
+  "version": "0.0.0-temp",
+  "status": "draft",
+  "source": "frontend/src/app/testing/__fixtures__ (fixture giả tạm, người ghép thay bằng fixture thật của P0-C)",
+  "examples": [
+    {
+      "name": "simple_plan",
+      "value": { "queries": ["Điều kiện tốt nghiệp"], "top_k": 5 }
+    }
+  ]
+}

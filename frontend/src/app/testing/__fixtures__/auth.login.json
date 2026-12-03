@@ -1,0 +1,44 @@
+{
+  "contract": "auth.login",
+  "kind": "http",
+  "version": "0.0.0-temp",
+  "status": "draft",
+  "source": "frontend/src/app/testing/__fixtures__ (fixture giả tạm, người ghép thay bằng contracts/auth/login.json của P0-C)",
+  "request": {
+    "method": "POST",
+    "path": "/auth/login",
+    "body": { "username": "sv001", "password": "mat-khau-gia" }
+  },
+  "responses": [
+    {
+      "name": "success",
+      "status": 200,
+      "headers": { "Content-Type": "application/json" },
+      "body": {
+        "token": "jwt-gia",
+        "role": "user",
+        "read_groups": ["student"]
+      }
+    },
+    {
+      "name": "invalid_credentials",
+      "status": 401,
+      "headers": { "Content-Type": "application/json" },
+      "body": {
+        "code": "invalid_credentials",
+        "message": "Thông tin đăng nhập không hợp lệ.",
+        "request_id": "req_fx_401"
+      }
+    },
+    {
+      "name": "rate_limited",
+      "status": 429,
+      "headers": { "Content-Type": "application/json", "Retry-After": "30" },
+      "body": {
+        "code": "rate_limited",
+        "message": "Vượt giới hạn đăng nhập.",
+        "request_id": "req_fx_429"
+      }
+    }
+  ]
+}

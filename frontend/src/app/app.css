@@ -1,0 +1,72 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #1c2430;
+  background: #f5f7fa;
+}
+
+.login-layout {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-layout main {
+  width: min(24rem, 90vw);
+  padding: 2rem;
+  background: #fff;
+  border: 1px solid #d9e0e8;
+  border-radius: 8px;
+}
+
+.admin-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 14rem 1fr;
+}
+
+.admin-layout aside {
+  padding: 1rem;
+  background: #16202c;
+}
+
+.admin-layout aside nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.admin-layout aside a {
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  color: #cfd8e3;
+  text-decoration: none;
+}
+
+.admin-layout aside a.active {
+  background: #2b3b4e;
+  color: #fff;
+}
+
+.admin-layout main,
+.chat-layout main {
+  padding: 1.5rem;
+}
+
+.chat-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-layout header {
+  padding: 0.75rem 1.5rem;
+  background: #fff;
+  border-bottom: 1px solid #d9e0e8;
+  font-weight: 600;
+}
