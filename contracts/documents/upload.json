@@ -1,0 +1,182 @@
+{
+  "contract": "documents.upload",
+  "kind": "http",
+  "version": "0.1.0",
+  "status": "draft",
+  "source": [
+    "docs/API.md#thao-tác-và-quyền",
+    "docs/API.md#lỗi-http-dự-kiến",
+    "docs/DATABASE.md#4-công-bố-và-gỡ-phiên-bản",
+    "docs/SECURITY.md#2-tệp-tải-lên"
+  ],
+  "request": {
+    "method": "POST",
+    "path": "/documents",
+    "headers": {
+      "Authorization": "Bearer <token>"
+    },
+    "body": null,
+    "content_type": "multipart/form-data",
+    "parts": [
+      {
+        "name": "file",
+        "type": "file",
+        "filename": "quy-che-dao-tao-mau.pdf",
+        "media_type": "application/pdf"
+      },
+      {
+        "name": "doc_id",
+        "type": "text",
+        "value": "doc_example_01"
+      },
+      {
+        "name": "version",
+        "type": "text",
+        "value": "2026.1"
+      },
+      {
+        "name": "title",
+        "type": "text",
+        "value": "Quy chế đào tạo mẫu"
+      },
+      {
+        "name": "issuer",
+        "type": "text",
+        "value": "Học viện mẫu"
+      },
+      {
+        "name": "cohorts",
+        "type": "text",
+        "value": "[]"
+      },
+      {
+        "name": "read_groups",
+        "type": "text",
+        "value": "[\"student\"]"
+      },
+      {
+        "name": "effective_date",
+        "type": "text",
+        "value": "2026-09-01"
+      },
+      {
+        "name": "expires_on",
+        "type": "text",
+        "value": "2027-08-31"
+      },
+      {
+        "name": "source_note",
+        "type": "text",
+        "value": "Nguồn mẫu dùng cho kiểm thử, không phải văn bản chính thức."
+      }
+    ]
+  },
+  "responses": [
+    {
+      "name": "accepted",
+      "status": 202,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "job_id": "job_example_01",
+        "status": "processing",
+        "doc_id": "doc_example_01",
+        "version": "2026.1"
+      }
+    },
+    {
+      "name": "already_ready",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "job_id": "job_example_01",
+        "status": "ready",
+        "doc_id": "doc_example_01",
+        "version": "2026.1",
+        "version_id": "ver_example_01",
+        "effective_date": "2026-09-01",
+        "expires_on": "2027-08-31",
+        "cohorts": [],
+        "read_groups": [
+          "student"
+        ],
+        "file_url": "/uploads/quy-che-dao-tao-mau.pdf"
+      }
+    },
+    {
+      "name": "version_conflict",
+      "status": 409,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "version_conflict",
+        "message": "Phiên bản đã tồn tại với nội dung tệp khác.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "file_too_large",
+      "status": 413,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "file_too_large",
+        "message": "Tệp vượt giới hạn 20 MB.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "unsupported_media_type",
+      "status": 415,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "unsupported_media_type",
+        "message": "Chỉ chấp nhận PDF có lớp văn bản, DOCX hoặc TXT.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "invalid_input",
+      "status": 422,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "invalid_input",
+        "message": "Tệp hỏng, không trích xuất được văn bản hoặc metadata không hợp lệ.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "unauthenticated",
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "unauthenticated",
+        "message": "Phiên đăng nhập không hợp lệ.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "forbidden",
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "forbidden",
+        "message": "Tài khoản không có quyền quản trị.",
+        "request_id": "req_example"
+      }
+    }
+  ]
+}

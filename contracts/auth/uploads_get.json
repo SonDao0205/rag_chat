@@ -1,0 +1,60 @@
+{
+  "contract": "auth.uploads_get",
+  "kind": "http",
+  "version": "0.1.0",
+  "status": "draft",
+  "source": [
+    "docs/API.md#thao-tác-và-quyền",
+    "docs/SECURITY.md#2-tệp-tải-lên",
+    "docs/DATABASE.md#3-siêu-dữ-liệu-và-trích-dẫn"
+  ],
+  "request": {
+    "method": "GET",
+    "path": "/uploads/{path}",
+    "headers": {
+      "Cookie": "uploads_session=<token>"
+    },
+    "body": null
+  },
+  "responses": [
+    {
+      "name": "file_content",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/pdf",
+        "Content-Disposition": "inline",
+        "Cache-Control": "private, no-store",
+        "Accept-Ranges": "bytes"
+      },
+      "body": {
+        "type": "binary",
+        "media_type": "application/pdf",
+        "description": "Nội dung tệp PDF đã duyệt, ví dụ quy-che-dao-tao-mau.pdf."
+      }
+    },
+    {
+      "name": "unauthenticated",
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "unauthenticated",
+        "message": "Phiên đăng nhập không hợp lệ.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "not_found",
+      "status": 404,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "not_found",
+        "message": "Tệp không tồn tại hoặc tài khoản không có quyền đọc.",
+        "request_id": "req_example"
+      }
+    }
+  ]
+}

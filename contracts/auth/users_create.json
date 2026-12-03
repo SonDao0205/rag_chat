@@ -1,0 +1,98 @@
+{
+  "contract": "auth.users_create",
+  "kind": "http",
+  "version": "0.1.0",
+  "status": "draft",
+  "source": [
+    "docs/API.md#thao-tác-và-quyền",
+    "docs/SECURITY.md#1-xác-thực-và-phân-quyền",
+    "docs/REQUIREMENTS.md#7-tài-khoản-và-vận-hành"
+  ],
+  "request": {
+    "method": "POST",
+    "path": "/users",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer <token>"
+    },
+    "body": {
+      "username": "sv_example_02",
+      "full_name": "Trần Thị Mẫu",
+      "role": "user",
+      "read_groups": [
+        "student"
+      ],
+      "cohort": "K2023"
+    }
+  },
+  "responses": [
+    {
+      "name": "created",
+      "status": 201,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "user": {
+          "user_id": "usr_example_02",
+          "username": "sv_example_02",
+          "full_name": "Trần Thị Mẫu",
+          "role": "user",
+          "read_groups": [
+            "student"
+          ],
+          "cohort": "K2023",
+          "status": "active"
+        }
+      }
+    },
+    {
+      "name": "username_exists",
+      "status": 409,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "username_exists",
+        "message": "Định danh đăng nhập đã được sử dụng.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "invalid_input",
+      "status": 422,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "invalid_input",
+        "message": "Hồ sơ tài khoản thiếu hoặc sai trường bắt buộc.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "unauthenticated",
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "unauthenticated",
+        "message": "Phiên đăng nhập không hợp lệ.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "forbidden",
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "forbidden",
+        "message": "Tài khoản không có quyền quản trị.",
+        "request_id": "req_example"
+      }
+    }
+  ]
+}

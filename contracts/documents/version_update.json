@@ -1,0 +1,112 @@
+{
+  "contract": "documents.version_update",
+  "kind": "http",
+  "version": "0.1.0",
+  "status": "draft",
+  "source": [
+    "docs/API.md#thao-tác-và-quyền",
+    "docs/DATABASE.md#3-siêu-dữ-liệu-và-trích-dẫn",
+    "docs/DATABASE.md#4-công-bố-và-gỡ-phiên-bản"
+  ],
+  "request": {
+    "method": "PATCH",
+    "path": "/documents/{doc_id}/versions/{version}",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer <token>"
+    },
+    "body": {
+      "title": "Quy chế đào tạo mẫu (bản chỉnh sửa metadata)",
+      "cohorts": [
+        "K2022",
+        "K2023"
+      ],
+      "effective_date": "2026-10-01",
+      "expires_on": "2027-09-30"
+    }
+  },
+  "responses": [
+    {
+      "name": "updated",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "doc_id": "doc_example_01",
+        "version": "2026.1",
+        "version_id": "ver_example_01",
+        "title": "Quy chế đào tạo mẫu (bản chỉnh sửa metadata)",
+        "cohorts": [
+          "K2022",
+          "K2023"
+        ],
+        "effective_date": "2026-10-01",
+        "expires_on": "2027-09-30",
+        "file_hash": "sha256:9f2c1c7d8c0e4a1b3d5e7f9a0b2c4d6e8f0a1c3e5d7f9b1a2c4e6f8a0b1c3d5e",
+        "file_url": "/uploads/quy-che-dao-tao-mau.pdf",
+        "updated_at": "2026-12-03T03:20:00Z"
+      }
+    },
+    {
+      "name": "not_found",
+      "status": 404,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "not_found",
+        "message": "Không tìm thấy phiên bản tài liệu.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "effective_date_conflict",
+      "status": 409,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "effective_date_conflict",
+        "message": "Trong cùng phạm vi khóa đã có bản khác bắt đầu cùng ngày.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "invalid_input",
+      "status": 422,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "invalid_input",
+        "message": "expires_on phải sau effective_date.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "unauthenticated",
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "unauthenticated",
+        "message": "Phiên đăng nhập không hợp lệ.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "forbidden",
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "forbidden",
+        "message": "Tài khoản không có quyền quản trị.",
+        "request_id": "req_example"
+      }
+    }
+  ]
+}

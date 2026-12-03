@@ -1,0 +1,79 @@
+{
+  "contract": "chat.feedback",
+  "kind": "http",
+  "version": "0.1.0",
+  "status": "draft",
+  "source": [
+    "docs/API.md#thao-tác-và-quyền",
+    "docs/SECURITY.md#4-bí-mật-và-nhật-ký",
+    "docs/REQUIREMENTS.md#4-giao-diện"
+  ],
+  "request": {
+    "method": "PUT",
+    "path": "/chat/answers/{answer_id}/feedback",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer <token>"
+    },
+    "body": {
+      "rating": "helpful",
+      "reason": "Câu trả lời đúng quy chế đang áp dụng."
+    }
+  },
+  "responses": [
+    {
+      "name": "saved",
+      "status": 204,
+      "headers": {},
+      "body": null
+    },
+    {
+      "name": "answer_not_found",
+      "status": 404,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "not_found",
+        "message": "Không tìm thấy câu trả lời thuộc tài khoản này.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "invalid_input",
+      "status": 422,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "invalid_input",
+        "message": "rating không hợp lệ.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "unauthenticated",
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "unauthenticated",
+        "message": "Phiên đăng nhập không hợp lệ.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "forbidden",
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "forbidden",
+        "message": "Chỉ người nhận câu trả lời được gửi đánh giá.",
+        "request_id": "req_example"
+      }
+    }
+  ]
+}

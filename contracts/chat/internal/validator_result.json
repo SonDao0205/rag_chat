@@ -1,0 +1,106 @@
+{
+  "contract": "chat.internal.validator_result",
+  "kind": "internal",
+  "version": "0.1.0",
+  "status": "draft",
+  "source": [
+    "docs/WORKFLOW.md#2-luồng-hỏi-đáp-trực-tuyến",
+    "docs/REQUIREMENTS.md#3-kiểm-chứng-và-trích-dẫn",
+    "docs/WORKFLOW.md#3-lỗi-phụ-thuộc-và-fallback"
+  ],
+  "producer": "chat.verification",
+  "consumers": [
+    "chat.service",
+    "chat.feedback"
+  ],
+  "examples": [
+    {
+      "name": "accepted",
+      "value": {
+        "draft_id": "draft_example_01",
+        "verdict": "accepted",
+        "claims": [
+          {
+            "claim_id": "claim_example_01",
+            "supported": true,
+            "citation_ids": [
+              "cit_example_01"
+            ],
+            "chunk_ids": [
+              "chk_example_01"
+            ]
+          },
+          {
+            "claim_id": "claim_example_02",
+            "supported": true,
+            "citation_ids": [
+              "cit_example_02"
+            ],
+            "chunk_ids": [
+              "chk_example_02"
+            ]
+          }
+        ],
+        "score": 0.94,
+        "threshold": 0.8
+      }
+    },
+    {
+      "name": "rejected_missing_evidence",
+      "value": {
+        "draft_id": "draft_example_02",
+        "verdict": "rejected",
+        "reason": "missing_evidence",
+        "claims": [
+          {
+            "claim_id": "claim_example_03",
+            "supported": false,
+            "citation_ids": [
+              "cit_example_03"
+            ],
+            "chunk_ids": [
+              "chk_example_03"
+            ],
+            "reason": "Đoạn nguồn không nêu mức học phí này."
+          }
+        ],
+        "score": 0.41,
+        "threshold": 0.8
+      }
+    },
+    {
+      "name": "rejected_wrong_version",
+      "value": {
+        "draft_id": "draft_example_03",
+        "verdict": "rejected",
+        "reason": "wrong_version",
+        "claims": [
+          {
+            "claim_id": "claim_example_04",
+            "supported": false,
+            "citation_ids": [
+              "cit_example_04"
+            ],
+            "chunk_ids": [
+              "chk_example_04"
+            ],
+            "reason": "Trích dẫn trỏ tới phiên bản đã hết hiệu lực."
+          }
+        ],
+        "score": 0.33,
+        "threshold": 0.8
+      }
+    },
+    {
+      "name": "technical_error",
+      "value": {
+        "draft_id": "draft_example_01",
+        "verdict": "error",
+        "reason": "validator_unavailable",
+        "claims": [],
+        "score": null,
+        "threshold": 0.8
+      }
+    }
+  ]
+}

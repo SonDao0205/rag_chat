@@ -1,0 +1,107 @@
+{
+  "contract": "documents.list",
+  "kind": "http",
+  "version": "0.1.0",
+  "status": "draft",
+  "source": [
+    "docs/API.md#thao-tác-và-quyền",
+    "docs/DATABASE.md#3-siêu-dữ-liệu-và-trích-dẫn"
+  ],
+  "request": {
+    "method": "GET",
+    "path": "/documents",
+    "headers": {
+      "Authorization": "Bearer <token>"
+    },
+    "body": null
+  },
+  "responses": [
+    {
+      "name": "success",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "items": [
+          {
+            "doc_id": "doc_example_01",
+            "title": "Quy chế đào tạo mẫu",
+            "issuer": "Học viện mẫu",
+            "read_groups": [
+              "student"
+            ],
+            "status": "published",
+            "removed": false,
+            "current_version": {
+              "version": "2026.1",
+              "version_id": "ver_example_01",
+              "effective_date": "2026-09-01",
+              "expires_on": "2027-08-31",
+              "cohorts": [],
+              "retrievable": true,
+              "file_url": "/uploads/quy-che-dao-tao-mau.pdf"
+            },
+            "latest_job": {
+              "job_id": "job_example_01",
+              "status": "ready"
+            },
+            "updated_at": "2026-12-03T02:01:12Z"
+          },
+          {
+            "doc_id": "doc_example_02",
+            "title": "Quy chế nội bộ dành cho cán bộ",
+            "issuer": "Học viện mẫu",
+            "read_groups": [
+              "staff"
+            ],
+            "status": "published",
+            "removed": false,
+            "current_version": {
+              "version": "2025.2",
+              "version_id": "ver_example_02",
+              "effective_date": "2025-06-01",
+              "expires_on": null,
+              "cohorts": [
+                "K2022",
+                "K2023"
+              ],
+              "retrievable": true,
+              "file_url": "/uploads/quy-che-noi-bo-mau.pdf"
+            },
+            "latest_job": {
+              "job_id": "job_example_02",
+              "status": "failed"
+            },
+            "updated_at": "2026-11-20T08:30:00Z"
+          }
+        ],
+        "total": 2
+      }
+    },
+    {
+      "name": "unauthenticated",
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "unauthenticated",
+        "message": "Phiên đăng nhập không hợp lệ.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "forbidden",
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "forbidden",
+        "message": "Tài khoản không có quyền quản trị.",
+        "request_id": "req_example"
+      }
+    }
+  ]
+}

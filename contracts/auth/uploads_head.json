@@ -1,0 +1,56 @@
+{
+  "contract": "auth.uploads_head",
+  "kind": "http",
+  "version": "0.1.0",
+  "status": "draft",
+  "source": [
+    "docs/API.md#thao-tác-và-quyền",
+    "docs/SECURITY.md#2-tệp-tải-lên"
+  ],
+  "request": {
+    "method": "HEAD",
+    "path": "/uploads/{path}",
+    "headers": {
+      "Cookie": "uploads_session=<token>"
+    },
+    "body": null
+  },
+  "responses": [
+    {
+      "name": "file_metadata",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/pdf",
+        "Content-Disposition": "inline",
+        "Cache-Control": "private, no-store",
+        "Accept-Ranges": "bytes",
+        "Content-Length": "184320"
+      },
+      "body": null
+    },
+    {
+      "name": "unauthenticated",
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "unauthenticated",
+        "message": "Phiên đăng nhập không hợp lệ.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "not_found",
+      "status": 404,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "not_found",
+        "message": "Tệp không tồn tại hoặc tài khoản không có quyền đọc.",
+        "request_id": "req_example"
+      }
+    }
+  ]
+}

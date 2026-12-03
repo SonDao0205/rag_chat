@@ -1,0 +1,108 @@
+{
+  "contract": "documents.job_status",
+  "kind": "http",
+  "version": "0.1.0",
+  "status": "draft",
+  "source": [
+    "docs/API.md#thao-tác-và-quyền",
+    "docs/DATABASE.md#3-siêu-dữ-liệu-và-trích-dẫn",
+    "docs/DATABASE.md#4-công-bố-và-gỡ-phiên-bản",
+    "docs/WORKFLOW.md#1-luồng-nạp-tài-liệu"
+  ],
+  "request": {
+    "method": "GET",
+    "path": "/documents/jobs/{job_id}",
+    "headers": {
+      "Authorization": "Bearer <token>"
+    },
+    "body": null
+  },
+  "responses": [
+    {
+      "name": "processing",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "job_id": "job_example_01",
+        "status": "processing",
+        "doc_id": "doc_example_01",
+        "version": "2026.1",
+        "requested_at": "2026-12-03T02:00:00Z"
+      }
+    },
+    {
+      "name": "ready",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "job_id": "job_example_01",
+        "status": "ready",
+        "doc_id": "doc_example_01",
+        "version": "2026.1",
+        "version_id": "ver_example_01",
+        "chunk_count": 24,
+        "requested_at": "2026-12-03T02:00:00Z",
+        "finished_at": "2026-12-03T02:01:12Z"
+      }
+    },
+    {
+      "name": "failed",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "job_id": "job_example_01",
+        "status": "failed",
+        "doc_id": "doc_example_01",
+        "version": "2026.1",
+        "error": {
+          "code": "no_extractable_text",
+          "message": "Tệp không có văn bản đọc được."
+        },
+        "requested_at": "2026-12-03T02:00:00Z",
+        "finished_at": "2026-12-03T02:00:34Z"
+      }
+    },
+    {
+      "name": "not_found",
+      "status": 404,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "not_found",
+        "message": "Không tìm thấy tác vụ nạp.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "unauthenticated",
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "unauthenticated",
+        "message": "Phiên đăng nhập không hợp lệ.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "forbidden",
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "forbidden",
+        "message": "Tài khoản không có quyền quản trị.",
+        "request_id": "req_example"
+      }
+    }
+  ]
+}

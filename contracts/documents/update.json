@@ -1,0 +1,92 @@
+{
+  "contract": "documents.update",
+  "kind": "http",
+  "version": "0.1.0",
+  "status": "draft",
+  "source": [
+    "docs/API.md#thao-tác-và-quyền",
+    "docs/DATABASE.md#3-siêu-dữ-liệu-và-trích-dẫn",
+    "docs/SECURITY.md#1-xác-thực-và-phân-quyền"
+  ],
+  "request": {
+    "method": "PATCH",
+    "path": "/documents/{doc_id}",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer <token>"
+    },
+    "body": {
+      "read_groups": [
+        "student",
+        "staff"
+      ]
+    }
+  },
+  "responses": [
+    {
+      "name": "updated",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "doc_id": "doc_example_01",
+        "title": "Quy chế đào tạo mẫu",
+        "read_groups": [
+          "student",
+          "staff"
+        ],
+        "removed": false,
+        "updated_at": "2026-12-03T03:10:00Z"
+      }
+    },
+    {
+      "name": "not_found",
+      "status": 404,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "not_found",
+        "message": "Không tìm thấy tài liệu.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "invalid_input",
+      "status": 422,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "invalid_input",
+        "message": "Danh sách nhóm được đọc rỗng hoặc chứa nhóm không hợp lệ.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "unauthenticated",
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "unauthenticated",
+        "message": "Phiên đăng nhập không hợp lệ.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "forbidden",
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "forbidden",
+        "message": "Tài khoản không có quyền quản trị.",
+        "request_id": "req_example"
+      }
+    }
+  ]
+}
