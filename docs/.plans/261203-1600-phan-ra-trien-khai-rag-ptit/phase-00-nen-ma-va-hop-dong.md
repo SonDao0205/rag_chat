@@ -26,27 +26,27 @@ P2-A có thể chuẩn bị nguồn và P4-A có thể chuẩn bị cấu trúc 
 
 ### P0-A · Backend nền
 
-- [ ] **P0-A.1** Khởi tạo điểm vào FastAPI và cấu hình một worker Uvicorn. Thiết lập điểm khởi tạo tài nguyên chung và thread pool có giới hạn.
-- [ ] **P0-A.2** Tạo cấu hình mẫu cho PostgreSQL, ChromaDB, URL mô hình, thư mục tạm và `uploads/`. Kiểm tra cấu hình khi khởi động và giữ bí mật ngoài repo.
-- [ ] **P0-A.3** Tạo cơ chế migration nền và cơ chế đăng ký module. Bàn giao cách truyền kết nối, chủ thể đăng nhập và deadline qua ngữ cảnh request.
+- [x] **P0-A.1** Khởi tạo điểm vào FastAPI và cấu hình một worker Uvicorn. Thiết lập điểm khởi tạo tài nguyên chung và thread pool có giới hạn.
+- [x] **P0-A.2** Tạo cấu hình mẫu cho PostgreSQL, ChromaDB, URL mô hình, thư mục tạm và `uploads/`. Kiểm tra cấu hình khi khởi động và giữ bí mật ngoài repo.
+- [x] **P0-A.3** Tạo cơ chế migration nền và cơ chế đăng ký module. Bàn giao cách truyền kết nối, chủ thể đăng nhập và deadline qua ngữ cảnh request.
 
 ### P0-B · Frontend nền
 
-- [ ] **P0-B.1** Khởi tạo ứng dụng React, entry point và bố cục khung cho đăng nhập, quản trị và hỏi đáp.
-- [ ] **P0-B.2** Tạo client gọi API và chuẩn hóa lỗi chung ở tầng giao tiếp. Ghép cấu hình origin cho cả request và URL tệp, theo bố trí cùng site.
-- [ ] **P0-B.3** Bàn giao điểm đăng ký tính năng và cách nạp fixture hợp đồng để các màn hình kiểm thử độc lập.
+- [x] **P0-B.1** Khởi tạo ứng dụng React, entry point và bố cục khung cho đăng nhập, quản trị và hỏi đáp.
+- [x] **P0-B.2** Tạo client gọi API và chuẩn hóa lỗi chung ở tầng giao tiếp. Ghép cấu hình origin cho cả request và URL tệp, theo bố trí cùng site.
+- [x] **P0-B.3** Bàn giao điểm đăng ký tính năng và cách nạp fixture hợp đồng để các màn hình kiểm thử độc lập.
 
 ### P0-C · Hợp đồng dùng chung
 
-- [ ] **P0-C.1** Soạn ví dụ request, response và lỗi cho đăng nhập, phiên mở tệp, quản lý người dùng và đặt lại mật khẩu.
-- [ ] **P0-C.2** Soạn mẫu multipart, trạng thái tác vụ nạp, metadata hiệu lực, nguồn hạn chế nhóm và đường dẫn tệp.
-- [ ] **P0-C.3** Soạn ví dụ cho chat và feedback, biên trao đổi chunk, truy xuất, Planner, bản nháp Generator và kết quả Validator. Ghi phiên bản mỗi hợp đồng đã duyệt để các worker dùng cùng fixture.
+- [x] **P0-C.1** Soạn ví dụ request, response và lỗi cho đăng nhập, phiên mở tệp, quản lý người dùng và đặt lại mật khẩu.
+- [x] **P0-C.2** Soạn mẫu multipart, trạng thái tác vụ nạp, metadata hiệu lực, nguồn hạn chế nhóm và đường dẫn tệp.
+- [x] **P0-C.3** Soạn ví dụ cho chat và feedback, biên trao đổi chunk, truy xuất, Planner, bản nháp Generator và kết quả Validator. Ghi phiên bản mỗi hợp đồng đã duyệt để các worker dùng cùng fixture.
 
 ### P0-D · Lệnh kiểm tra và ghép nền
 
-- [ ] **P0-D.1** Tạo `scripts/verify.sh`, ánh xạ đích `foundation` và `all` sang các bước lint, kiểm tra kiểu, test và build của bộ công cụ đã duyệt. Bàn giao cách đăng ký đích `auth`, `documents`, `chat`, `delivery`.
-- [ ] **P0-D.2** Ghép backend và frontend thành nền chạy local. Ghi lệnh khởi động và cách chuẩn bị môi trường thử. Nếu nhóm chọn Docker, ghi lưu trữ bền vững theo yêu cầu repo.
-- [ ] **P0-D.3** Kiểm tra fixture chung và ghi quy trình nhận bản bàn giao theo mã nhóm. Phát hành nền và các phần hợp đồng đã duyệt cho phase sau.
+- [x] **P0-D.1** Tạo `scripts/verify.sh`, ánh xạ đích `foundation` và `all` sang các bước lint, kiểm tra kiểu, test và build của bộ công cụ đã duyệt. Bàn giao cách đăng ký đích `auth`, `documents`, `chat`, `delivery`.
+- [x] **P0-D.2** Ghép backend và frontend thành nền chạy local. Ghi lệnh khởi động và cách chuẩn bị môi trường thử. Nếu nhóm chọn Docker, ghi lưu trữ bền vững theo yêu cầu repo.
+- [x] **P0-D.3** Kiểm tra fixture chung và ghi quy trình nhận bản bàn giao theo mã nhóm. Phát hành nền và các phần hợp đồng đã duyệt cho phase sau.
 
 ## Tiêu chí nghiệm thu
 

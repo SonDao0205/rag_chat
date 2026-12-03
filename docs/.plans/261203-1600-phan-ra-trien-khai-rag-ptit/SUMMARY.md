@@ -42,6 +42,16 @@ Phát hành từng hợp đồng đủ dùng cho nhóm liên quan ngay khi đã 
 - [ ] Các nhóm bàn giao và tích hợp theo điều kiện từng phase.
 - [ ] Chạy kiểm tra cuối và ghi kết quả.
 
+### Nhật ký Phase 00
+
+- Nhánh `phase/00-foundation` lấy từ `origin/main` `1f5324b`. Bàn giao P0-A của worker-1 `23ca4e7`, P0-B của worker-2 `b36a396` và P0-C của worker-3 `93c04e9`. Điều phối viên review rồi cherry-pick lên nhánh phase, các sửa khi ghép nằm trong commit riêng.
+- Môi trường thử ngày 2026-12-03 gồm macOS, Python 3.13.5, Node.js 26.5.0 và PostgreSQL 17.10 local với hai cơ sở dữ liệu `rag_chat_dev`, `rag_chat_test`.
+- Lệnh khởi động backend chạy trong `backend/` gồm `python3.13 -m venv .venv`, `.venv/bin/pip install -r requirements-dev.txt`, `cp .env.example .env`, `.venv/bin/python -m app.core.migrate` và `.venv/bin/uvicorn app.main:app --workers 1`. Frontend chạy trong `frontend/` bằng `npm ci` và `npm run dev`. Chi tiết nằm ở mục Chạy nền local của README.
+- Backend khởi động một worker với `.env` sao chép từ mẫu. `GET /health` trả 200 với `{"status":"ok","database":"ok"}`, CORS trả `Access-Control-Allow-Origin: http://localhost:5173` và route không tồn tại trả lỗi 404 theo phong bì chung. Migration chạy hai lần liên tiếp đều báo không có migration mới.
+- `TEST_DATABASE_URL=postgresql://localhost:5432/rag_chat_test zsh scripts/verify.sh foundation` đạt 9 trên 9 bước, mã thoát 0. Kiểm tra 27 hợp đồng không lỗi, ruff và định dạng đạt, mypy đạt, pytest 26 test đạt khi có cơ sở dữ liệu, ESLint và typecheck đạt, Vitest 28 test đạt, Vite build đạt và `git diff --check` sạch.
+- Fixture phát hành gồm 27 hợp đồng trong `contracts/`, tất cả ở version `0.1.0` và trạng thái `draft`. Danh mục và các điểm cần duyệt nằm trong `contracts/interfaces.md`. Hợp đồng chuyển sang `approved` sau khi người dùng duyệt từng điểm.
+- Nhận bàn giao theo mã nhóm như sau. Worker trả mã nhóm, commit cục bộ, tệp đã sửa, lệnh kiểm tra và kết quả thực tế cùng phần cần người ghép xử lý. Điều phối viên review diff, cherry-pick phần đạt lên nhánh phase, sửa tích hợp trong commit riêng và chạy đích kiểm tra của phase trên chính nhánh đó.
+
 ## Các phase
 
 Số đầu việc chỉ đếm các ô kiểm có mã dạng `P2-B.1` trong mục **Đầu việc**. Các bước nghiệm thu và điều kiện ghép nằm ngoài số đếm.
