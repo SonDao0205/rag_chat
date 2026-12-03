@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     temp_dir: Path = Path(".var/tmp")
     uploads_dir: Path = Path(".var/uploads")
     thread_pool_size: int = Field(default=4, gt=0)
-    cors_allowed_origins: Annotated[list[str], NoDecode()] = Field(default_factory=list)
+    cors_allowed_origins: Annotated[list[str], NoDecode] = Field(default_factory=list)
 
     model_api_base_url: str | None = None
     model_api_key: SecretStr | None = None

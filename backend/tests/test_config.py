@@ -82,6 +82,17 @@ def test_cors_origins_split(tmp_path: Path) -> None:
     assert empty.cors_allowed_origins == []
 
 
+def test_cors_origins_from_env_and_dotenv(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("DATABASE_URL", "postgresql://localhost:5432/rag_chat_test")
+    monkeypatch.setenv("CORS_ALLOWED_ORIGINS", "http://a.test,http://b.test")
+    assert load_settings(_env_file=None).cors_allowed_origins == ["http://a.test", "http://b.test"]
+
+    monkeypatch.delenv("CORS_ALLOWED_ORIGINS")
+    env_file = tmp_path / ".env"
+    env_file.write_text("CORS_ALLOWED_ORIGINS=http://localhost:5173\n", encoding="utf-8")
+    assert load_settings(_env_file=env_file).cors_allowed_origins == ["http://localhost:5173"]
+
+
 def test_ensure_directories(tmp_path: Path) -> None:
     settings = make_settings(tmp_path)
     ensure_directories(settings)
