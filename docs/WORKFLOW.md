@@ -46,7 +46,7 @@ Frontend nhận một phản hồi cuối với kết quả nghiệp vụ `200`,
 
 ## 4. Quy trình triển khai
 
-1. Đọc [AGENT.md](../AGENT.md), [kiến trúc](ARCHITECTURE.md), [quy ước](CONVENTIONS.md) và tài liệu đúng phạm vi công việc.
+1. Đọc [AGENTS.md](../AGENTS.md), [kiến trúc](ARCHITECTURE.md), [quy ước](CONVENTIONS.md) và tài liệu đúng phạm vi công việc.
 2. Đối chiếu [mốc triển khai](PLAN.md) với hành vi và phần mã nguồn hiện có. Chốt thay đổi hợp đồng API hoặc schema trước khi triển khai chúng.
 3. Kiểm tra hành vi chính, lỗi phụ thuộc và đường fallback. Ghi rõ cấu hình, lệnh và kết quả thực tế khi chạy kiểm tra.
 4. Cập nhật tài liệu liên quan cùng thay đổi nghiệp vụ. Báo cáo kiểm tra chưa thể chạy và các quyết định còn mở khi bàn giao.

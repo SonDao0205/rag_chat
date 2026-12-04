@@ -100,7 +100,7 @@ Nếu sản phẩm chỉ dùng làm đồ án demo, các mục 4 và 5 có thể
 
 ## Cập nhật lúc 15:17 ngày 03/12/2026
 
-Rà soát lại `README.md`, `AGENT.md` và các tài liệu trong `docs/` trừ đề cương gốc AICourse. Mục tiêu được dùng để đánh giá là một bản hoàn chỉnh nhất có thể chạy được, phục vụ số người dùng thấp. Thư mục `backend/` và `frontend/` vẫn trống.
+Rà soát lại `README.md`, `AGENTS.md` và các tài liệu trong `docs/` trừ đề cương gốc AICourse. Mục tiêu được dùng để đánh giá là một bản hoàn chỉnh nhất có thể chạy được, phục vụ số người dùng thấp. Thư mục `backend/` và `frontend/` vẫn trống.
 
 ### Đánh giá chung
 
@@ -112,7 +112,7 @@ Các ý quy chế theo khóa, ngày hết hiệu lực, sửa metadata và khôi
 
 ### Mục cũ còn mở
 
-- [ ] **Hỏi lại để làm rõ vẫn chưa hoạt động.** `POST /chat` vẫn chỉ nhận `question` và DATABASE chưa có chỗ lưu câu hỏi đang chờ làm rõ. Vấn đề nặng hơn bản cũ vì DATABASE mục 4 nay dựa vào việc hỏi lại để chọn phạm vi khóa, hệ hoặc năm học. Sinh viên hỏi "điều kiện tốt nghiệp là gì?" sẽ nhận `clarification_required`, trả lời "khóa 2022" và hệ thống coi đó là một câu hỏi mới. Cách gọn cho bản đầu là trả thêm mã yêu cầu trong kết quả `clarification_required`, cho `POST /chat` nhận mã đó kèm phần bổ sung, rồi ghép câu gốc với phần bổ sung trước bước phân loại. Lưu khóa và hệ đào tạo trong hồ sơ tài khoản sinh viên khi Admin cấp tài khoản sẽ giảm phần lớn các lần phải hỏi lại. Cả hai thay đổi đều chạm hợp đồng API và schema nên cần duyệt theo [AGENT.md](../AGENT.md).
+- [ ] **Hỏi lại để làm rõ vẫn chưa hoạt động.** `POST /chat` vẫn chỉ nhận `question` và DATABASE chưa có chỗ lưu câu hỏi đang chờ làm rõ. Vấn đề nặng hơn bản cũ vì DATABASE mục 4 nay dựa vào việc hỏi lại để chọn phạm vi khóa, hệ hoặc năm học. Sinh viên hỏi "điều kiện tốt nghiệp là gì?" sẽ nhận `clarification_required`, trả lời "khóa 2022" và hệ thống coi đó là một câu hỏi mới. Cách gọn cho bản đầu là trả thêm mã yêu cầu trong kết quả `clarification_required`, cho `POST /chat` nhận mã đó kèm phần bổ sung, rồi ghép câu gốc với phần bổ sung trước bước phân loại. Lưu khóa và hệ đào tạo trong hồ sơ tài khoản sinh viên khi Admin cấp tài khoản sẽ giảm phần lớn các lần phải hỏi lại. Cả hai thay đổi đều chạm hợp đồng API và schema nên cần duyệt theo [AGENTS.md](../AGENTS.md).
 - [ ] **Độ trễ và phần cứng.** Tài liệu chưa ghi máy chạy và chưa chốt mô hình cho từng vai trò. Mỗi câu đi qua ít nhất phân loại, Generator và Validator, câu nhiều ý thêm Planner. Bước "kiểm tra bao phủ" trong [WORKFLOW.md](WORKFLOW.md) chưa ghi có gọi LLM hay không. Mốc p50 ≤ 4,5 giây chỉ thực tế khi dùng API LLM có độ trễ thấp và đã đo bge-m3 cùng reranker trên máy chạy thật. Llama 3 qua Ollama trên CPU máy cá nhân không đạt mốc này. Gộp phân loại vào cùng lần gọi Planner, để một lần gọi trả cả tuyến xử lý lẫn truy vấn con, bớt được một lượt gọi cho mọi câu.
 - [ ] **Cách phân loại câu hỏi.** P3-B đã nhận phần này nhưng vẫn chưa chốt dùng quy tắc hay LLM.
 - [ ] **BM25.** Chưa ghi cách lưu, cách nạp lại khi công bố và cách tách từ tiếng Việt. Với một tiến trình backend, BM25 có thể nằm trong bộ nhớ và được dựng lại từ PostgreSQL mỗi khi có phiên bản đổi trạng thái. Cách tách từ cần giữ nguyên mã văn bản dạng `123/QĐ-HV`.
@@ -134,7 +134,7 @@ Các ý quy chế theo khóa, ngày hết hiệu lực, sửa metadata và khôi
 - [ ] **Bộ đếm giới hạn tần suất.** SECURITY yêu cầu bộ đếm dùng chung giữa các tiến trình, nhưng bảng công nghệ không có kho đếm. Với một tiến trình backend, bộ đếm trong bộ nhớ là đủ. Khi cần giữ qua khởi động lại hoặc chạy nhiều tiến trình, dùng một bảng PostgreSQL. Nên sửa câu trong SECURITY theo cách được chọn.
 - [ ] **Mô tả mã `404`.** Bảng lỗi trong API.md chỉ ghi `404` cho thao tác quản trị, trong khi endpoint tệp trả `404` cho người dùng không có quyền đọc.
 - [ ] **Docker chưa có trong bảng công nghệ.** REQUIREMENTS mục 6 và P1-A dùng Docker cho nghiệm thu lưu trữ, nhưng bảng công nghệ trong PROJECT không có Docker. Cần ghi Docker là tùy chọn hay bắt buộc.
-- [ ] **Công cụ cho Definition of Done chưa chốt.** AGENT.md yêu cầu build, type checking, lint và test thành công. Tài liệu chưa chốt công cụ cho từng việc, frontend dùng JavaScript hay TypeScript, thư viện đọc PDF/DOCX, ORM và migration, thư viện BM25, cách tách từ tiếng Việt và thư viện JWT. AGENT.md cấm tự cài dependency mới, nên mỗi agent sẽ phải dừng lại hỏi ở từng hạng mục. Chốt danh sách phụ thuộc trong P1-A trước khi chia worktree sẽ tránh tình trạng này.
+- [ ] **Công cụ cho Definition of Done chưa chốt.** AGENTS.md yêu cầu build, type checking, lint và test thành công. Tài liệu chưa chốt công cụ cho từng việc, frontend dùng JavaScript hay TypeScript, thư viện đọc PDF/DOCX, ORM và migration, thư viện BM25, cách tách từ tiếng Việt và thư viện JWT. AGENTS.md cấm tự cài dependency mới, nên mỗi agent sẽ phải dừng lại hỏi ở từng hạng mục. Chốt danh sách phụ thuộc trong P1-A trước khi chia worktree sẽ tránh tình trạng này.
 - [ ] **Tên tệp AGENT.md.** Tiêu đề bên trong ghi `AGENTS.md` nhưng tệp tên `AGENT.md`. Codex và nhiều agent khác chỉ tự nạp tệp `AGENTS.md`, nên quy tắc trong tệp có thể bị bỏ qua khi làm trong worktree. Nếu đổi tên, cần sửa các liên kết `../AGENT.md` trong CONVENTIONS, WORKFLOW, PLAN và SUMMARY.
 - [ ] **CONVENTIONS dẫn tới quy tắc đã bỏ.** CONVENTIONS ghi khởi tạo Service, Repository và client dùng chung "theo quy tắc kiến trúc", nhưng ARCHITECTURE không còn quy tắc khởi tạo. Nên thêm một dòng ngắn vào ARCHITECTURE hoặc bỏ cụm này.
 
@@ -172,7 +172,7 @@ Nếu chậm tiến độ, có thể ghi thành giới hạn đã biết các ph
 
 ## Cập nhật lúc 15:48 ngày 03/12/2026
 
-Đọc lại `README.md`, `AGENT.md` và các tài liệu trong `docs/` trừ đề cương gốc AICourse. Các tài liệu đã được sửa sau bản 15:17, nên phần này ghi lại mục đã đóng, mục còn mở và đề xuất cụ thể cho từng mục. Số dòng ghi theo nội dung tệp lúc 15:48. Thư mục `backend/` và `frontend/` vẫn trống.
+Đọc lại `README.md`, `AGENTS.md` và các tài liệu trong `docs/` trừ đề cương gốc AICourse. Các tài liệu đã được sửa sau bản 15:17, nên phần này ghi lại mục đã đóng, mục còn mở và đề xuất cụ thể cho từng mục. Số dòng ghi theo nội dung tệp lúc 15:48. Thư mục `backend/` và `frontend/` vẫn trống.
 
 ### Đánh giá chung
 
@@ -241,7 +241,7 @@ Hỏi lại có ngữ cảnh bằng `clarification_id` và `supplement`, khóa t
 
 ### E. Tài liệu và quy trình
 
-- [ ] **32. Danh sách phụ thuộc và công cụ kiểm tra.** AGENT.md yêu cầu build, type checking, lint và test thành công, đồng thời cấm tự cài phụ thuộc. Tài liệu chưa chọn thư viện đọc PDF và DOCX, ORM và migration, JWT, bcrypt, HTTP client gọi mô hình, công cụ build React, JavaScript hay TypeScript, công cụ lint và type checking. Đề xuất P1-A lập một bảng phụ thuộc theo mẫu ở CONVENTIONS.md dòng 21 và được duyệt một lần trước khi chia worktree. Ghi lệnh kiểm tra tương ứng vào CONVENTIONS.md mục "Phụ thuộc và kiểm tra". Sửa ở PLAN.md nhóm P1-A.
+- [ ] **32. Danh sách phụ thuộc và công cụ kiểm tra.** AGENTS.md yêu cầu build, type checking, lint và test thành công, đồng thời cấm tự cài phụ thuộc. Tài liệu chưa chọn thư viện đọc PDF và DOCX, ORM và migration, JWT, bcrypt, HTTP client gọi mô hình, công cụ build React, JavaScript hay TypeScript, công cụ lint và type checking. Đề xuất P1-A lập một bảng phụ thuộc theo mẫu ở CONVENTIONS.md dòng 21 và được duyệt một lần trước khi chia worktree. Ghi lệnh kiểm tra tương ứng vào CONVENTIONS.md mục "Phụ thuộc và kiểm tra". Sửa ở PLAN.md nhóm P1-A.
 - [ ] **33. Tên tệp AGENT.md.** Tiêu đề trong tệp ghi `AGENTS.md`, còn tên tệp là `AGENT.md`. Codex và một số agent khác chỉ tự nạp `AGENTS.md`. Đề xuất đổi tên tệp và sửa liên kết ở SUMMARY.md dòng 7, CONVENTIONS.md dòng 3, WORKFLOW.md dòng 49 và PLAN.md dòng 93.
 - [ ] **34. Chỉ tiêu trích dẫn.** PLAN.md dòng 80 đã giải thích hai mốc. Đề xuất ghi trong REQUIREMENTS.md dòng 44 rằng mọi khẳng định chính trong câu trả lời đã gửi phải có trích dẫn vì Validator chặn bản thiếu, còn độ đúng của trích dẫn đo thủ công với mốc ≥ 95%.
 - [ ] **35. Gán nhãn tập đánh giá theo `chunk_id` dễ mất giá trị.** `chunk_id` đổi mỗi lần chỉnh kích thước chunk trên tập phát triển. Đề xuất gán nhãn theo `doc_id`, phiên bản và đoạn văn bản trích nguyên văn, khi chấm thì tìm chunk chứa đoạn đó. Bắt đầu soạn ngay khi có danh mục nguồn, khoảng 25 câu mỗi người, đóng băng tập kiểm thử trước 12/12. Sửa ở REQUIREMENTS.md mục 5 và PLAN.md nhóm P4-A.
@@ -256,6 +256,6 @@ Hỏi lại có ngữ cảnh bằng `clarification_id` và `supplement`, khóa t
 
 ### Phân loại các đề xuất
 
-- Cần duyệt vì đổi hợp đồng API, schema hoặc quy tắc quyền theo AGENT.md gồm 5, 14, 19, 21, 23, 24, 25, 28 và 31.
+- Cần duyệt vì đổi hợp đồng API, schema hoặc quy tắc quyền theo AGENTS.md gồm 5, 14, 19, 21, 23, 24, 25, 28 và 31.
 - Cần nhóm chốt giá trị hoặc lựa chọn gồm 1, 2, 11, 12, 13, 15, 22, 27, 32, 34 và 36.
 - Các mục còn lại có thể sửa thẳng vào tài liệu gồm 3, 4, 6, 7, 8, 9, 10, 16, 17, 18, 20, 26, 29, 30, 33 và 35.

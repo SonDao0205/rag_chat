@@ -1,6 +1,6 @@
 # Quy ước phát triển
 
-Áp dụng cùng [AGENT.md](../AGENT.md) và [ARCHITECTURE.md](ARCHITECTURE.md) khi triển khai bản thiết kế.
+Áp dụng cùng [AGENTS.md](../AGENTS.md) và [ARCHITECTURE.md](ARCHITECTURE.md) khi triển khai bản thiết kế.
 
 ## Backend Python
 

@@ -66,7 +66,7 @@ Worker luôn sync origin/main trước khi bắt đầu task. Coordinator ghi b�
 1. Chạy `git fetch origin && git merge --ff-only origin/main`.
 2. Kiểm tra `git rev-parse HEAD` trùng `git rev-parse origin/main`. Nếu worker đã có
    commit riêng thì HEAD phải chứa origin/main (`git merge-base --is-ancestor origin/main HEAD`).
-3. Đọc lại AGENT.md rồi mới bắt đầu làm.
+3. Đọc lại AGENTS.md rồi mới bắt đầu làm.
 4. Nếu `merge --ff-only` lỗi thì hỏi coordinator bằng `orca orchestration ask`.
    KHÔNG tự rebase, reset hay stash.
 

@@ -12,7 +12,7 @@ Chia công việc thành các nhóm có phạm vi tệp, đầu ra và điều k
 
 ## Bối cảnh
 
-- Repository hiện có tài liệu thiết kế, hai thư mục `backend/` và `frontend/` đang trống. Các đường dẫn mã trong kế hoạch là đích triển khai. [Điểm đọc tài liệu](../../SUMMARY.md), [quy tắc dự án](../../../AGENT.md), [kế hoạch cấp dự án](../../PLAN.md)
+- Repository hiện có tài liệu thiết kế, hai thư mục `backend/` và `frontend/` đang trống. Các đường dẫn mã trong kế hoạch là đích triển khai. [Điểm đọc tài liệu](../../SUMMARY.md), [quy tắc dự án](../../../AGENTS.md), [kế hoạch cấp dự án](../../PLAN.md)
 - Dùng Modular Monolith, một worker Uvicorn, luồng nạp nền, BM25 trong bộ nhớ, PostgreSQL và ChromaDB. Worker triển khai trong kế hoạch là người hoặc agent phụ trách một nhóm mã. [Kiến trúc](../../ARCHITECTURE.md), [quy ước](../../CONVENTIONS.md)
 - API mô hình riêng có Base URL `http://monback-server:13765/v1`, dùng `/chat/completions` và `/models`. Kiểm tra khả năng kết nối, xác thực, định dạng payload và định danh mô hình trước khi nghiệm thu thực tế. [Hợp đồng API](../../API.md)
 
