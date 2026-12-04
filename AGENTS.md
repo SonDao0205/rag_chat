@@ -60,6 +60,16 @@ phải báo cáo rõ, không được tự nhận đã thành công.
 
 ## Worker
 
+Worker luôn sync origin/main trước khi bắt đầu task. Coordinator ghi bước này thành
+"Bước 0" ở đầu mọi task spec, worker làm theo đúng thứ tự:
+
+1. Chạy `git fetch origin && git merge --ff-only origin/main`.
+2. Kiểm tra `git rev-parse HEAD` trùng `git rev-parse origin/main`. Nếu worker đã có
+   commit riêng thì HEAD phải chứa origin/main (`git merge-base --is-ancestor origin/main HEAD`).
+3. Đọc lại AGENT.md rồi mới bắt đầu làm.
+4. Nếu `merge --ff-only` lỗi thì hỏi coordinator bằng `orca orchestration ask`.
+   KHÔNG tự rebase, reset hay stash.
+
 - User tự tạo worktree worker (tự chọn model). KHÔNG dùng worker-start để tạo worker mới
   trừ khi user yêu cầu.
 - Trước khi dispatch, kiểm tra worker đang ở nhánh mới của phase hiện tại và working tree sạch.
