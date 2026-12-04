@@ -57,3 +57,9 @@ Task chỉ được coi là hoàn thành khi:
 
 Nếu không thể thực hiện một bước kiểm tra,
 phải báo cáo rõ, không được tự nhận đã thành công.
+
+## Worker
+
+- User tự tạo worktree worker (tự chọn model). KHÔNG dùng worker-start để tạo worker mới
+  trừ khi user yêu cầu.
+- Trước khi dispatch, kiểm tra worker đang ở nhánh mới của phase hiện tại và working tree sạch.
