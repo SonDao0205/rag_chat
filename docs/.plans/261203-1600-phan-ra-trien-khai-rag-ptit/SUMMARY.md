@@ -4,7 +4,7 @@
 
 ## Mục đích
 
-Admin cấp tài khoản và quản lý tài liệu PTIT. Người dùng tra cứu thông báo chung và quy chế áp dụng, nhận câu trả lời đã kiểm chứng, mở nguồn theo quyền và đánh giá kết quả.
+Admin cấp tài khoản theo email và quản lý tài liệu PTIT theo nhóm và role. Người dùng tra cứu thông báo chung và quy chế áp dụng, nhận câu trả lời đã kiểm chứng, mở nguồn theo quyền, xem lại lịch sử phiên hỏi đáp và đánh giá kết quả.
 
 ## Mục tiêu
 
@@ -12,21 +12,26 @@ Chia công việc thành các nhóm có phạm vi tệp, đầu ra và điều k
 
 ## Bối cảnh
 
-- Repository hiện có tài liệu thiết kế, hai thư mục `backend/` và `frontend/` đang trống. Các đường dẫn mã trong kế hoạch là đích triển khai. [Điểm đọc tài liệu](../../SUMMARY.md), [quy tắc dự án](../../../AGENTS.md), [kế hoạch cấp dự án](../../PLAN.md)
+- Phase 00 đã dựng nền backend trong `backend/app/core/` và frontend trong `frontend/src/app/`. Các đường dẫn mã khác trong kế hoạch là đích triển khai. [Điểm đọc tài liệu](../../SUMMARY.md), [quy tắc dự án](../../../AGENTS.md), [kế hoạch cấp dự án](../../PLAN.md)
 - Dùng Modular Monolith, một worker Uvicorn, luồng nạp nền, BM25 trong bộ nhớ, PostgreSQL và ChromaDB. Worker triển khai trong kế hoạch là người hoặc agent phụ trách một nhóm mã. [Kiến trúc](../../ARCHITECTURE.md), [quy ước](../../CONVENTIONS.md)
 - API mô hình riêng có Base URL `http://monback-server:13765/v1`, dùng `/chat/completions` và `/models`. Kiểm tra khả năng kết nối, xác thực, định dạng payload và định danh mô hình trước khi nghiệm thu thực tế. [Hợp đồng API](../../API.md)
+- Thư mục `design/` ở gốc repo chứa bảy màn hình HTML tĩnh làm mẫu giao diện cho P1-C, P2-G và P3-H. Ngày 2026-12-04 người dùng chốt mười một điểm G1–G11 về giao diện, tài khoản, tài liệu và hỏi đáp. Mục [Thiết kế giao diện](#thiết-kế-giao-diện) ghi màn hình của từng nhóm, quy ước áp dụng và cách triển khai từng quyết định.
+- Nhiều quyết định trong G1–G11 đổi hợp đồng `0.1.0` và tài liệu thiết kế trong `docs/`. Nhóm P0-E cập nhật các tệp này và trình người dùng duyệt trước khi P1–P3 làm phần phụ thuộc.
 
 ## Phạm vi
 
 ### Trong phạm vi
 
 - Nền mã, tài khoản và quyền, nạp và quản trị tài liệu, truy xuất và hỏi đáp, đánh giá và bàn giao.
-- API chat một phản hồi, làm rõ qua mã, phạm vi chung hoặc theo khóa, mở tệp đã duyệt qua `/uploads/`, xác thực và kiểm tra quyền mỗi lần truy cập.
+- Đăng nhập bằng email, mật khẩu tạm bắt buộc đổi, role `student`, `lecturer` và `admin`, khóa và mở khóa tài khoản.
+- Nhóm tài liệu bật hoặc tắt làm context, quyền theo role trên từng tài liệu, hàng chờ nạp xử lý tuần tự và xóa vĩnh viễn tài liệu.
+- API chat một phản hồi, làm rõ qua mã, phạm vi chung hoặc theo khóa, lịch sử phiên hỏi đáp, mở tệp đã duyệt qua `/uploads/`, xác thực và kiểm tra quyền mỗi lần truy cập.
+- Thống kê quản trị lưu trong PostgreSQL.
 - Chạy local, sao lưu và phục hồi. Kiểm tra Docker nếu chọn bàn giao bằng container.
 
 ### Ngoài phạm vi
 
-- Tự đăng ký, tích hợp hệ thống quản lý sinh viên, lịch cá nhân, chat streaming, PDF scan và mở rộng backend đa worker.
+- Tự đăng ký, xóa tài khoản, khôi phục tài liệu đã xóa, câu hỏi gợi ý, tích hợp hệ thống quản lý sinh viên, lịch cá nhân, chat streaming, PDF scan và mở rộng backend đa worker.
 
 ## Kiến trúc và cách triển khai
 
@@ -35,6 +40,45 @@ Phát hành từng hợp đồng đủ dùng cho nhóm liên quan ngay khi đã 
 - Mỗi worker sửa phạm vi được giao trên một nhánh hoặc worktree riêng. Một người ghép chịu trách nhiệm cho điểm khởi động, đăng ký route, điều hướng frontend, tệp phụ thuộc, lệnh kiểm tra chung và thứ tự migration. Worker bàn giao đề xuất cho các tệp này.
 - Nền tảng ghép trước, sau đó chuỗi tích hợp chính đi từ phiên và quyền → công bố tài liệu → truy xuất và kiểm chứng → API chat → nghiệm thu. Giao diện, fixture kiểm thử và bộ chấm đi song song theo hợp đồng.
 - Duyệt qua checkpoint của `execute-plan` trước khi ghép thay đổi liên quan đến xác thực, quyền mở tệp, dữ liệu và migration. Các yêu cầu sửa API hoặc schema tuân theo quy tắc dự án.
+
+## Thiết kế giao diện
+
+Màn hình trong `design/` quyết định bố cục, thành phần, màu, kiểu chữ, biểu tượng và cách trình bày trạng thái. Dữ liệu, trường nhập và hành vi theo hợp đồng trong `contracts/` sau khi P0-E cập nhật theo bảng [quyết định thiết kế đã chốt](#quyết-định-thiết-kế-đã-chốt).
+
+| Màn hình | Nhóm | Thành phần dùng |
+| --- | --- | --- |
+| `design/login.html` | P1-C.1, P1-C.2, P1-C.4 | Màn đăng nhập hai cột, cột giới thiệu và form đăng nhập. |
+| `design/admin_management_user_set_role.html` | P1-C.3, P1-C.4 | Khung quản trị gồm thanh bên, thẻ người dùng và nút mở cổng hỏi đáp. Thẻ thống kê tài khoản, bảng tài khoản, modal sửa và modal xác nhận khóa. |
+| `design/admin_management_modal_add_user.html` | P1-C.3 | Modal cấp tài khoản. |
+| `design/admin_management_modal_set_role.html` | Không dùng | Modal phân quyền nhóm tài liệu theo vai trò. G6 chuyển quyền sang từng tài liệu nên bỏ màn này. |
+| `design/admin_management_rag.html` | P2-G.1, P2-G.2, P2-G.3, P2-G.4 | Thẻ thống kê, bảng kho tài liệu, modal thêm, sửa, xóa và modal phạm vi AI Context. |
+| `design/admin_management_modal_rag.html` | P2-G.2, P2-G.3 | Bản riêng của các modal thêm, sửa và xác nhận xóa tài liệu. |
+| `design/client.html` | P3-H.1, P3-H.2, P3-H.3, P3-H.4, P1-C.4 | Thanh bên có danh sách phiên và ô tìm phiên, đầu trang hội thoại, bong bóng câu hỏi và câu trả lời, khối nguồn trích dẫn, ô nhập câu hỏi. |
+
+### Quy ước áp dụng
+
+- P1-C.4 cài Tailwind CSS theo G1 và chuyển cấu hình trong thẻ `tailwind-config` của tệp thiết kế thành khối `@theme` trong `frontend/src/app/app.css`. Cấu hình gồm nhóm màu `light-*`, `accent`, `success`, `warning`, bo góc và font. Các nhóm sau dùng lớp tiện ích Tailwind như trong thiết kế và bỏ thẻ `<script>` CDN.
+- Tiêu đề dùng Gelasio, nội dung dùng Plus Jakarta Sans, mã và số liệu dùng Spline Sans Mono. Biểu tượng dùng Material Symbols Outlined với tên biểu tượng như trong thiết kế.
+- Tên người, tên tệp, số liệu và câu hỏi trong thiết kế là dữ liệu minh họa. Giao diện hiển thị dữ liệu từ API hoặc fixture P0-C và P0-E.
+- Role tài khoản hiển thị là Sinh viên (`student`), Giảng viên (`lecturer`) và Quản trị viên (`admin`). Ba lựa chọn quyền tài liệu trên thiết kế ánh xạ vào `access_role`. "Học sinh & Giáo viên" là `student` với nhãn "Sinh viên, Giảng viên và Quản trị viên". "Chỉ Giáo viên & Admin" là `lecturer` với nhãn "Giảng viên và Quản trị viên". "Chỉ Quản trị viên" là `admin`.
+- Trạng thái, trường và thông báo mà tài liệu yêu cầu vẫn phải có khi thiết kế chưa vẽ. Dựng chúng bằng modal, thẻ, bảng và huy hiệu trạng thái của thiết kế. Phase 01–03 liệt kê phần chưa vẽ trong từng đầu việc.
+- Khi bàn giao, worker mở tệp thiết kế và trang tương ứng trên `npm run dev` ở cùng độ rộng cửa sổ, rồi ghi ảnh chụp hoặc các sai khác còn lại.
+
+### Quyết định thiết kế đã chốt
+
+| Mã | Quyết định của người dùng | Cách triển khai | Nhóm |
+| --- | --- | --- | --- |
+| G1 | Cài dependency và dùng Tailwind. | Cài `tailwindcss@4.3.5` và `@tailwindcss/vite@4.3.5` vào devDependencies của `frontend/`. Thêm plugin `tailwindcss()` vào `frontend/vite.config.ts`, khai báo `@import "tailwindcss";` và `@theme` trong `app.css`. Nạp font và Material Symbols bằng thẻ `<link>` trong `frontend/index.html`. Kiểm tra bằng `npm ls tailwindcss` và `npm run build`. | P1-C.4 |
+| G2 | Tên thương hiệu là "RAG". | Logo, tiêu đề trang và chân trang hiển thị "RAG". Bỏ tên trường, năm học và tên miền email của thiết kế. Placeholder email dùng `name@example.com`. | P1-C.4, P1-C, P2-G, P3-H |
+| G3 | Đăng nhập bằng email vì Admin cấp tài khoản theo email. | Email thay `username` làm định danh duy nhất, lưu dạng chữ thường. `auth.login` nhận `email` và `password`. Bỏ ô "Duy trì đăng nhập trên thiết bị này", hạn phiên do backend đặt. | P0-E.1, P1-A, P1-B, P1-C.1 |
+| G4 | Admin đặt mật khẩu tạm. Trường `is_change_pass` bằng `false` thì mọi lần đăng nhập đều bắt đổi mật khẩu cho đến khi đổi xong. | Tài khoản mới có `is_change_pass=false`. Đăng nhập trả `is_change_pass`. Khi giá trị là `false`, frontend chuyển thẳng sang màn đổi mật khẩu và backend chỉ nhận đổi mật khẩu và đăng xuất, các API khác trả `403` mã `password_change_required`. Đổi thành công đặt `true`. Admin đặt lại mật khẩu bằng một mật khẩu tạm mới, đặt lại `false` và thu hồi phiên. Nhập theo lô sinh mật khẩu tạm cho từng dòng và chỉ trả một lần. Bỏ luồng mã đặt lại. | P0-E.1, P1-A, P1-B, P1-C.2 |
+| G5 | Khóa và mở khóa tài khoản. | Nút xóa trên thiết kế đổi thành khóa hoặc mở khóa qua `status` nhận `active` hoặc `locked`. Khóa thu hồi mọi phiên. Modal sửa gồm họ tên, role, khóa tuyển sinh và trạng thái. | P0-E.1, P1-A, P1-C.3 |
+| G6 | Tài khoản là student, lecture hoặc admin. Mỗi tài liệu chỉ định role được dùng làm context. Lecture dùng context của student và lecture, student chỉ dùng context của student. | Giá trị role là `student`, `lecturer` và `admin`. Mỗi tài liệu có `access_role` là role thấp nhất được dùng tài liệu làm context và mở tệp, theo thứ bậc `student` < `lecturer` < `admin`. Admin dùng được mọi tài liệu. Bỏ `read_groups` khỏi tài khoản và tài liệu. Cột "Quyền tài liệu AI" trên bảng tài khoản hiển thị phạm vi suy ra từ role. | P0-E, P1-A, P2-D, P3-C |
+| G7 | Thêm API và bảng DB lưu thống kê. | Bảng `admin_stats_daily` lưu bộ đếm theo ngày, gồm lượt hỏi, lượt nạp và lượt nạp lỗi. `GET /admin/stats` chỉ Admin gọi được, trả bộ đếm theo ngày cùng số tính trực tiếp từ bảng nguồn. Số trực tiếp gồm tài khoản theo trạng thái và role, tài liệu theo định dạng, số chunk, tỷ lệ tài liệu đã lập chỉ mục, số tài liệu và nhóm đang làm context. Hiển thị đủ thẻ thống kê của thiết kế. | P0-E.1, P1-D, P2-E.4, P3-G.5 |
+| G8 | Chọn nhóm tài liệu được dùng làm context. Mỗi tài liệu chọn role. | Bảng `document_groups` có `context_enabled`, API `GET`, `POST`, `PATCH` và `DELETE /document-groups`. Nhóm còn tài liệu trả `409` khi xóa. Mỗi tài liệu thuộc một nhóm, có `access_role` và `context_enabled` theo ô "Cho phép AI sử dụng làm Context". Tài liệu làm context khi nhóm bật, tài liệu bật, role đủ và phiên bản còn hiệu lực. Modal "Phạm vi AI Context" bật hoặc tắt theo nhóm và có ô thêm nhóm. Bỏ phần chọn theo định dạng. | P0-E.2, P2-D, P2-G, P3-C |
+| G9 | Giới hạn tải lên 30 MB. Tải lên không phải chờ. Worker xử lý tuần tự theo queue. | Frontend và backend chặn tệp trên 30 MB, backend trả `413`. Upload lưu tệp tạm, ghi tác vụ `queued` vào bảng tác vụ PostgreSQL và trả `202` ngay. Luồng nạp nền lấy tác vụ cũ nhất và xử lý từng tác vụ một qua `queued`, `processing`, `ready`, `failed`. Modal đóng sau khi gửi, bảng hiển thị trạng thái và vị trí trong hàng chờ qua `job_status`. | P0-E.2, P2-E, P2-G.2 |
+| G10 | Xóa vĩnh viễn. | `DELETE /documents/{doc_id}` xóa tệp trong `uploads/`, mọi phiên bản, chunk và vector rồi dựng lại BM25. Tài liệu có tác vụ `queued` hoặc `processing` trả `409`. Ghi nhật ký quản trị. Bỏ API khôi phục. Trích dẫn cũ trong lịch sử phiên trỏ tới tài liệu đã xóa trả `404` khi mở. | P0-E.2, P2-D, P2-E, P2-F, P2-G.3 |
+| G11 | Thêm API xem lịch sử phiên. Bỏ câu hỏi gợi ý. | Bảng `chat_sessions` và `chat_messages` lưu câu hỏi đã lọc PII, phản hồi cuối và trích dẫn theo tài khoản. `GET /chat/sessions?q=` liệt kê và tìm theo tên phiên, `GET /chat/sessions/{session_id}` trả tin nhắn. `POST /chat` nhận `session_id` tùy chọn và trả `session_id`. Tên phiên lấy từ câu hỏi đầu. Người dùng chỉ xem phiên của mình. Bỏ câu hỏi gợi ý và dòng "Nguồn AI" ở đầu hội thoại. | P0-E.3, P3-G.4, P3-H.4 |
 
 ## Tiến độ
 
@@ -51,6 +95,7 @@ Phát hành từng hợp đồng đủ dùng cho nhóm liên quan ngay khi đã 
 - `TEST_DATABASE_URL=postgresql://localhost:5432/rag_chat_test zsh scripts/verify.sh foundation` đạt 9 trên 9 bước, mã thoát 0. Kiểm tra 27 hợp đồng không lỗi, ruff và định dạng đạt, mypy đạt, pytest 26 test đạt khi có cơ sở dữ liệu, ESLint và typecheck đạt, Vitest 28 test đạt, Vite build đạt và `git diff --check` sạch.
 - Fixture phát hành gồm 27 hợp đồng trong `contracts/`, tất cả ở version `0.1.0` và trạng thái `draft`. Danh mục và các điểm cần duyệt nằm trong `contracts/interfaces.md`. Hợp đồng chuyển sang `approved` sau khi người dùng duyệt từng điểm.
 - Nhận bàn giao theo mã nhóm như sau. Worker trả mã nhóm, commit cục bộ, tệp đã sửa, lệnh kiểm tra và kết quả thực tế cùng phần cần người ghép xử lý. Điều phối viên review diff, cherry-pick phần đạt lên nhánh phase, sửa tích hợp trong commit riêng và chạy đích kiểm tra của phase trên chính nhánh đó.
+- Ngày 2026-12-04 phase 00 mở lại với nhóm P0-E để cập nhật hợp đồng và tài liệu theo G1–G11. P0-A đến P0-D giữ kết quả đã ghép.
 
 ## Các phase
 
@@ -58,25 +103,25 @@ Số đầu việc chỉ đếm các ô kiểm có mã dạng `P2-B.1` trong m�
 
 | Phase | Nhóm | Đầu việc | Có thể làm song song |
 | --- | ---: | ---: | --- |
-| [00 · Nền mã và hợp đồng](phase-00-nen-ma-va-hop-dong.md) | 4 | 12 | Backend, frontend và hợp đồng bắt đầu riêng. Chuẩn bị nguồn mẫu và tập câu hỏi ở nhánh tài liệu. |
-| [01 · Tài khoản và phân quyền](phase-01-tai-khoan-va-phan-quyen.md) | 3 | 9 | Tài khoản, xác thực và giao diện dùng chung hợp đồng. Giao diện bắt đầu bằng phản hồi mẫu. |
-| [02 · Nạp và quản trị tài liệu](phase-02-nap-va-quan-tri-tai-lieu.md) | 7 | 21 | Nguồn mẫu, parser, chỉ mục, vòng đời, phục vụ tệp và giao diện tách việc. Ghép luồng nạp sau các đầu ra cần thiết. |
-| [03 · Hỏi đáp và kiểm chứng](phase-03-hoi-dap-va-kiem-chung.md) | 8 | 24 | Client mô hình, Planner, truy xuất, Generator, Validator, làm rõ và giao diện có thể viết riêng theo fixture. |
+| [00 · Nền mã và hợp đồng](phase-00-nen-ma-va-hop-dong.md) | 5 | 16 | Backend, frontend và hợp đồng bắt đầu riêng. P0-E cập nhật hợp đồng theo G1–G11 trong lúc P1-C.4, P2-A, P2-B, P2-C và P4-A chạy. |
+| [01 · Tài khoản và phân quyền](phase-01-tai-khoan-va-phan-quyen.md) | 4 | 12 | Tài khoản, xác thực, thống kê và giao diện dùng chung hợp đồng. Giao diện bắt đầu bằng khung chung từ `design/` và phản hồi mẫu. |
+| [02 · Nạp và quản trị tài liệu](phase-02-nap-va-quan-tri-tai-lieu.md) | 7 | 24 | Nguồn mẫu, parser, chỉ mục, vòng đời và nhóm tài liệu, hàng chờ nạp, phục vụ tệp và giao diện tách việc. Ghép luồng nạp sau các đầu ra cần thiết. |
+| [03 · Hỏi đáp và kiểm chứng](phase-03-hoi-dap-va-kiem-chung.md) | 8 | 27 | Client mô hình, Planner, truy xuất, Generator, Validator, làm rõ, lịch sử phiên và giao diện có thể viết riêng theo fixture. |
 | [04 · Nghiệm thu và bàn giao](phase-04-nghiem-thu-va-ban-giao.md) | 4 | 12 | Chuẩn bị bộ câu hỏi, bộ đo, kiểm thử đầu cuối và sao lưu theo nhóm tệp riêng. |
-| **Tổng** | **26** | **78** | Một worker có thể nhận nhiều nhóm theo thứ tự phụ thuộc. |
+| **Tổng** | **28** | **91** | Một worker có thể nhận nhiều nhóm theo thứ tự phụ thuộc. |
 
 ## Thay đổi chính
 
 - Backend theo nhóm trong `backend/app/`, migration trong `backend/migrations/`, kiểm thử trong `backend/tests/`.
-- Frontend theo tính năng trong `frontend/src/`. Fixture hợp đồng dùng chung trong `contracts/`, mô tả kế hoạch trong thư mục hiện tại.
-- PostgreSQL lưu trạng thái phiên, việc cấp tài khoản, phiên bản, tác vụ nạp, câu hỏi chờ làm rõ và phản hồi. ChromaDB có metadata `version_id`. Mỗi phase ghi rõ nhóm chịu trách nhiệm soạn migration và tệp cần ghép.
+- Frontend theo tính năng trong `frontend/src/`, giao diện dựng bằng Tailwind CSS theo `design/`. Fixture hợp đồng dùng chung trong `contracts/`, mô tả kế hoạch trong thư mục hiện tại.
+- PostgreSQL lưu tài khoản và trạng thái phiên, nhóm tài liệu, phiên bản, hàng chờ tác vụ nạp, câu hỏi chờ làm rõ, lịch sử phiên hỏi đáp, phản hồi và thống kê theo ngày. ChromaDB có metadata `version_id`. Mỗi phase ghi rõ nhóm chịu trách nhiệm soạn migration và tệp cần ghép.
 
 ## Kiểm tra và nghiệm thu
 
 `scripts/verify.sh` là đích tạo ở P0-D. Các lệnh `zsh scripts/verify.sh ...` trong plan là giao diện kiểm tra dự kiến sau khi mở nền mã. P0-D ánh xạ từng đích sang các lệnh lint, kiểm tra kiểu, test và build thực tế của stack đã duyệt. Mỗi phase đăng ký bộ kiểm tra của mình và trả mã lỗi khác 0 khi điều kiện kiểm tra thất bại.
 
 - Chạy từng bộ kiểm tra theo phase, sau đó chạy `zsh scripts/verify.sh all` trên bản tích hợp. Ghi lệnh, kết quả, phạm vi fixture và môi trường đã dùng.
-- Nghiệm thu thực tế có nạp tài liệu, đăng nhập theo vai trò, truy xuất theo khóa, hỏi bổ sung, mở nguồn đúng quyền, khởi động lại và kiểm tra khôi phục từ bản sao lưu.
+- Nghiệm thu thực tế có nạp tài liệu, đăng nhập theo role, đổi mật khẩu tạm, truy xuất theo khóa và role, hỏi bổ sung, xem lại phiên, mở nguồn đúng quyền, xóa tài liệu, khởi động lại và kiểm tra khôi phục từ bản sao lưu.
 - Báo kết quả Ragas và các chỉ số độ bao phủ, từ chối nhầm, trích dẫn, độ trễ, lỗi và chi phí trên tập dữ liệu, cấu hình đã ghi nhận. [Tiêu chí nghiệm thu](../../REQUIREMENTS.md)
 
 ## Chạy lại và phục hồi
@@ -86,7 +131,7 @@ Số đầu việc chỉ đếm các ô kiểm có mã dạng `P2-B.1` trong m�
 
 ## Phụ thuộc
 
-- Giữ stack hiện có trong tài liệu. Chốt phiên bản, lệnh cài và bộ kiểm tra thực tế ở phase nền. Công nghệ mới nếu phát sinh tuân theo quy tắc đồng ý trước khi cài.
+- Giữ stack hiện có trong tài liệu. Tailwind CSS là dependency mới duy nhất người dùng đã duyệt theo G1, P1-C.4 cài đúng version ghi ở bảng quyết định. Công nghệ mới khác nếu phát sinh tuân theo quy tắc đồng ý trước khi cài.
 - Dữ liệu PTIT đã duyệt, quyền dùng endpoint mô hình và môi trường kiểm thử phụ thuộc cấu hình của nhóm.
 
 ## Rủi ro và cách xử lý
@@ -94,10 +139,12 @@ Số đầu việc chỉ đếm các ô kiểm có mã dạng `P2-B.1` trong m�
 | Rủi ro | Cách xử lý |
 | --- | --- |
 | Worker ghi đè tệp chung | Một người ghép giữ quyền sửa tệp chung, nhận phần đăng ký route, migration và dependency từ từng nhóm. |
-| Worker triển khai theo schema hoặc API khác nhau | Phát hành fixture cùng hợp đồng duyệt, kiểm tra fixture ở biên frontend và backend trước khi ghép. |
+| Worker triển khai theo schema hoặc API khác nhau | Phát hành fixture cùng hợp đồng duyệt, kiểm tra fixture ở biên frontend và backend trước khi ghép. P1–P3 chỉ dùng hợp đồng P0-E đã duyệt. |
 | Endpoint mô hình chưa khả dụng | Dùng dữ liệu giả lập để tiếp tục viết và kiểm thử. Ghi rõ phép thử thật còn thiếu trong nghiệm thu. |
 | Chỉ mục và trạng thái tài liệu lệch khi lỗi giữa chừng | Tiêm lỗi trong kiểm thử nội bộ, phục hồi theo `job_id` và đối chiếu phiên bản đã công bố. |
-| Nhầm quyền đọc tài liệu hoặc lộ bản nháp | Kiểm tra phân quyền ở lớp tệp và trước khi trả lời, chỉ dùng đầu ra đã kiểm chứng. |
+| Xóa vĩnh viễn dừng giữa PostgreSQL, `uploads/` và ChromaDB | Xóa bản ghi trong một giao dịch PostgreSQL trước, sau đó dọn tệp và vector theo danh sách đã ghi. Dọn lại phần còn sót khi khởi động. Kiểm thử lỗi ở từng bước. |
+| Nhầm quyền đọc tài liệu hoặc lộ bản nháp | Lọc theo role, nhóm bật, tài liệu bật và hiệu lực ở lớp tệp và trước khi trả lời, chỉ dùng đầu ra đã kiểm chứng. |
+| Lịch sử phiên lưu thêm dữ liệu người dùng | Lọc PII trước khi lưu, chỉ chủ tài khoản đọc được phiên của mình. P0-E.4 chốt thời hạn lưu với người dùng. |
 
 ## Phát hiện khi triển khai
 
@@ -107,6 +154,8 @@ Chưa có kết quả triển khai.
 
 - 2026-12-03 16:00:27 +07 — Tách phase nền mã và chốt hợp đồng ra riêng theo lựa chọn của người dùng.
 - 2026-12-03 16:00:27 +07 — Đếm mỗi đầu việc có mã đúng một lần. Dùng bảng phụ thuộc thay cho dự báo thời gian.
+- 2026-12-04 09:56:26 +07 — Nhận `design/` ở commit `f230013` làm mẫu giao diện. Thêm P1-C.4 cho khung giao diện chung. Thiết kế quyết định trình bày, hợp đồng quyết định dữ liệu và hành vi.
+- 2026-12-04 10:55:36 +07 — Người dùng chốt G1–G11. Mở lại phase 00 với P0-E để cập nhật hợp đồng và tài liệu. Thêm P1-D thống kê, P2-D.4 và P2-G.4 cho nhóm tài liệu, P2-E.4 ghi chỉ số tài liệu, P3-G.4 lịch sử phiên, P3-G.5 ghi lượt hỏi và P3-H.4 danh sách phiên. Tổng tăng từ 79 lên 91 đầu việc.
 
 ## Kết quả và bàn giao
 
@@ -115,5 +164,6 @@ Chưa có kết quả triển khai.
 ## Điểm cần chốt khi thực hiện
 
 - P0-C ghi các chi tiết còn mở của schema, ví dụ payload và cách tích hợp đã duyệt. Chốt từng phần trước khi worker viết dựa trên phần đó.
+- P0-E trình người dùng duyệt hợp đồng đổi theo G1–G11 ở version `1.0.0`, cùng thời hạn lưu lịch sử phiên. P1–P3 chỉ làm phần dùng hợp đồng sau khi hợp đồng đó được duyệt.
 - P3-A xác nhận xác thực, định danh mô hình, định dạng endpoint và tuyến truyền được phép trước khi gửi dữ liệu thật.
 - P4-A và P4-B chốt corpus, ngưỡng hoặc số lượt còn ở mức đề xuất và cấu hình nghiệm thu trước khi chạy bộ kiểm thử độc lập.
