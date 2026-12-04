@@ -90,7 +90,7 @@ Bản thiết kế để review, dựa trên mục 5–6 của [AICourse.md](AIC
 
 ## Điều kiện hoàn thành
 
-Áp dụng Definition of Done trong [AGENT.md](../AGENT.md). Mỗi hạng mục ghi điều kiện nghiệm thu, cấu hình và bằng chứng kiểm tra. Kết quả các lượt kiểm tra chưa chạy được cần ghi rõ. Trước bàn giao, chạy build, type checking, lint, các test liên quan và bộ đo ở [REQUIREMENTS.md](REQUIREMENTS.md).
+Áp dụng Definition of Done trong [AGENTS.md](../AGENTS.md). Mỗi hạng mục ghi điều kiện nghiệm thu, cấu hình và bằng chứng kiểm tra. Kết quả các lượt kiểm tra chưa chạy được cần ghi rõ. Trước bàn giao, chạy build, type checking, lint, các test liên quan và bộ đo ở [REQUIREMENTS.md](REQUIREMENTS.md).
 
 ## Trạng thái bàn giao tài liệu
 

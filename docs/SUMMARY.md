@@ -4,7 +4,7 @@
 
 ## Agent Context Guide
 
-Đọc trang này trước khi lập kế hoạch hoặc triển khai. Nạp tài liệu theo phạm vi công việc và ưu tiên quy ước phát triển khi viết mã. Hỏi người dùng trước khi thay đổi rộng nếu tài liệu xung đột với mã hoặc yêu cầu. [Quy tắc dự án](../AGENT.md)
+Đọc trang này trước khi lập kế hoạch hoặc triển khai. Nạp tài liệu theo phạm vi công việc và ưu tiên quy ước phát triển khi viết mã. Hỏi người dùng trước khi thay đổi rộng nếu tài liệu xung đột với mã hoặc yêu cầu. [Quy tắc dự án](../AGENTS.md)
 
 ## Kiến trúc
 
