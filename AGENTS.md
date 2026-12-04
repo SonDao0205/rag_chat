@@ -63,3 +63,10 @@ phải báo cáo rõ, không được tự nhận đã thành công.
 - User tự tạo worktree worker (tự chọn model). KHÔNG dùng worker-start để tạo worker mới
   trừ khi user yêu cầu.
 - Trước khi dispatch, kiểm tra worker đang ở nhánh mới của phase hiện tại và working tree sạch.
+
+## Duyệt quyền cho worker
+
+- Được approve (kèm --reason): git fetch/merge --ff-only/add/commit, cài dependency có trong
+  spec của phase, chạy test/lint/build, lệnh orca orchestration.
+- Phải deny kèm hướng thay thế: xoá file ngoài worktree, reset --hard, force push.
+- Để user tự duyệt: git push, gh pr create/merge, dependency ngoài spec.
