@@ -1,0 +1,142 @@
+{
+  "contract": "chat.continue",
+  "kind": "http",
+  "version": "0.1.0",
+  "status": "draft",
+  "source": [
+    "docs/API.md#kết-quả-hỏi-đáp",
+    "docs/WORKFLOW.md#2-luồng-hỏi-đáp-trực-tuyến",
+    "docs/REQUIREMENTS.md#2-hỏi-đáp-và-định-tuyến"
+  ],
+  "request": {
+    "method": "POST",
+    "path": "/chat",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer <token>"
+    },
+    "body": {
+      "clarification_id": "cl_example",
+      "supplement": "Khóa 2022"
+    }
+  },
+  "responses": [
+    {
+      "name": "answered",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "status": "answered",
+        "answer_id": "ans_example_02",
+        "answer": "Với khóa 2022, sinh viên cần tích lũy đủ tín chỉ và đạt chuẩn ngoại ngữ [1].",
+        "citations": [
+          {
+            "citation_id": "cit_example_02",
+            "doc_id": "doc_example_01",
+            "version": "2026.1",
+            "chunk_id": "chk_example_02",
+            "title": "Quy chế đào tạo mẫu",
+            "effective_date": "2026-09-01",
+            "expires_on": "2027-08-31",
+            "excerpt": "Sinh viên khóa 2022 cần tích lũy đủ tín chỉ và đạt chuẩn ngoại ngữ.",
+            "location": {
+              "page": 13,
+              "section": "Chương III, Điều 16"
+            },
+            "file_url": "/uploads/quy-che-dao-tao-mau.pdf"
+          }
+        ],
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "clarification_required_again",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "status": "clarification_required",
+        "clarification_id": "cl_example_02",
+        "message": "Bạn đang hỏi hệ đào tạo chính quy hay văn bằng hai?",
+        "expires_at": "2026-12-03T03:05:00Z",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "refused",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "status": "refused",
+        "message": "Tài liệu hiện có mâu thuẫn về điều kiện áp dụng, không đủ căn cứ để kết luận.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "clarification_not_found",
+      "status": 404,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "clarification_not_found",
+        "message": "Mã làm rõ không tồn tại, đã dùng, đã hết hạn hoặc thuộc tài khoản khác.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "clarification_conflict",
+      "status": 409,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "clarification_conflict",
+        "message": "Mã làm rõ đang được xử lý.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "rate_limited",
+      "status": 429,
+      "headers": {
+        "Content-Type": "application/json",
+        "Retry-After": "120"
+      },
+      "body": {
+        "code": "rate_limited",
+        "message": "Đã vượt giới hạn tần suất hoặc quota hỏi đáp.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "service_unavailable",
+      "status": 503,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "service_unavailable",
+        "message": "Dịch vụ hỏi đáp tạm thời không khả dụng.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "deadline_exceeded",
+      "status": 504,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "deadline_exceeded",
+        "message": "Yêu cầu hỏi đáp vượt ngân sách 20 giây.",
+        "request_id": "req_example"
+      }
+    }
+  ]
+}

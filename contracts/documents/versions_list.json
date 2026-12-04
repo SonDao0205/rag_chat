@@ -1,0 +1,120 @@
+{
+  "contract": "documents.versions_list",
+  "kind": "http",
+  "version": "0.1.0",
+  "status": "draft",
+  "source": [
+    "docs/API.md#thao-tác-và-quyền",
+    "docs/DATABASE.md#3-siêu-dữ-liệu-và-trích-dẫn",
+    "docs/DATABASE.md#4-công-bố-và-gỡ-phiên-bản"
+  ],
+  "request": {
+    "method": "GET",
+    "path": "/documents/{doc_id}/versions",
+    "headers": {
+      "Authorization": "Bearer <token>"
+    },
+    "body": null
+  },
+  "responses": [
+    {
+      "name": "success",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "doc_id": "doc_example_01",
+        "items": [
+          {
+            "version": "2026.1",
+            "version_id": "ver_example_01",
+            "effective_date": "2026-09-01",
+            "expires_on": "2027-08-31",
+            "cohorts": [],
+            "read_groups": [
+              "student"
+            ],
+            "publish_status": "published",
+            "retrievable": true,
+            "file_hash": "sha256:9f2c1c7d8c0e4a1b3d5e7f9a0b2c4d6e8f0a1c3e5d7f9b1a2c4e6f8a0b1c3d5e",
+            "file_url": "/uploads/quy-che-dao-tao-mau.pdf",
+            "job_id": "job_example_01",
+            "created_at": "2026-12-03T02:01:12Z"
+          },
+          {
+            "version": "2025.3",
+            "version_id": "ver_example_03",
+            "effective_date": "2025-09-01",
+            "expires_on": "2026-08-31",
+            "cohorts": [
+              "K2021"
+            ],
+            "read_groups": [
+              "student"
+            ],
+            "publish_status": "published",
+            "retrievable": false,
+            "file_hash": "sha256:1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809",
+            "file_url": "/uploads/quy-che-dao-tao-mau-2025.pdf",
+            "job_id": "job_example_03",
+            "created_at": "2025-08-28T10:00:00Z"
+          },
+          {
+            "version": "2027.0",
+            "version_id": "ver_example_04",
+            "effective_date": "2027-09-01",
+            "expires_on": null,
+            "cohorts": [],
+            "read_groups": [
+              "student"
+            ],
+            "publish_status": "published",
+            "retrievable": false,
+            "file_hash": "sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0",
+            "file_url": "/uploads/quy-che-dao-tao-mau-2027.pdf",
+            "job_id": "job_example_04",
+            "created_at": "2026-11-30T09:15:00Z"
+          }
+        ],
+        "total": 3
+      }
+    },
+    {
+      "name": "not_found",
+      "status": 404,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "not_found",
+        "message": "Không tìm thấy tài liệu.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "unauthenticated",
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "unauthenticated",
+        "message": "Phiên đăng nhập không hợp lệ.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "forbidden",
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "forbidden",
+        "message": "Tài khoản không có quyền quản trị.",
+        "request_id": "req_example"
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "contract": "auth.logout",
+  "kind": "http",
+  "version": "0.1.0",
+  "status": "draft",
+  "source": [
+    "docs/API.md#thao-tác-và-quyền",
+    "docs/SECURITY.md#1-xác-thực-và-phân-quyền"
+  ],
+  "request": {
+    "method": "POST",
+    "path": "/auth/logout",
+    "headers": {
+      "Authorization": "Bearer <token>"
+    },
+    "body": {}
+  },
+  "responses": [
+    {
+      "name": "success",
+      "status": 204,
+      "headers": {
+        "Set-Cookie": "uploads_session=<token>; Path=/uploads/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"
+      },
+      "body": null
+    },
+    {
+      "name": "unauthenticated",
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "unauthenticated",
+        "message": "Phiên đăng nhập không hợp lệ.",
+        "request_id": "req_example"
+      }
+    }
+  ]
+}

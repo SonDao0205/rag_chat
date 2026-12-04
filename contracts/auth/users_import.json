@@ -1,0 +1,132 @@
+{
+  "contract": "auth.users_import",
+  "kind": "http",
+  "version": "0.1.0",
+  "status": "draft",
+  "source": [
+    "docs/API.md#thao-tác-và-quyền",
+    "docs/SECURITY.md#1-xác-thực-và-phân-quyền",
+    "docs/REQUIREMENTS.md#7-tài-khoản-và-vận-hành"
+  ],
+  "request": {
+    "method": "POST",
+    "path": "/users/import",
+    "headers": {
+      "Authorization": "Bearer <token>"
+    },
+    "body": null,
+    "content_type": "multipart/form-data",
+    "parts": [
+      {
+        "name": "file",
+        "type": "file",
+        "filename": "danh-sach-tai-khoan-mau.csv",
+        "media_type": "text/csv"
+      }
+    ]
+  },
+  "responses": [
+    {
+      "name": "imported",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "results": [
+          {
+            "row": 2,
+            "status": "created",
+            "username": "sv_example_02",
+            "user_id": "usr_example_02"
+          },
+          {
+            "row": 3,
+            "status": "duplicate",
+            "username": "sv_example_01",
+            "user_id": "usr_example_01",
+            "error": {
+              "code": "duplicate_account",
+              "message": "Tài khoản đã tồn tại."
+            }
+          },
+          {
+            "row": 4,
+            "status": "error",
+            "username": "",
+            "error": {
+              "code": "invalid_row",
+              "message": "Thiếu định danh đăng nhập."
+            }
+          }
+        ],
+        "summary": {
+          "total": 3,
+          "created": 1,
+          "duplicate": 1,
+          "errors": 1
+        }
+      }
+    },
+    {
+      "name": "file_too_large",
+      "status": 413,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "file_too_large",
+        "message": "Tệp nhập vượt giới hạn kích thước.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "unsupported_media_type",
+      "status": 415,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "unsupported_media_type",
+        "message": "Chỉ chấp nhận tệp CSV cho thao tác nhập theo lô.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "invalid_input",
+      "status": 422,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "invalid_input",
+        "message": "Tệp nhập sai cấu trúc hoặc thiếu cột bắt buộc.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "unauthenticated",
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "unauthenticated",
+        "message": "Phiên đăng nhập không hợp lệ.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "forbidden",
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "forbidden",
+        "message": "Tài khoản không có quyền quản trị.",
+        "request_id": "req_example"
+      }
+    }
+  ]
+}

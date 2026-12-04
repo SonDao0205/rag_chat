@@ -1,0 +1,67 @@
+{
+  "contract": "auth.users_list",
+  "kind": "http",
+  "version": "0.1.0",
+  "status": "draft",
+  "source": [
+    "docs/API.md#thao-tác-và-quyền",
+    "docs/SECURITY.md#1-xác-thực-và-phân-quyền"
+  ],
+  "request": {
+    "method": "GET",
+    "path": "/users",
+    "headers": {
+      "Authorization": "Bearer <token>"
+    },
+    "body": null
+  },
+  "responses": [
+    {
+      "name": "success",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "items": [
+          {
+            "user_id": "usr_example_01",
+            "username": "sv_example_01",
+            "full_name": "Nguyễn Văn Mẫu",
+            "role": "user",
+            "read_groups": [
+              "student"
+            ],
+            "cohort": "K2022",
+            "status": "active"
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "name": "unauthenticated",
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "unauthenticated",
+        "message": "Phiên đăng nhập không hợp lệ.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "forbidden",
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "forbidden",
+        "message": "Tài khoản không có quyền quản trị.",
+        "request_id": "req_example"
+      }
+    }
+  ]
+}

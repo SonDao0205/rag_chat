@@ -1,0 +1,90 @@
+{
+  "contract": "auth.login",
+  "kind": "http",
+  "version": "0.1.0",
+  "status": "draft",
+  "source": [
+    "docs/API.md#thao-tác-và-quyền",
+    "docs/API.md#lỗi-http-dự-kiến",
+    "docs/SECURITY.md#1-xác-thực-và-phân-quyền"
+  ],
+  "request": {
+    "method": "POST",
+    "path": "/auth/login",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "username": "sv_example_01",
+      "password": "MatKhauMau#01"
+    }
+  },
+  "responses": [
+    {
+      "name": "success",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Set-Cookie": "uploads_session=<token>; Path=/uploads/; HttpOnly; Secure; SameSite=Lax"
+      },
+      "body": {
+        "access_token": "<jwt>",
+        "token_type": "Bearer",
+        "expires_at": "2026-12-03T09:00:00Z",
+        "role": "user",
+        "read_groups": [
+          "student"
+        ],
+        "cohort": "K2022",
+        "user": {
+          "user_id": "usr_example_01",
+          "username": "sv_example_01",
+          "full_name": "Nguyễn Văn Mẫu",
+          "role": "user",
+          "read_groups": [
+            "student"
+          ],
+          "cohort": "K2022",
+          "status": "active"
+        }
+      }
+    },
+    {
+      "name": "invalid_credentials",
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "invalid_credentials",
+        "message": "Thông tin đăng nhập không đúng.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "account_locked",
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "invalid_credentials",
+        "message": "Thông tin đăng nhập không đúng.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "rate_limited",
+      "status": 429,
+      "headers": {
+        "Content-Type": "application/json",
+        "Retry-After": "60"
+      },
+      "body": {
+        "code": "rate_limited",
+        "message": "Quá nhiều lần thử đăng nhập. Vui lòng thử lại sau.",
+        "request_id": "req_example"
+      }
+    }
+  ]
+}

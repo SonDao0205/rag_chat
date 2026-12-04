@@ -1,0 +1,75 @@
+{
+  "contract": "documents.restore",
+  "kind": "http",
+  "version": "0.1.0",
+  "status": "draft",
+  "source": [
+    "docs/API.md#thao-tác-và-quyền",
+    "docs/DATABASE.md#4-công-bố-và-gỡ-phiên-bản",
+    "docs/WORKFLOW.md#1-luồng-nạp-tài-liệu"
+  ],
+  "request": {
+    "method": "POST",
+    "path": "/documents/{doc_id}/restore",
+    "headers": {
+      "Authorization": "Bearer <token>"
+    },
+    "body": {}
+  },
+  "responses": [
+    {
+      "name": "restored",
+      "status": 204,
+      "headers": {},
+      "body": null
+    },
+    {
+      "name": "restore_conflict",
+      "status": 409,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "restore_conflict",
+        "message": "Dữ liệu tệp, chunk hoặc vector cần cho khôi phục không còn nguyên.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "not_found",
+      "status": 404,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "not_found",
+        "message": "Không tìm thấy tài liệu.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "unauthenticated",
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "unauthenticated",
+        "message": "Phiên đăng nhập không hợp lệ.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "forbidden",
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "forbidden",
+        "message": "Tài khoản không có quyền quản trị.",
+        "request_id": "req_example"
+      }
+    }
+  ]
+}

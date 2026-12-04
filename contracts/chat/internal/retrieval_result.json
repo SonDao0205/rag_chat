@@ -1,0 +1,65 @@
+{
+  "contract": "chat.internal.retrieval_result",
+  "kind": "internal",
+  "version": "0.1.0",
+  "status": "draft",
+  "source": [
+    "docs/WORKFLOW.md#2-luồng-hỏi-đáp-trực-tuyến",
+    "docs/DATABASE.md#4-công-bố-và-gỡ-phiên-bản",
+    "docs/REQUIREMENTS.md#2-hỏi-đáp-và-định-tuyến"
+  ],
+  "producer": "retrieval",
+  "consumers": [
+    "chat.service",
+    "chat.verification"
+  ],
+  "examples": [
+    {
+      "name": "evidence_found",
+      "value": {
+        "query": "Điều kiện tốt nghiệp của khóa 2022 là gì?",
+        "version_ids": [
+          "ver_example_01",
+          "ver_example_02"
+        ],
+        "candidates": [
+          {
+            "chunk_id": "chk_example_01",
+            "version_id": "ver_example_01",
+            "doc_id": "doc_example_01",
+            "version": "2026.1",
+            "title": "Quy chế đào tạo mẫu",
+            "excerpt": "Sinh viên khóa 2022 cần tích lũy đủ tín chỉ và đạt chuẩn ngoại ngữ.",
+            "location": {
+              "page": 12,
+              "section": "Chương III, Điều 15"
+            },
+            "effective_date": "2026-09-01",
+            "expires_on": "2027-08-31",
+            "file_url": "/uploads/quy-che-dao-tao-mau.pdf",
+            "scores": {
+              "dense": 0.81,
+              "bm25": 7.4,
+              "rrf": 0.032,
+              "rerank": 0.92
+            }
+          }
+        ],
+        "top_score": 0.92,
+        "supplemental_round_used": false,
+        "insufficient_evidence": false
+      }
+    },
+    {
+      "name": "no_eligible_version",
+      "value": {
+        "query": "Quy định lịch thi cá nhân học kỳ này?",
+        "version_ids": [],
+        "candidates": [],
+        "top_score": null,
+        "supplemental_round_used": false,
+        "insufficient_evidence": true
+      }
+    }
+  ]
+}

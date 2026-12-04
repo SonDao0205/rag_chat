@@ -1,0 +1,47 @@
+{
+  "contract": "chat.internal.generator_draft",
+  "kind": "internal",
+  "version": "0.1.0",
+  "status": "draft",
+  "source": [
+    "docs/WORKFLOW.md#2-luồng-hỏi-đáp-trực-tuyến",
+    "docs/REQUIREMENTS.md#3-kiểm-chứng-và-trích-dẫn",
+    "docs/SECURITY.md#3-dữ-liệu-gửi-đến-mô-hình"
+  ],
+  "producer": "chat.generation",
+  "consumers": [
+    "chat.verification",
+    "chat.service"
+  ],
+  "examples": [
+    {
+      "name": "cited_draft",
+      "value": {
+        "draft_id": "draft_example_01",
+        "answer_markdown": "Sinh viên khóa 2022 cần tích lũy đủ tín chỉ [1] và đạt chuẩn ngoại ngữ [2] để xét tốt nghiệp.",
+        "claims": [
+          {
+            "claim_id": "claim_example_01",
+            "text": "Sinh viên khóa 2022 cần tích lũy đủ tín chỉ",
+            "citation_ids": [
+              "cit_example_01"
+            ]
+          },
+          {
+            "claim_id": "claim_example_02",
+            "text": "Sinh viên khóa 2022 cần đạt chuẩn ngoại ngữ",
+            "citation_ids": [
+              "cit_example_02"
+            ]
+          }
+        ],
+        "context_chunk_ids": [
+          "chk_example_01",
+          "chk_example_02"
+        ],
+        "model": "mock-generator-v1",
+        "generated_at": "2026-12-03T02:10:05Z"
+      }
+    }
+  ]
+}

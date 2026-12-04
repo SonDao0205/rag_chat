@@ -1,0 +1,70 @@
+{
+  "contract": "chat.internal.chunk",
+  "kind": "internal",
+  "version": "0.1.0",
+  "status": "draft",
+  "source": [
+    "docs/DATABASE.md#2-tiền-xử-lý-và-chia-đoạn",
+    "docs/DATABASE.md#3-siêu-dữ-liệu-và-trích-dẫn",
+    "docs/DATABASE.md#4-công-bố-và-gỡ-phiên-bản"
+  ],
+  "producer": "documents.parsing",
+  "consumers": [
+    "indexing.dense",
+    "indexing.bm25",
+    "retrieval"
+  ],
+  "examples": [
+    {
+      "name": "text_chunk",
+      "value": {
+        "chunk_id": "chk_example_01",
+        "version_id": "ver_example_01",
+        "doc_id": "doc_example_01",
+        "version": "2026.1",
+        "chunk_index": 12,
+        "text": "Sinh viên khóa 2022 cần tích lũy đủ tín chỉ và đạt chuẩn ngoại ngữ để xét tốt nghiệp.",
+        "location": {
+          "page": 12,
+          "section": "Chương III, Điều 15",
+          "paragraph": 2
+        },
+        "token_count": 22,
+        "cohorts": [],
+        "effective_date": "2026-09-01",
+        "expires_on": "2027-08-31"
+      }
+    },
+    {
+      "name": "tuition_table_row_chunk",
+      "value": {
+        "chunk_id": "chk_example_02",
+        "version_id": "ver_example_02",
+        "doc_id": "doc_example_02",
+        "version": "2026.1",
+        "chunk_index": 31,
+        "text": "Bảng học phí năm học 2026-2027. Ngành Công nghệ thông tin, khóa 2022: 1.200.000 đồng/tín chỉ. Đơn vị: đồng. Áp dụng cho hệ chính quy.",
+        "location": {
+          "page": 7,
+          "section": "Bảng 2",
+          "paragraph": 1
+        },
+        "token_count": 30,
+        "table": {
+          "caption": "Học phí năm học 2026-2027",
+          "row": {
+            "program": "Công nghệ thông tin",
+            "cohort": "K2022",
+            "price_per_credit": 1200000,
+            "currency": "VND"
+          }
+        },
+        "cohorts": [
+          "K2022"
+        ],
+        "effective_date": "2026-09-01",
+        "expires_on": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "contract": "chat.internal.planner_output",
+  "kind": "internal",
+  "version": "0.1.0",
+  "status": "draft",
+  "source": [
+    "docs/WORKFLOW.md#2-luồng-hỏi-đáp-trực-tuyến",
+    "docs/REQUIREMENTS.md#2-hỏi-đáp-và-định-tuyến",
+    "docs/DATABASE.md#4-công-bố-và-gỡ-phiên-bản"
+  ],
+  "producer": "chat.routing",
+  "consumers": [
+    "retrieval",
+    "chat.service"
+  ],
+  "examples": [
+    {
+      "name": "multi_intent_plan",
+      "value": {
+        "classification": "multi_intent",
+        "in_scope": true,
+        "queries": [
+          {
+            "query_id": "q1",
+            "text": "Điều kiện tốt nghiệp khóa 2022",
+            "intent": "dieu_kien_tot_nghiep",
+            "cohort": "K2022"
+          },
+          {
+            "query_id": "q2",
+            "text": "Chuẩn ngoại ngữ đầu ra khóa 2022",
+            "intent": "chuan_ngoai_ngu",
+            "cohort": "K2022"
+          }
+        ],
+        "scope": {
+          "cohort": "K2022",
+          "cohort_source": "question",
+          "read_groups": [
+            "student"
+          ]
+        },
+        "clarification": null,
+        "plan_valid": true,
+        "repair_attempted": false,
+        "fallback_to_original": false
+      }
+    },
+    {
+      "name": "clarification_needed",
+      "value": {
+        "classification": "ambiguous",
+        "in_scope": true,
+        "queries": [],
+        "scope": {
+          "cohort": null,
+          "cohort_source": "none",
+          "read_groups": [
+            "student"
+          ]
+        },
+        "clarification": {
+          "required": true,
+          "field": "cohort",
+          "question": "Bạn cho biết đang áp dụng quy chế cho khóa nào?"
+        },
+        "plan_valid": true,
+        "repair_attempted": false,
+        "fallback_to_original": false
+      }
+    },
+    {
+      "name": "invalid_plan_fallback",
+      "value": {
+        "classification": "multi_intent",
+        "in_scope": true,
+        "queries": [],
+        "scope": {
+          "cohort": "K2022",
+          "cohort_source": "profile",
+          "read_groups": [
+            "student"
+          ]
+        },
+        "clarification": null,
+        "plan_valid": false,
+        "repair_attempted": true,
+        "fallback_to_original": true,
+        "error": {
+          "code": "plan_invalid",
+          "message": "Kế hoạch có truy vấn con trùng lặp hoặc ngoài phạm vi."
+        }
+      }
+    }
+  ]
+}
