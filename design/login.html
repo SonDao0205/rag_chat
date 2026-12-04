@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng Nhập Hệ Thống — TriThức EduRAG</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0D9488',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#003B1B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#14532D',
+        'light-on-primary-container': '#87C695',
+        'light-secondary': '#4D6451',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE7CE',
+        'light-on-secondary-container': '#516855',
+        'light-tertiary': '#003934',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00524B',
+        'light-on-tertiary-container': '#5BC9BC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF4',
+        'light-on-background': '#191C19',
+        'light-surface': '#F8FAF4',
+        'light-surface-dim': '#D8DBD5',
+        'light-surface-bright': '#F8FAF4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4EE',
+        'light-surface-container': '#ECEFE9',
+        'light-surface-container-high': '#E7E9E3',
+        'light-surface-container-highest': '#E1E3DD',
+        'light-on-surface': '#191C19',
+        'light-surface-variant': '#DCE5DA',
+        'light-on-surface-variant': '#404941',
+        'light-outline': '#717970',
+        'light-outline-variant': '#C0C9BE',
+        'light-inverse-surface': '#2E312D',
+        'light-inverse-on-surface': '#EFF2EB',
+        'light-inverse-primary': '#96D5A3',
+        'dark-primary': '#96D5A3',
+        'dark-on-primary': '#00391A',
+        'dark-primary-container': '#14532D',
+        'dark-on-primary-container': '#87C695',
+        'dark-secondary': '#B3CDB5',
+        'dark-on-secondary': '#1F3525',
+        'dark-secondary-container': '#354C3A',
+        'dark-on-secondary-container': '#A2BCA4',
+        'dark-tertiary': '#6BD8CB',
+        'dark-on-tertiary': '#003732',
+        'dark-tertiary-container': '#00524B',
+        'dark-on-tertiary-container': '#5BC9BC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111411',
+        'dark-on-background': '#E1E3DD',
+        'dark-surface': '#111411',
+        'dark-surface-dim': '#111411',
+        'dark-surface-bright': '#373A36',
+        'dark-surface-container-lowest': '#0C0F0C',
+        'dark-surface-container-low': '#191C19',
+        'dark-surface-container': '#1D201D',
+        'dark-surface-container-high': '#272B27',
+        'dark-surface-container-highest': '#323632',
+        'dark-on-surface': '#E1E3DD',
+        'dark-surface-variant': '#404941',
+        'dark-on-surface-variant': '#C0C9BE',
+        'dark-outline': '#8A9389',
+        'dark-outline-variant': '#404941',
+        'dark-inverse-surface': '#E1E3DD',
+        'dark-inverse-on-surface': '#2E312D',
+        'dark-inverse-primary': '#2E6A41',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <main class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Editorial Academic Panel -->
+    <section aria-label="Giới thiệu hệ thống" class="lg:col-span-5 bg-light-primary text-light-on-primary p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-DEFAULT bg-light-primary-container border border-light-on-primary-container text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]">school</span>
+        </div>
+        <div>
+          <p class="font-title text-title-md text-light-on-primary leading-tight" data-design-text-token="title-md">TriThức EduRAG</p>
+          <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">THPT Chuyên Lê Quý Đôn</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md max-w-md">
+        <h1 class="font-headline text-headline-lg text-light-on-primary text-balance" data-design-text-token="headline-lg">
+          Tra cứu tài liệu nhà trường nhanh chóng, chính xác theo phân quyền.
+        </h1>
+        <p class="font-body text-body-md text-light-on-primary-container text-pretty" data-design-text-token="body-md">
+          Hệ thống hỏi đáp AI sử dụng kho văn bản nội bộ đã được kiểm duyệt. Tài khoản và quyền truy cập từng nhóm tài liệu được cấp trực tiếp bởi Quản trị viên.
+        </p>
+
+        <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-primary-container">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-light-on-primary-container">verified_user</span>
+            <span class="font-body text-body-sm text-light-on-primary" data-design-text-token="body-sm">Phân quyền tài liệu theo vai trò (Học sinh, Giáo viên, Admin)</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-light-on-primary-container">menu_book</span>
+            <span class="font-body text-body-sm text-light-on-primary" data-design-text-token="body-sm">Trích dẫn nguồn văn bản, số trang và điều khoản cụ thể</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-light-on-primary-container">lock</span>
+            <span class="font-body text-body-sm text-light-on-primary" data-design-text-token="body-sm">Không hỗ trợ tự đăng ký bên ngoài phạm vi nhà trường</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="font-mono text-mono-md text-light-on-primary-container" data-design-text-token="mono-md">
+        Năm học 2026–2027 · Cổng thông tin nội bộ
+      </p>
+    </section>
+
+    <!-- Right Centered Login Card -->
+    <section aria-label="Biểu mẫu đăng nhập" class="lg:col-span-7 bg-light-surface flex items-center justify-center p-gutter-xl">
+      <div class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+            Đăng nhập tài khoản
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Sử dụng tài khoản trường học do Quản trị viên cấp để truy cập hệ thống hỏi đáp.
+          </p>
+        </header>
+
+        <form id="login-form" class="flex flex-col gap-gutter-md">
+          <!-- Email / Tên đăng nhập -->
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email nhà trường</span>
+            <input id="login-email" type="email" required placeholder="vi.du@lqdon.edu.vn" class="w-full rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+
+          <!-- Mật khẩu -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <label for="login-password" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Mật khẩu</label>
+            </div>
+            <div class="relative flex items-center">
+              <input id="login-password" type="password" required placeholder="Nhập mật khẩu được cấp" class="w-full rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant pl-gutter-md pr-10 py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button id="toggle-password" type="button" aria-label="Hiện hoặc ẩn mật khẩu" class="absolute right-gutter-sm p-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+                <span id="eye-icon" class="material-symbols-outlined text-[18px]">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Remember session -->
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" checked class="rounded text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Duy trì đăng nhập trên thiết bị này</span>
+            </label>
+          </div>
+
+          <!-- Primary Submit -->
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg">Đăng nhập vào hệ thống</span>
+          </button>
+        </form>
+
+        <!-- Notice: Admin-provisioned only (No self-registration) -->
+        
+
+        <!-- Quick Demo Navigation Links -->
+        
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('toggle-password');
+      const pwdInput = document.getElementById('login-password');
+      const eyeIcon = document.getElementById('eye-icon');
+      const form = document.getElementById('login-form');
+
+      toggleBtn.addEventListener('click', function () {
+        const isPwd = pwdInput.type === 'password';
+        pwdInput.type = isPwd ? 'text' : 'password';
+        eyeIcon.textContent = isPwd ? 'visibility_off' : 'visibility';
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value.toLowerCase();
+        if (email.includes('admin') || email.includes('ha')) {
+          window.location.href = '../admin-dashboard/AdminDashboard.html';
+        } else {
+          window.location.href = '../client-chat/ClientChat.html';
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

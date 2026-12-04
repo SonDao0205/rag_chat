@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xem Trước Modal Quản Trị — TriThức EduRAG</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0D9488',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#003B1B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#14532D',
+        'light-on-primary-container': '#87C695',
+        'light-secondary': '#4D6451',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE7CE',
+        'light-on-secondary-container': '#516855',
+        'light-tertiary': '#003934',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00524B',
+        'light-on-tertiary-container': '#5BC9BC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF4',
+        'light-on-background': '#191C19',
+        'light-surface': '#F8FAF4',
+        'light-surface-dim': '#D8DBD5',
+        'light-surface-bright': '#F8FAF4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4EE',
+        'light-surface-container': '#ECEFE9',
+        'light-surface-container-high': '#E7E9E3',
+        'light-surface-container-highest': '#E1E3DD',
+        'light-on-surface': '#191C19',
+        'light-surface-variant': '#DCE5DA',
+        'light-on-surface-variant': '#404941',
+        'light-outline': '#717970',
+        'light-outline-variant': '#C0C9BE',
+        'light-inverse-surface': '#2E312D',
+        'light-inverse-on-surface': '#EFF2EB',
+        'light-inverse-primary': '#96D5A3',
+        'dark-primary': '#96D5A3',
+        'dark-on-primary': '#00391A',
+        'dark-primary-container': '#14532D',
+        'dark-on-primary-container': '#87C695',
+        'dark-secondary': '#B3CDB5',
+        'dark-on-secondary': '#1F3525',
+        'dark-secondary-container': '#354C3A',
+        'dark-on-secondary-container': '#A2BCA4',
+        'dark-tertiary': '#6BD8CB',
+        'dark-on-tertiary': '#003732',
+        'dark-tertiary-container': '#00524B',
+        'dark-on-tertiary-container': '#5BC9BC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111411',
+        'dark-on-background': '#E1E3DD',
+        'dark-surface': '#111411',
+        'dark-surface-dim': '#111411',
+        'dark-surface-bright': '#373A36',
+        'dark-surface-container-lowest': '#0C0F0C',
+        'dark-surface-container-low': '#191C19',
+        'dark-surface-container': '#1D201D',
+        'dark-surface-container-high': '#272B27',
+        'dark-surface-container-highest': '#323632',
+        'dark-on-surface': '#E1E3DD',
+        'dark-surface-variant': '#404941',
+        'dark-on-surface-variant': '#C0C9BE',
+        'dark-outline': '#8A9389',
+        'dark-outline-variant': '#404941',
+        'dark-inverse-surface': '#E1E3DD',
+        'dark-inverse-on-surface': '#2E312D',
+        'dark-inverse-primary': '#2E6A41',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] relative grid grid-cols-1 lg:grid-cols-[288px_1fr]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Background Admin Shell (Tonal wireframe behind modal) -->
+    <aside aria-hidden="true" class="min-h-[1024px] bg-light-surface-container-low border-r border-light-outline-variant flex flex-col p-gutter-md gap-gutter-lg pointer-events-none select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex items-center gap-gutter-sm px-gutter-xs pt-gutter-xs">
+        <div class="w-9 h-9 rounded-DEFAULT bg-light-primary"></div>
+        <div class="flex flex-col gap-gutter-xs flex-1">
+          <div class="h-4 w-28 rounded-sm bg-light-surface-container-high"></div>
+          <div class="h-3 w-36 rounded-sm bg-light-surface-container"></div>
+        </div>
+      </div>
+      <div class="flex flex-col gap-gutter-xs mt-gutter-sm">
+        <div class="h-10 w-full rounded-DEFAULT bg-light-secondary-container"></div>
+        <div class="h-10 w-full rounded-DEFAULT bg-light-surface-container"></div>
+      </div>
+    </aside>
+
+    <main aria-hidden="true" class="min-h-[1024px] bg-light-surface px-gutter-xl py-gutter-lg flex flex-col gap-gutter-xl pointer-events-none select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <header class="flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="h-8 w-72 rounded-sm bg-light-surface-container-high"></div>
+          <div class="h-4 w-96 rounded-sm bg-light-surface-container"></div>
+        </div>
+      </header>
+      <section class="grid grid-cols-4 gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg h-32"></div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg h-32"></div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg h-32"></div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg h-32"></div>
+      </section>
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md h-64"></section>
+    </main>
+
+    <!-- Active Modal Overlay (Centered, Visibly Rendered) -->
+    <div role="dialog" aria-modal="true" aria-labelledby="modal-preview-title" class="fixed inset-0 z-50 bg-light-on-surface/40 flex items-center justify-center p-gutter-xl">
+      <div class="w-full max-w-xl bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Modal Header + Preview Switcher -->
+        <header class="flex flex-col gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 id="modal-preview-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+              Thêm tài liệu mới
+            </h2>
+            <a href="../admin-dashboard/AdminDashboard.html" aria-label="Đóng modal" class="p-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">close</span>
+            </a>
+          </div>
+
+          <!-- Switcher để xem nhanh các dạng Modal Thêm / Sửa / Xóa / Cấp tài khoản -->
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Chuyển xem các mẫu modal">
+            <button type="button" data-tab="add-doc" class="modal-tab px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Thêm tài liệu</button>
+            <button type="button" data-tab="edit-doc" class="modal-tab px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md" data-design-text-token="label-md">Sửa tài liệu</button>
+            <button type="button" data-tab="delete-doc" class="modal-tab px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md" data-design-text-token="label-md">Xác nhận xóa</button>
+            <button type="button" data-tab="add-user" class="modal-tab px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md" data-design-text-token="label-md">Cấp tài khoản</button>
+          </div>
+        </header>
+
+        <!-- TAB 1: Modal Thêm tài liệu (Mặc định hiển thị) -->
+        <form id="panel-add-doc" class="modal-panel flex flex-col gap-gutter-md">
+          <label class="border-2 border-dashed border-light-outline-variant rounded-md bg-light-surface-container-low hover:border-light-primary p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-xs cursor-pointer">
+            <div class="w-11 h-11 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]">upload_file</span>
+            </div>
+            <p class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Chọn hoặc kéo thả tệp PDF, DOCX, TXT</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Dung lượng tối đa 25 MB · Tự động tách đoạn vector</p>
+            <input type="file" accept=".pdf,.doc,.docx,.txt" class="sr-only">
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Nhóm tài liệu</span>
+              <select class="w-full rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option>Quy chế &amp; Nội quy</option>
+                <option>Lịch thi &amp; Tuyển sinh</option>
+                <option>Đề cương ôn tập</option>
+                <option>Biểu mẫu học vụ</option>
+                <option>Tài liệu nội bộ giáo viên</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Quyền truy cập Role</span>
+              <select class="w-full rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option>Học sinh &amp; Giáo viên</option>
+                <option>Chỉ Giáo viên &amp; Admin</option>
+                <option>Chỉ Quản trị viên</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="flex items-center gap-gutter-sm cursor-pointer">
+            <input type="checkbox" checked class="rounded text-light-primary focus:ring-light-primary">
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Bật dùng làm AI Context ngay sau khi tải lên</span>
+          </label>
+
+          <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+            <a href="../admin-dashboard/AdminDashboard.html" class="px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container" data-design-text-token="label-lg">Hủy</a>
+            <button type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container" data-design-text-token="label-lg">Tải lên &amp; Lập chỉ mục</button>
+          </footer>
+        </form>
+
+        <!-- TAB 2: Modal Sửa tài liệu -->
+        <form id="panel-edit-doc" class="modal-panel hidden flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Tên tài liệu</span>
+            <input type="text" value="Quy_che_thi_HK1_2026.pdf" class="w-full rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Nhóm tài liệu</span>
+            <select class="w-full rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface">
+              <option>Quy chế &amp; Nội quy</option>
+              <option>Lịch thi &amp; Tuyển sinh</option>
+              <option>Đề cương ôn tập</option>
+            </select>
+          </label>
+          <label class="flex items-center gap-gutter-sm cursor-pointer">
+            <input type="checkbox" checked class="rounded text-light-primary focus:ring-light-primary">
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Cho phép AI sử dụng làm Context</span>
+          </label>
+          <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+            <button type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg" data-design-text-token="label-lg">Hủy</button>
+            <button type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg" data-design-text-token="label-lg">Lưu thay đổi</button>
+          </footer>
+        </form>
+
+        <!-- TAB 3: Modal Xác nhận xóa -->
+        <div id="panel-delete-doc" class="modal-panel hidden flex flex-col gap-gutter-md">
+          <div class="p-gutter-md rounded-DEFAULT bg-light-error-container text-light-on-error-container flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5">warning</span>
+            <p class="font-body text-body-md" data-design-text-token="body-md">
+              Bạn có chắc chắn muốn xóa <strong>Ghi_chu_clb_ngoai_khoa.txt</strong> khỏi kho dữ liệu Vector? Hành động này không thể hoàn tác.
+            </p>
+          </div>
+          <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+            <button type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg" data-design-text-token="label-lg">Hủy</button>
+            <button type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-light-error text-light-on-error font-label text-label-lg" data-design-text-token="label-lg">Xác nhận xóa</button>
+          </footer>
+        </div>
+
+        <!-- TAB 4: Modal Cấp tài khoản -->
+        <form id="panel-add-user" class="modal-panel hidden flex flex-col gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Họ và tên</span>
+            <input type="text" placeholder="Ví dụ: Lê Hoàng Nam" class="w-full rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface">
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email nhà trường</span>
+              <input type="email" placeholder="nam.lh@lqdon.edu.vn" class="w-full rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Vai trò (Role)</span>
+              <select class="w-full rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface">
+                <option>Học sinh</option>
+                <option>Giáo viên</option>
+                <option>Quản trị viên</option>
+              </select>
+            </label>
+          </div>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Mật khẩu tạm thời</span>
+            <input type="text" value="Lqdon@2026" class="w-full rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-xs font-mono text-mono-md text-light-on-surface">
+          </label>
+          <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant mt-gutter-xs">
+            <button type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg" data-design-text-token="label-lg">Hủy</button>
+            <button type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg" data-design-text-token="label-lg">Cấp tài khoản</button>
+          </footer>
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.modal-tab');
+      const panels = document.querySelectorAll('.modal-panel');
+      const titleEl = document.getElementById('modal-preview-title');
+      const titles = {
+        'add-doc': 'Thêm tài liệu mới',
+        'edit-doc': 'Sửa thông tin tài liệu',
+        'delete-doc': 'Xác nhận xóa tài liệu',
+        'add-user': 'Cấp tài khoản mới'
+      };
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const target = tab.getAttribute('data-tab');
+          titleEl.textContent = titles[target] || 'Modal';
+          tabs.forEach(function (t) {
+            t.className = 'modal-tab px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md';
+          });
+          tab.className = 'modal-tab px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md';
+          panels.forEach(function (p) { p.classList.add('hidden'); });
+          document.getElementById('panel-' + target).classList.remove('hidden');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
