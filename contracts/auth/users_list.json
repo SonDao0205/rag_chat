@@ -1,11 +1,12 @@
 {
   "contract": "auth.users_list",
   "kind": "http",
-  "version": "0.1.0",
-  "status": "draft",
+  "version": "1.0.0",
+  "status": "approved",
   "source": [
     "docs/API.md#thao-tác-và-quyền",
-    "docs/SECURITY.md#1-xác-thực-và-phân-quyền"
+    "docs/SECURITY.md#1-xác-thực-và-phân-quyền",
+    "docs/.plans/261203-1600-phan-ra-trien-khai-rag-ptit/phase-01-tai-khoan-va-phan-quyen.md"
   ],
   "request": {
     "method": "GET",
@@ -26,17 +27,33 @@
         "items": [
           {
             "user_id": "usr_example_01",
-            "username": "sv_example_01",
+            "email": "sinhvien.mau@example.com",
             "full_name": "Nguyễn Văn Mẫu",
-            "role": "user",
-            "read_groups": [
-              "student"
-            ],
+            "role": "student",
             "cohort": "K2022",
-            "status": "active"
+            "status": "active",
+            "is_change_pass": true
+          },
+          {
+            "user_id": "usr_example_02",
+            "email": "giangvien.mau@example.com",
+            "full_name": "Trần Thị Mẫu",
+            "role": "lecturer",
+            "cohort": null,
+            "status": "active",
+            "is_change_pass": false
+          },
+          {
+            "user_id": "usr_example_03",
+            "email": "quantri.mau@example.com",
+            "full_name": "Lê Văn Mẫu",
+            "role": "admin",
+            "cohort": null,
+            "status": "locked",
+            "is_change_pass": true
           }
         ],
-        "total": 1
+        "total": 3
       }
     },
     {
@@ -60,6 +77,18 @@
       "body": {
         "code": "forbidden",
         "message": "Tài khoản không có quyền quản trị.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "password_change_required",
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "password_change_required",
+        "message": "Tài khoản phải đổi mật khẩu tạm trước khi dùng chức năng này.",
         "request_id": "req_example"
       }
     }

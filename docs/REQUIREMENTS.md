@@ -4,10 +4,10 @@
 
 ## 1. Quản lý kho tài liệu
 
-- Admin nạp PDF có lớp văn bản, DOCX hoặc TXT cùng metadata phiên bản, phạm vi áp dụng, ngày bắt đầu hiệu lực, ngày kết thúc nếu có và danh sách nhóm được đọc. Thông báo có thời hạn cần ngày kết thúc. Tệp sai định dạng, quá giới hạn, hỏng, không đọc được hoặc còn dữ liệu cá nhân bị loại trước khi truy xuất.
-- API nhận tác vụ trả `202` và `job_id`. Admin theo dõi `processing`, `ready` hoặc `failed`. Nạp lặp cùng phiên bản không phát sinh chunk mới. Bản nạp thành công chỉ xuất hiện khi cả hai chỉ mục đã sẵn sàng và phiên bản đủ điều kiện phục vụ.
-- Admin xem lịch sử, sửa metadata, gỡ và khôi phục tài liệu được giữ lại. Gỡ loại mọi phiên bản khỏi truy xuất và chặn mở tệp. Khôi phục đổi trạng thái, dùng lại tệp, chunk và vector hiện có.
-- **Nghiệm thu** bằng hai khóa học có quy chế khác nhau, bản đang hiệu lực, bản có hiệu lực trong tương lai, bản hết hiệu lực và bản cũ nạp muộn. Kiểm tra đổi ngày, sửa metadata, gỡ và khôi phục cùng tệp. Ngắt backend khi tác vụ đang chạy, khởi động lại và theo dõi cùng `job_id`. Kiểm tra nạp dở không tạo chunk hoặc vector trùng và bản cũ vẫn phục vụ nếu bản mới lỗi.
+- Admin nạp PDF có lớp văn bản, DOCX hoặc TXT cùng metadata phiên bản, phạm vi áp dụng, ngày bắt đầu hiệu lực, ngày kết thúc nếu có cùng nhóm tài liệu, ngưỡng role và cờ context. Tệp tải lên tối đa 30 MB. Thông báo có thời hạn cần ngày kết thúc. Tệp sai định dạng, quá giới hạn, hỏng, không đọc được hoặc còn dữ liệu cá nhân bị loại trước khi truy xuất.
+- API trả `202`, `job_id` và `queue_position` ngay sau khi xếp hàng. Một luồng nạp xử lý tuần tự. Admin theo dõi `queued`, `processing`, `ready` hoặc `failed`. Nạp lặp cùng phiên bản không phát sinh chunk mới. Bản nạp thành công chỉ xuất hiện khi cả hai chỉ mục đã sẵn sàng và phiên bản đủ điều kiện phục vụ.
+- Admin xem lịch sử, sửa metadata và xóa vĩnh viễn tài liệu. Xóa loại mọi phiên bản khỏi truy xuất, chặn mở tệp và dọn tệp, chunk, vector cùng chỉ mục. Tác vụ đang chờ hoặc đang chạy chặn thao tác xóa. Admin bật hoặc tắt context theo nhóm và tài liệu.
+- **Nghiệm thu** bằng hai khóa học có quy chế khác nhau, bản đang hiệu lực, bản có hiệu lực trong tương lai, bản hết hiệu lực và bản cũ nạp muộn. Kiểm tra đổi ngày, sửa metadata, xóa vĩnh viễn và xác minh tệp không mở được. Ngắt backend khi tác vụ đang chạy, khởi động lại và theo dõi cùng `job_id`. Kiểm tra nạp dở không tạo chunk hoặc vector trùng và bản cũ vẫn phục vụ nếu bản mới lỗi.
 
 ## 2. Hỏi đáp và định tuyến
 
@@ -27,8 +27,8 @@
 
 - Giao diện hỏi đáp hiển thị trạng thái đang xử lý rồi nhận một phản hồi cuối. HTTP `200` có ba kết quả nghiệp vụ. Lỗi `503` hiển thị dịch vụ tạm thời không khả dụng, `504` hiển thị quá hạn và `429` hiển thị thời gian chờ. [Hợp đồng API](API.md)
 - Hiển thị cạnh vùng hỏi đáp câu nhắc “Thông tin chỉ mang tính tham khảo. Vui lòng đối chiếu văn bản chính thức trước khi thực hiện thủ tục.”
-- Người dùng mở được chi tiết nguồn và PDF hoặc TXT đã duyệt ngay trong trình duyệt qua liên kết được bảo vệ. DOCX hiển thị theo khả năng của trình duyệt. Người dùng có thể đánh giá từng câu đã nhận. Admin thấy tiến độ nạp, tình trạng hiệu lực, lý do lỗi và lịch sử phiên bản.
-- **Nghiệm thu** bằng tài khoản sinh viên, cán bộ và Admin. Kiểm tra câu nhắc, gửi bổ sung ngay trên hội thoại, mở PDF trực tiếp và từ chối mở cùng liên kết khi thiếu quyền, tài khoản bị thu hồi hoặc tài liệu bị gỡ. Kiểm tra đánh giá câu trả lời, nạp tài liệu và cách hiển thị `200`, `429`, `503`, `504`.
+- Người dùng mở được chi tiết nguồn và PDF hoặc TXT đã duyệt ngay trong trình duyệt qua liên kết được bảo vệ. DOCX hiển thị theo khả năng của trình duyệt. Người dùng có thể đánh giá từng câu đã nhận, tìm phiên của mình theo tên và mở lại phiên. Admin thấy tiến độ nạp, tình trạng hiệu lực, lý do lỗi và lịch sử phiên bản.
+- **Nghiệm thu** bằng tài khoản sinh viên, giảng viên và Admin. Kiểm tra câu nhắc, gửi bổ sung ngay trên hội thoại, mở PDF trực tiếp và từ chối mở cùng liên kết khi thiếu quyền, tài khoản bị thu hồi hoặc tài liệu đã xóa. Kiểm tra đánh giá câu trả lời, nạp tài liệu và cách hiển thị `200`, `429`, `503`, `504`.
 
 ## 5. Nghiệm thu chất lượng
 
@@ -58,6 +58,7 @@ Trước khi chốt Generator, chạy trên tập phát triển qua endpoint ri�
 
 ## 7. Tài khoản và vận hành
 
-- Admin cấp tài khoản riêng lẻ hoặc theo lô, nhập khóa tuyển sinh nếu có, đổi nhóm đọc, khóa tài khoản và trao trực tiếp mã đặt lại mật khẩu. Người dùng đổi mật khẩu hoặc đăng xuất. Tự đăng ký bị tắt. [Bảo mật tài khoản](SECURITY.md#1-xác-thực-và-phân-quyền)
+- Admin cấp tài khoản bằng email riêng lẻ hoặc theo lô, chọn role, nhập khóa tuyển sinh nếu có, khóa, mở khóa hoặc cấp lại mật khẩu tạm. Trong mọi lần đăng nhập có `is_change_pass=false`, người dùng chỉ được đổi mật khẩu hoặc đăng xuất. Tự đăng ký bị tắt. [Bảo mật tài khoản](SECURITY.md#1-xác-thực-và-phân-quyền)
 - Áp dụng giới hạn đăng nhập theo IP và định danh. Áp dụng giới hạn chat theo IP, tài khoản và quota. Khi vượt giới hạn, trả `429` trước các bước gọi mô hình.
-- Ghi nhật ký thao tác quản trị. Liên kết đánh giá người dùng với câu trả lời và các nguồn đã dùng. Kiểm thử thu hồi phiên, từ chối vượt quota, đối chiếu nhật ký với thao tác gỡ hoặc khôi phục và truy vết phản hồi trên một câu trả lời mẫu.
+- Admin xem thống kê theo role và trạng thái tài khoản, kho tài liệu và số lượt hỏi, lượt nạp, lượt nạp lỗi theo ngày Việt Nam.
+- Ghi nhật ký thao tác quản trị. Liên kết đánh giá người dùng với câu trả lời và các nguồn đã dùng. Kiểm thử thu hồi phiên, từ chối vượt quota, đối chiếu nhật ký với thao tác xóa tài liệu và truy vết phản hồi trên một câu trả lời mẫu.

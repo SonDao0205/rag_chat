@@ -1,7 +1,7 @@
 {
   "contract": "documents.list",
   "kind": "http",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "status": "draft",
   "source": [
     "docs/API.md#thao-tác-và-quyền",
@@ -28,11 +28,12 @@
             "doc_id": "doc_example_01",
             "title": "Quy chế đào tạo mẫu",
             "issuer": "Học viện mẫu",
-            "read_groups": [
-              "student"
-            ],
+            "group_id": "grp_example_01",
+            "group_name": "Quy chế và nội quy",
+            "group_context_enabled": true,
+            "access_role": "student",
+            "context_enabled": true,
             "status": "published",
-            "removed": false,
             "current_version": {
               "version": "2026.1",
               "version_id": "ver_example_01",
@@ -44,7 +45,8 @@
             },
             "latest_job": {
               "job_id": "job_example_01",
-              "status": "ready"
+              "status": "ready",
+              "queue_position": null
             },
             "updated_at": "2026-12-03T02:01:12Z"
           },
@@ -52,11 +54,12 @@
             "doc_id": "doc_example_02",
             "title": "Quy chế nội bộ dành cho cán bộ",
             "issuer": "Học viện mẫu",
-            "read_groups": [
-              "staff"
-            ],
+            "group_id": "grp_example_02",
+            "group_name": "Tài liệu nội bộ giáo viên",
+            "group_context_enabled": false,
+            "access_role": "lecturer",
+            "context_enabled": true,
             "status": "published",
-            "removed": false,
             "current_version": {
               "version": "2025.2",
               "version_id": "ver_example_02",
@@ -71,7 +74,8 @@
             },
             "latest_job": {
               "job_id": "job_example_02",
-              "status": "failed"
+              "status": "failed",
+              "queue_position": null
             },
             "updated_at": "2026-11-20T08:30:00Z"
           }

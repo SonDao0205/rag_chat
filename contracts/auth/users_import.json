@@ -1,12 +1,13 @@
 {
   "contract": "auth.users_import",
   "kind": "http",
-  "version": "0.1.0",
-  "status": "draft",
+  "version": "1.0.0",
+  "status": "approved",
   "source": [
     "docs/API.md#thao-tác-và-quyền",
     "docs/SECURITY.md#1-xác-thực-và-phân-quyền",
-    "docs/REQUIREMENTS.md#7-tài-khoản-và-vận-hành"
+    "docs/REQUIREMENTS.md#7-tài-khoản-và-vận-hành",
+    "docs/.plans/261203-1600-phan-ra-trien-khai-rag-ptit/phase-01-tai-khoan-va-phan-quyen.md"
   ],
   "request": {
     "method": "POST",
@@ -37,13 +38,14 @@
           {
             "row": 2,
             "status": "created",
-            "username": "sv_example_02",
-            "user_id": "usr_example_02"
+            "email": "sv.moi.01@example.com",
+            "user_id": "usr_example_04",
+            "temporary_password": "TamMau01#k"
           },
           {
             "row": 3,
             "status": "duplicate",
-            "username": "sv_example_01",
+            "email": "sinhvien.mau@example.com",
             "user_id": "usr_example_01",
             "error": {
               "code": "duplicate_account",
@@ -53,10 +55,10 @@
           {
             "row": 4,
             "status": "error",
-            "username": "",
+            "email": "",
             "error": {
               "code": "invalid_row",
-              "message": "Thiếu định danh đăng nhập."
+              "message": "Thiếu email."
             }
           }
         ],
@@ -125,6 +127,18 @@
       "body": {
         "code": "forbidden",
         "message": "Tài khoản không có quyền quản trị.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "password_change_required",
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "password_change_required",
+        "message": "Tài khoản phải đổi mật khẩu tạm trước khi dùng chức năng này.",
         "request_id": "req_example"
       }
     }

@@ -1,12 +1,13 @@
 {
   "contract": "chat.internal.planner_output",
   "kind": "internal",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "status": "draft",
   "source": [
     "docs/WORKFLOW.md#2-luồng-hỏi-đáp-trực-tuyến",
     "docs/REQUIREMENTS.md#2-hỏi-đáp-và-định-tuyến",
-    "docs/DATABASE.md#4-công-bố-và-gỡ-phiên-bản"
+    "docs/DATABASE.md#4-công-bố-và-gỡ-phiên-bản",
+    "docs/.plans/261203-1600-phan-ra-trien-khai-rag-ptit/SUMMARY.md#quyết-định-thiết-kế-đã-chốt"
   ],
   "producer": "chat.routing",
   "consumers": [
@@ -36,9 +37,8 @@
         "scope": {
           "cohort": "K2022",
           "cohort_source": "question",
-          "read_groups": [
-            "student"
-          ]
+          "requester_role": "student",
+          "access_role": "student"
         },
         "clarification": null,
         "plan_valid": true,
@@ -55,9 +55,8 @@
         "scope": {
           "cohort": null,
           "cohort_source": "none",
-          "read_groups": [
-            "student"
-          ]
+          "requester_role": "student",
+          "access_role": "student"
         },
         "clarification": {
           "required": true,
@@ -78,9 +77,8 @@
         "scope": {
           "cohort": "K2022",
           "cohort_source": "profile",
-          "read_groups": [
-            "student"
-          ]
+          "requester_role": "lecturer",
+          "access_role": "lecturer"
         },
         "clarification": null,
         "plan_valid": false,

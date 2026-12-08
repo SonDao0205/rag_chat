@@ -6,24 +6,27 @@ Hợp đồng ở mức thiết kế. Các thay đổi về mã làm rõ, khóa 
 
 | Thao tác dự kiến | Vai trò | Đầu vào và kết quả |
 | --- | --- | --- |
-| `POST /auth/login` | Chưa cần JWT | Trả JWT, vai trò và nhóm đọc. Thiết lập cookie phiên cho đường dẫn `/uploads/` để trình duyệt mở liên kết. Sai thông tin hoặc tài khoản bị khóa trả `401` với cùng thông báo. |
-| `POST /auth/password/change`, `POST /auth/logout` | Admin, User | Đổi mật khẩu bằng mật khẩu hiện tại hoặc đăng xuất phiên hiện tại. Thành công trả `204`. |
-| `POST /auth/password/reset` | Có mã dùng một lần | Dùng mã do Admin cấp để đặt mật khẩu lần đầu hoặc đặt lại mật khẩu. Thành công trả `204`. |
-| `GET /users`, `POST /users`, `POST /users/import` | Admin | Liệt kê, cấp một tài khoản hoặc nhập theo lô. Hồ sơ sinh viên nhận `cohort` tùy chọn. Kết quả nhập theo từng dòng, gồm lỗi và tài khoản trùng. |
-| `PATCH /users/{user_id}`, `POST /users/{user_id}/password-reset` | Admin | Sửa nhóm hoặc khóa tuyển sinh, khóa tài khoản hoặc cấp lại mã đặt mật khẩu để Admin trao trực tiếp. Tự đăng ký bị tắt. |
-| `POST /chat` | Admin, User | Nhận `question` cho câu mới hoặc cặp `clarification_id` và `supplement` để tiếp tục câu đang chờ làm rõ. Trả một phản hồi cuối trong ngân sách 20 giây. |
+| `POST /auth/login` | Chưa cần JWT | Nhận email và mật khẩu. Trả JWT, role, `is_change_pass` và cookie phiên cho `/uploads/`. Sai thông tin hoặc tài khoản khóa trả cùng `401`. |
+| `POST /auth/password/change`, `POST /auth/logout` | Tài khoản đã xác thực | Đổi mật khẩu bằng mật khẩu hiện tại hoặc đăng xuất phiên hiện tại. Thành công trả `204`. |
+| `GET /users`, `POST /users`, `POST /users/import` | Admin | Liệt kê, cấp tài khoản bằng email và mật khẩu tạm, hoặc nhập CSV và nhận kết quả từng dòng. Mật khẩu tạm do máy chủ sinh cho dòng tạo mới chỉ hiển thị một lần. |
+| `PATCH /users/{user_id}`, `POST /users/{user_id}/password-reset` | Admin | Sửa họ tên, role, khóa tuyển sinh hoặc trạng thái khóa. Cấp lại mật khẩu tạm đặt `is_change_pass=false` và thu hồi phiên. |
+| `GET /admin/stats` | Admin | Trả số liệu tài khoản, tài liệu, bộ đếm theo ngày và trạng thái bộ thu thập. |
+| `POST /chat` | Tài khoản đã xác thực | Nhận `question` hoặc `clarification_id` và `supplement`. Có thể gửi `session_id`. Trả kết quả nghiệp vụ cùng mã phiên trong ngân sách 20 giây. |
+| `GET /chat/sessions`, `GET /chat/sessions/{session_id}` | Chủ tài khoản | Liệt kê phiên của người gọi, có thể tìm tên qua `q`, hoặc lấy chi tiết một phiên. Phiên vắng mặt hoặc thuộc tài khoản khác trả `404 session_not_found`. |
 | `PUT /chat/answers/{answer_id}/feedback` | Người nhận câu trả lời | Gửi hoặc cập nhật đánh giá với `rating` và lý do tùy chọn. Thành công trả `204`. |
-| `GET /documents`, `GET /documents/{doc_id}/versions` | Admin | Liệt kê tài liệu và lịch sử phiên bản, gồm hiệu lực, tình trạng nạp và tình trạng truy xuất. |
-| `POST /documents` | Admin | Nhận tệp và metadata bằng multipart, gồm `doc_id`, `version`, danh sách `cohorts` áp dụng, `effective_date`, `expires_on` nếu có, nhóm được đọc khi tạo tài liệu và nguồn. `cohorts` rỗng nghĩa là áp dụng chung. Khi đã lưu tác vụ trả `202` cùng `job_id`, `status`. |
-| `GET /documents/jobs/{job_id}` | Admin | Trả `200` với `status` là `processing`, `ready` hoặc `failed`. Khi lỗi kèm `error.code` và thông báo; khi sẵn sàng kèm định danh phiên bản. |
-| `PATCH /documents/{doc_id}` | Admin | Sửa danh sách nhóm được đọc của tài liệu. Thành công trả `200`. |
-| `PATCH /documents/{doc_id}/versions/{version}` | Admin | Sửa metadata phiên bản và kiểm tra lại các quy tắc hiệu lực. Thành công trả `200`. Định danh và nội dung tệp giữ nguyên. |
-| `DELETE /documents/{doc_id}`, `POST /documents/{doc_id}/restore` | Admin | Đổi trạng thái gỡ hoặc khôi phục trong PostgreSQL, giữ dữ liệu đã lập chỉ mục. Trả `204` khi thành công hoặc `409` khi dữ liệu khôi phục thiếu. |
-| `GET /uploads/{path}`, `HEAD /uploads/{path}` | Tài khoản được phép đọc bản đã duyệt | Kiểm tra quyền và trạng thái nguồn trước khi chuyển cho Static File Server. Phiên bản vắng mặt hoặc ngoài quyền đọc trả `404`. |
+| `GET /documents`, `GET /documents/{doc_id}/versions` | Admin | Liệt kê tài liệu và lịch sử phiên bản, gồm hiệu lực, tình trạng nạp và khả năng truy xuất. |
+| `POST /documents` | Admin | Nhận multipart tối đa 30 MB mỗi tệp, cùng metadata phiên bản, phạm vi khóa, `group_id`, `access_role` và `context_enabled` khi tạo tài liệu. `cohorts` rỗng áp dụng chung. Tác vụ mới trả `202` với `job_id`, `status` và `queue_position`. |
+| `GET /documents/jobs/{job_id}` | Admin | Trả `200` với trạng thái `queued`, `processing`, `ready` hoặc `failed`. Vị trí hàng chờ tính từ 1, gồm tác vụ đang chạy. Tác vụ kết thúc trả vị trí `null`. |
+| `PATCH /documents/{doc_id}` | Admin | Sửa nhóm, ngưỡng role và cờ context. Thành công trả `200`. |
+| `PATCH /documents/{doc_id}/versions/{version}` | Admin | Sửa metadata và kiểm tra hiệu lực. Thành công trả `200`. Định danh và nội dung tệp giữ nguyên. |
+| `DELETE /documents/{doc_id}` | Admin | Xóa vĩnh viễn. Trả `204` khi hoàn tất hoặc `409 document_busy` khi còn tác vụ đang chờ hoặc đang chạy. |
+| `GET /document-groups`, `POST /document-groups` | Admin | Liệt kê hoặc tạo nhóm tài liệu có cờ `context_enabled`. |
+| `PATCH /document-groups/{group_id}`, `DELETE /document-groups/{group_id}` | Admin | Sửa nhóm hoặc xóa nhóm rỗng. Nhóm còn tài liệu trả `409 group_not_empty`. |
+| `GET /uploads/{path}`, `HEAD /uploads/{path}` | Tài khoản được phép đọc bản đã duyệt | Kiểm tra phiên, quyền role và trạng thái nguồn trước khi phục vụ tệp. Phiên bản vắng mặt hoặc ngoài quyền đọc trả `404`. |
 
-Khi lặp lại cùng tài liệu, phiên bản, hash và metadata, trả lại tác vụ hiện tại. Tác vụ đang xử lý trả `202`, phiên bản đã sẵn sàng trả `200`. Tác vụ đã lỗi có thể được thử lại theo quy tắc nạp. Phiên bản đã nạp với metadata khác dùng thao tác sửa metadata. Phiên bản thuộc tài liệu đã gỡ dùng thao tác khôi phục. Cùng định danh với tệp khác hoặc thao tác xung đột trả `409`. Lỗi phát hiện sau khi đã trả `202` được ghi vào tác vụ. Khi nạp thêm phiên bản, quyền đọc lấy từ tài liệu hiện có. [Vòng đời nạp tài liệu](DATABASE.md#4-công-bố-và-gỡ-phiên-bản)
+Khi lặp lại cùng tài liệu, phiên bản, hash và metadata, tác vụ đang chờ hoặc đang chạy trả lại `202`. Phiên bản đã sẵn sàng trả `200`. Tác vụ lỗi có thể thử lại theo quy tắc nạp. Tài liệu đã tồn tại giữ nhóm và quyền hiện hành. Cùng định danh với tệp khác hoặc thao tác xung đột trả `409`. Lỗi phát hiện sau `202` được ghi vào tác vụ. [Vòng đời nạp tài liệu](DATABASE.md#4-vòng-đời-phiên-bản)
 
-API bảo vệ kiểm tra JWT, trạng thái phiên và quyền hiện tại trong PostgreSQL. Kiểm tra quyền cả khi gọi trực tiếp API nạp, xem tệp và phản hồi.
+Các API bảo vệ kiểm tra JWT hoặc cookie phù hợp, phiên và quyền hiện tại. Khi `is_change_pass=false`, chỉ cho đổi mật khẩu hoặc đăng xuất. Các thao tác bảo vệ khác trả `403 password_change_required`.
 
 ## Kết quả hỏi đáp
 
@@ -56,8 +59,8 @@ Base URL đã gồm tiền tố `/v1`. Cần xác nhận từ môi trường ch�
 | Mã | Điều kiện |
 | --- | --- |
 | `401` | Thông tin đăng nhập hoặc token không hợp lệ. |
-| `403` | Vai trò thiếu quyền thực hiện thao tác. |
-| `404` | Không tìm thấy tài liệu, tệp ngoài quyền đọc hoặc mã làm rõ không tồn tại, đã dùng, hết hạn hay thuộc tài khoản khác. |
+| `403` | Vai trò thiếu quyền hoặc tài khoản chưa đổi mật khẩu tạm. |
+| `404` | Không tìm thấy tài liệu hay phiên hỏi đáp của người gọi, tệp ngoài quyền đọc hoặc mã làm rõ không tồn tại, đã dùng, hết hạn hay thuộc tài khoản khác. |
 | `409` | Xung đột phiên bản, ngày công bố, trạng thái tài liệu hoặc mã làm rõ đang được xử lý. |
 | `413` | Tệp vượt giới hạn upload. |
 | `415` | Kiểu tệp không được hỗ trợ. |

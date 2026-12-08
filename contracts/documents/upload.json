@@ -1,14 +1,16 @@
 {
   "contract": "documents.upload",
   "kind": "http",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "status": "draft",
   "source": [
     "docs/API.md#thao-tác-và-quyền",
     "docs/API.md#lỗi-http-dự-kiến",
     "docs/DATABASE.md#4-công-bố-và-gỡ-phiên-bản",
-    "docs/SECURITY.md#2-tệp-tải-lên"
+    "docs/SECURITY.md#2-tệp-tải-lên",
+    "docs/WORKFLOW.md#1-luồng-nạp-tài-liệu"
   ],
+  "description": "Gửi lại đúng doc_id, version, hash tệp và metadata trả về tác vụ đang có thay vì tạo tác vụ mới. Tác vụ queued hoặc processing trả 202 kèm job_id và queue_position hiện tại. Phiên bản đã ready trả 200 already_ready. Cùng doc_id và version nhưng hash khác trả 409 version_conflict. Tệp trên 30 MB bị chặn bằng 413 trước khi ghi tác vụ.",
   "request": {
     "method": "POST",
     "path": "/documents",
@@ -45,14 +47,24 @@
         "value": "Học viện mẫu"
       },
       {
+        "name": "group_id",
+        "type": "text",
+        "value": "grp_example_01"
+      },
+      {
+        "name": "access_role",
+        "type": "text",
+        "value": "student"
+      },
+      {
+        "name": "context_enabled",
+        "type": "text",
+        "value": "true"
+      },
+      {
         "name": "cohorts",
         "type": "text",
         "value": "[]"
-      },
-      {
-        "name": "read_groups",
-        "type": "text",
-        "value": "[\"student\"]"
       },
       {
         "name": "effective_date",
@@ -80,8 +92,23 @@
       },
       "body": {
         "job_id": "job_example_01",
-        "status": "processing",
+        "status": "queued",
+        "queue_position": 1,
         "doc_id": "doc_example_01",
+        "version": "2026.1"
+      }
+    },
+    {
+      "name": "already_processing",
+      "status": 202,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "job_id": "job_example_03",
+        "status": "processing",
+        "queue_position": 1,
+        "doc_id": "doc_example_03",
         "version": "2026.1"
       }
     },
@@ -94,15 +121,16 @@
       "body": {
         "job_id": "job_example_01",
         "status": "ready",
+        "queue_position": null,
         "doc_id": "doc_example_01",
         "version": "2026.1",
         "version_id": "ver_example_01",
+        "group_id": "grp_example_01",
+        "access_role": "student",
+        "context_enabled": true,
         "effective_date": "2026-09-01",
         "expires_on": "2027-08-31",
         "cohorts": [],
-        "read_groups": [
-          "student"
-        ],
         "file_url": "/uploads/quy-che-dao-tao-mau.pdf"
       }
     },
@@ -126,7 +154,7 @@
       },
       "body": {
         "code": "file_too_large",
-        "message": "Tệp vượt giới hạn 20 MB.",
+        "message": "Tệp vượt giới hạn 30 MB.",
         "request_id": "req_example"
       }
     },

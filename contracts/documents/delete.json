@@ -1,12 +1,14 @@
 {
   "contract": "documents.delete",
   "kind": "http",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "status": "draft",
   "source": [
     "docs/API.md#thao-tác-và-quyền",
-    "docs/DATABASE.md#4-công-bố-và-gỡ-phiên-bản"
+    "docs/DATABASE.md#4-công-bố-và-gỡ-phiên-bản",
+    "docs/REQUIREMENTS.md#1-quản-lý-kho-tài-liệu"
   ],
+  "description": "Xóa vĩnh viễn tài liệu. Backend ghi bản ghi và danh sách tệp, version_id cần dọn trong một giao dịch PostgreSQL, sau đó xóa tệp trong uploads/, chunk, vector và dựng lại BM25. Không có API khôi phục. Tài liệu đang có tác vụ queued hoặc processing trả 409 document_busy.",
   "request": {
     "method": "DELETE",
     "path": "/documents/{doc_id}",
@@ -17,10 +19,22 @@
   },
   "responses": [
     {
-      "name": "removed",
+      "name": "deleted",
       "status": 204,
       "headers": {},
       "body": null
+    },
+    {
+      "name": "document_busy",
+      "status": 409,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "document_busy",
+        "message": "Tài liệu đang có tác vụ nạp queued hoặc processing, chưa thể xóa.",
+        "request_id": "req_example"
+      }
     },
     {
       "name": "not_found",

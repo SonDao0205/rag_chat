@@ -1,11 +1,12 @@
 {
   "contract": "auth.uploads_head",
   "kind": "http",
-  "version": "0.1.0",
-  "status": "draft",
+  "version": "1.0.0",
+  "status": "approved",
   "source": [
     "docs/API.md#thao-tác-và-quyền",
-    "docs/SECURITY.md#2-tệp-tải-lên"
+    "docs/SECURITY.md#2-tệp-tải-lên",
+    "docs/.plans/261203-1600-phan-ra-trien-khai-rag-ptit/phase-00-nen-ma-va-hop-dong.md"
   ],
   "request": {
     "method": "HEAD",
@@ -41,7 +42,19 @@
       }
     },
     {
-      "name": "not_found",
+      "name": "password_change_required",
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "password_change_required",
+        "message": "Tài khoản phải đổi mật khẩu tạm trước khi dùng chức năng này.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "not_found_or_out_of_scope",
       "status": 404,
       "headers": {
         "Content-Type": "application/json"
