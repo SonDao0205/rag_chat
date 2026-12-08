@@ -12,7 +12,11 @@ export interface MockFetch {
 }
 
 function responseFromFixture(fixture: ContractResponse): Response {
-  return new Response(JSON.stringify(fixture.body), {
+  // 204/304 không được mang body. Fixture của các phản hồi này đặt body null.
+  const body = fixture.status === 204 || fixture.status === 304 || fixture.body === null
+    ? null
+    : JSON.stringify(fixture.body);
+  return new Response(body, {
     status: fixture.status,
     headers: { "Content-Type": "application/json", ...fixture.headers },
   });

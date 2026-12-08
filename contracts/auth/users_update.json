@@ -1,12 +1,13 @@
 {
   "contract": "auth.users_update",
   "kind": "http",
-  "version": "0.1.0",
-  "status": "draft",
+  "version": "1.0.0",
+  "status": "approved",
   "source": [
     "docs/API.md#thao-tác-và-quyền",
     "docs/SECURITY.md#1-xác-thực-và-phân-quyền",
-    "docs/REQUIREMENTS.md#7-tài-khoản-và-vận-hành"
+    "docs/REQUIREMENTS.md#7-tài-khoản-và-vận-hành",
+    "docs/.plans/261203-1600-phan-ra-trien-khai-rag-ptit/phase-01-tai-khoan-va-phan-quyen.md"
   ],
   "request": {
     "method": "PATCH",
@@ -16,16 +17,34 @@
       "Authorization": "Bearer <token>"
     },
     "body": {
-      "read_groups": [
-        "staff"
-      ],
-      "cohort": "K2023",
+      "full_name": "Nguyễn Văn Mẫu",
+      "role": "student",
+      "cohort": "K2024",
       "status": "locked"
     }
   },
   "responses": [
     {
-      "name": "updated",
+      "name": "locked",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "revoked_sessions": 2,
+        "user": {
+          "user_id": "usr_example_01",
+          "email": "sinhvien.mau@example.com",
+          "full_name": "Nguyễn Văn Mẫu",
+          "role": "student",
+          "cohort": "K2024",
+          "status": "locked",
+          "is_change_pass": true
+        }
+      }
+    },
+    {
+      "name": "unlocked",
       "status": 200,
       "headers": {
         "Content-Type": "application/json"
@@ -33,14 +52,31 @@
       "body": {
         "user": {
           "user_id": "usr_example_01",
-          "username": "sv_example_01",
+          "email": "sinhvien.mau@example.com",
           "full_name": "Nguyễn Văn Mẫu",
-          "role": "user",
-          "read_groups": [
-            "staff"
-          ],
-          "cohort": "K2023",
-          "status": "locked"
+          "role": "student",
+          "cohort": "K2024",
+          "status": "active",
+          "is_change_pass": true
+        }
+      }
+    },
+    {
+      "name": "role_changed",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "revoked_sessions": 1,
+        "user": {
+          "user_id": "usr_example_01",
+          "email": "sinhvien.mau@example.com",
+          "full_name": "Nguyễn Văn Mẫu",
+          "role": "lecturer",
+          "cohort": "K2024",
+          "status": "active",
+          "is_change_pass": true
         }
       }
     },
@@ -64,7 +100,7 @@
       },
       "body": {
         "code": "invalid_input",
-        "message": "Nhóm đọc hoặc trạng thái tài khoản không hợp lệ.",
+        "message": "Họ tên, role, khóa tuyển sinh hoặc trạng thái tài khoản không hợp lệ.",
         "request_id": "req_example"
       }
     },
@@ -89,6 +125,18 @@
       "body": {
         "code": "forbidden",
         "message": "Tài khoản không có quyền quản trị.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "password_change_required",
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "password_change_required",
+        "message": "Tài khoản phải đổi mật khẩu tạm trước khi dùng chức năng này.",
         "request_id": "req_example"
       }
     }

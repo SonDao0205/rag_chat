@@ -12,7 +12,7 @@ Mỗi thao tác HTTP nằm trong một tệp `contracts/<area>/<ten_thao_tac>.js
 | --- | --- | --- |
 | `contract` | chuỗi | Mã hợp đồng dạng `<area>.<ten_thao_tac>`, ví dụ `auth.login`. |
 | `kind` | chuỗi | Cố định là `http`. |
-| `version` | chuỗi | Phiên bản hợp đồng theo semver, hiện là `0.1.0`. |
+| `version` | chuỗi | Phiên bản theo semver. Bảng danh mục ghi version của từng hợp đồng. |
 | `status` | chuỗi | `draft` hoặc `approved`. |
 | `source` | mảng | Các mục tài liệu làm căn cứ, dạng `docs/API.md#...`. |
 | `request` | đối tượng | `method`, `path`, `headers`, `body`. Với multipart có thêm `content_type` và `parts`. |
@@ -20,7 +20,7 @@ Mỗi thao tác HTTP nằm trong một tệp `contracts/<area>/<ten_thao_tac>.js
 
 Với multipart, `request.content_type` là `multipart/form-data`, `request.parts` liệt kê từng phần. Phần tệp có `type` là `file`, kèm `filename` và `media_type`. Phần văn bản có `type` là `text` và `value`.
 
-Mọi phản hồi lỗi HTTP có `body` gồm `code`, `message` và `request_id`. Lỗi `429` luôn có header `Retry-After` tính bằng giây, giá trị trong ví dụ là minh họa.
+Với tham số truy vấn, `request.query` ghi ví dụ các cặp khóa và giá trị. Mẫu phản hồi lỗi HTTP có `body` gồm `code`, `message` và `request_id`. Lỗi `429` luôn có header `Retry-After` tính bằng giây, giá trị trong ví dụ là minh họa.
 
 Đường dẫn trong `request.path` giữ đúng như [docs/API.md](../docs/API.md), không thêm tiền tố `/api`. Tham số đường dẫn đặt trong ngoặc nhọn, ví dụ `/documents/{doc_id}`.
 
@@ -43,35 +43,40 @@ Mỗi biên trao đổi giữa module nằm trong `contracts/<area>/internal/<te
 
 | Hợp đồng | Tệp | Version | Status | Nhóm dùng ở phase |
 | --- | --- | --- | --- | --- |
-| `auth.login` | `contracts/auth/login.json` | 0.1.0 | draft | P1-B, P1-C |
-| `auth.password_change` | `contracts/auth/password_change.json` | 0.1.0 | draft | P1-B, P1-C |
-| `auth.logout` | `contracts/auth/logout.json` | 0.1.0 | draft | P1-B, P1-C |
-| `auth.password_reset` | `contracts/auth/password_reset.json` | 0.1.0 | draft | P1-B, P1-C |
-| `auth.users_list` | `contracts/auth/users_list.json` | 0.1.0 | draft | P1-A, P1-C |
-| `auth.users_create` | `contracts/auth/users_create.json` | 0.1.0 | draft | P1-A, P1-C |
-| `auth.users_import` | `contracts/auth/users_import.json` | 0.1.0 | draft | P1-A, P1-C |
-| `auth.users_update` | `contracts/auth/users_update.json` | 0.1.0 | draft | P1-A, P1-C |
-| `auth.users_password_reset` | `contracts/auth/users_password_reset.json` | 0.1.0 | draft | P1-A, P1-C |
-| `auth.uploads_get` | `contracts/auth/uploads_get.json` | 0.1.0 | draft | P2-F, P3-H |
-| `auth.uploads_head` | `contracts/auth/uploads_head.json` | 0.1.0 | draft | P2-F |
-| `documents.upload` | `contracts/documents/upload.json` | 0.1.0 | draft | P2-E, P2-G |
-| `documents.job_status` | `contracts/documents/job_status.json` | 0.1.0 | draft | P2-E, P2-G |
-| `documents.list` | `contracts/documents/list.json` | 0.1.0 | draft | P2-D, P2-G |
-| `documents.versions_list` | `contracts/documents/versions_list.json` | 0.1.0 | draft | P2-D, P2-G |
-| `documents.update` | `contracts/documents/update.json` | 0.1.0 | draft | P2-D, P2-G |
-| `documents.version_update` | `contracts/documents/version_update.json` | 0.1.0 | draft | P2-D, P2-G |
-| `documents.delete` | `contracts/documents/delete.json` | 0.1.0 | draft | P2-D, P2-G |
-| `documents.restore` | `contracts/documents/restore.json` | 0.1.0 | draft | P2-D, P2-G |
-| `chat.post` | `contracts/chat/post.json` | 0.1.0 | draft | P3-G, P3-H |
-| `chat.continue` | `contracts/chat/continue.json` | 0.1.0 | draft | P3-F, P3-G, P3-H |
+| `auth.login` | `contracts/auth/login.json` | 1.0.0 | approved | P1-B, P1-C |
+| `auth.password_change` | `contracts/auth/password_change.json` | 1.0.0 | approved | P1-B, P1-C |
+| `auth.logout` | `contracts/auth/logout.json` | 1.0.0 | approved | P1-B, P1-C |
+| `auth.users_list` | `contracts/auth/users_list.json` | 1.0.0 | approved | P1-A, P1-C |
+| `auth.users_create` | `contracts/auth/users_create.json` | 1.0.0 | approved | P1-A, P1-C |
+| `auth.users_import` | `contracts/auth/users_import.json` | 1.0.0 | approved | P1-A, P1-C |
+| `auth.users_update` | `contracts/auth/users_update.json` | 1.0.0 | approved | P1-A, P1-C |
+| `auth.users_password_reset` | `contracts/auth/users_password_reset.json` | 1.0.0 | approved | P1-A, P1-C |
+| `auth.uploads_get` | `contracts/auth/uploads_get.json` | 1.0.0 | approved | P2-F, P3-H |
+| `auth.uploads_head` | `contracts/auth/uploads_head.json` | 1.0.0 | approved | P2-F |
+| `admin.stats` | `contracts/admin/stats.json` | 1.0.0 | approved | P1-D, P1-C, P2-G |
+| `documents.upload` | `contracts/documents/upload.json` | 1.0.0 | draft | P2-E, P2-G |
+| `documents.job_status` | `contracts/documents/job_status.json` | 1.0.0 | draft | P2-E, P2-G |
+| `documents.list` | `contracts/documents/list.json` | 1.0.0 | draft | P2-D, P2-G |
+| `documents.versions_list` | `contracts/documents/versions_list.json` | 1.0.0 | draft | P2-D, P2-G |
+| `documents.update` | `contracts/documents/update.json` | 1.0.0 | draft | P2-D, P2-G |
+| `documents.version_update` | `contracts/documents/version_update.json` | 1.0.0 | draft | P2-D, P2-G |
+| `documents.delete` | `contracts/documents/delete.json` | 1.0.0 | draft | P2-D, P2-G |
+| `document_groups.list` | `contracts/document_groups/list.json` | 1.0.0 | draft | P2-D, P2-G |
+| `document_groups.create` | `contracts/document_groups/create.json` | 1.0.0 | draft | P2-D, P2-G |
+| `document_groups.update` | `contracts/document_groups/update.json` | 1.0.0 | draft | P2-D, P2-G |
+| `document_groups.delete` | `contracts/document_groups/delete.json` | 1.0.0 | draft | P2-D, P2-G |
+| `chat.post` | `contracts/chat/post.json` | 1.0.0 | draft | P3-G, P3-H |
+| `chat.continue` | `contracts/chat/continue.json` | 1.0.0 | draft | P3-F, P3-G, P3-H |
+| `chat.sessions_list` | `contracts/chat/sessions_list.json` | 1.0.0 | draft | P3-G, P3-H |
+| `chat.sessions_get` | `contracts/chat/sessions_get.json` | 1.0.0 | draft | P3-G, P3-H |
 | `chat.feedback` | `contracts/chat/feedback.json` | 0.1.0 | draft | P3-G, P3-H |
-| `chat.internal.chunk` | `contracts/chat/internal/chunk.json` | 0.1.0 | draft | P2-B, P2-C, P3-C |
-| `chat.internal.retrieval_result` | `contracts/chat/internal/retrieval_result.json` | 0.1.0 | draft | P3-C, P3-G, P3-E |
-| `chat.internal.planner_output` | `contracts/chat/internal/planner_output.json` | 0.1.0 | draft | P3-B, P3-C, P3-G |
+| `chat.internal.chunk` | `contracts/chat/internal/chunk.json` | 1.0.0 | draft | P2-B, P2-C, P3-C |
+| `chat.internal.retrieval_result` | `contracts/chat/internal/retrieval_result.json` | 1.0.0 | draft | P3-C, P3-G, P3-E |
+| `chat.internal.planner_output` | `contracts/chat/internal/planner_output.json` | 1.0.0 | draft | P3-B, P3-C, P3-G |
 | `chat.internal.generator_draft` | `contracts/chat/internal/generator_draft.json` | 0.1.0 | draft | P3-D, P3-E |
 | `chat.internal.validator_result` | `contracts/chat/internal/validator_result.json` | 0.1.0 | draft | P3-E, P3-G |
 
-`POST /chat` có hai dạng yêu cầu nên được tách thành hai tệp: `chat.post` cho câu mới với `question` và `chat.continue` cho câu đang chờ làm rõ với `clarification_id` và `supplement`. Cả hai dùng chung một đường dẫn và cùng tập phản hồi nghiệp vụ.
+`POST /chat` có hai dạng yêu cầu nên được tách thành hai tệp: `chat.post` cho câu mới với `question` và `chat.continue` cho câu đang chờ làm rõ với `clarification_id` và `supplement`. Cả hai dùng chung một đường dẫn, nhận `session_id` tùy chọn và trả `session_id` trong kết quả nghiệp vụ.
 
 ## 4. Quy tắc tăng version
 
@@ -87,35 +92,24 @@ Các mục dưới đây là tên trường hoặc hành vi tài liệu chưa qu
 
 ### Xác thực và tài khoản
 
-1. **Phản hồi đăng nhập.** Tài liệu chỉ nói trả JWT, vai trò và nhóm đọc. Đề xuất `access_token`, `token_type`, `expires_at`, `role`, `read_groups`, `cohort` và đối tượng `user`. Tên claim JWT và thời hạn token chưa quy định, đề xuất claim `sub`, `role`, `sid`, `iat`, `exp`, thời hạn cấu hình 8 giờ.
-2. **Cookie phiên tệp.** Tài liệu quy định thuộc tính `HttpOnly`, `Secure`, `SameSite=Lax`, đường dẫn `/uploads/`. Tên cookie chưa quy định, đề xuất `uploads_session`. Thời hạn cookie bám theo phiên, đề xuất trùng hạn JWT.
-3. **Cấm đăng nhập.** Sai thông tin và tài khoản khóa dùng cùng thông báo. Đề xuất cùng mã `invalid_credentials` và cùng nội dung để không lộ trạng thái tài khoản.
-4. **Đổi mật khẩu.** Tài liệu chưa nêu tên trường. Đề xuất `current_password` và `new_password`. Chưa quy định chính sách độ mạnh, đề xuất tối thiểu 10 ký tự. Đề xuất thu hồi mọi phiên sau khi đổi, người dùng đăng nhập lại.
-5. **Đặt lại mật khẩu bằng mã.** Tài liệu chưa nêu tên trường. Đề xuất `reset_code` và `new_password`. Chưa quy định hạn mã, đề xuất 7 ngày và cấu hình được. Mã sai, hết hạn hoặc đã dùng trả cùng mã lỗi `invalid_reset_code`.
-6. **Tạo tài khoản.** Tài liệu chưa nêu mã trạng thái. Đề xuất `201` kèm đối tượng `user`. Trùng định danh đề xuất `409` với mã `username_exists`. Chưa quy định có trả mật khẩu tạm hay chỉ mã đặt lại, đề xuất Admin cấp tài khoản rồi gọi thao tác cấp mã đặt lại.
-7. **Nhập tài khoản theo lô.** Tài liệu chỉ nêu kết quả theo dòng gồm lỗi và trùng. Đề xuất đầu vào CSV có cột `username`, `full_name`, `role`, `read_groups`, `cohort`. Đề xuất phản hồi `results` với `row`, `status` là `created`, `duplicate` hoặc `error`, và `summary` với `total`, `created`, `duplicate`, `errors`. Tài liệu chưa quy định định dạng, mã hóa và giới hạn kích thước tệp nhập, cũng chưa nói áp dụng `413` và `415` cho thao tác này hay không. Hợp đồng đang đề xuất CSV UTF-8 và dùng chung `413`/`415`, cần chốt.
-8. **Cấp mã đặt lại.** Tài liệu nói lưu bản băm, vì vậy mã gốc chỉ trả một lần lúc tạo. Đề xuất phản hồi `201` gồm `reset_code` và `expires_at`. Tài liệu chưa quy định mã trạng thái này.
-9. **Sửa tài khoản.** Tài liệu nêu sửa nhóm, khóa tuyển sinh, khóa tài khoản. Đề xuất trường `read_groups`, `cohort`, `status` với giá trị `active` và `locked`. Chưa quy định có được đổi định danh hay họ tên, đề xuất không cho đổi.
-10. **Liệt kê tài khoản.** Tài liệu chưa quy định phân trang. Đề xuất phản hồi `items` và `total`, chưa có phân trang.
-11. **Tệp ngoài quyền.** Tài liệu nói phiên vắng mặt trả `404`, yêu cầu thiếu phiên trả `401`. Với `HEAD`, phần thân không có nội dung, đề xuất chỉ trả mã trạng thái và header.
-12. **Mã lỗi chung.** Tài liệu chỉ yêu cầu `code`, `message`, `request_id`. Bộ mã trong ví dụ là đề xuất, gồm `unauthenticated`, `forbidden`, `not_found`, `invalid_input`, `invalid_credentials`, `invalid_reset_code`, `username_exists`, `rate_limited`, `file_too_large`, `unsupported_media_type`. Cần chốt danh mục chính thức, kể cả mã cho lỗi kiểm tra dữ liệu của FastAPI vốn mặc định trả cấu trúc `detail`.
+- **Đăng nhập.** Email được chuẩn hóa về chữ thường. Phản hồi thành công gồm JWT, role, `is_change_pass`, `cohort` và hồ sơ. Role nhận `student`, `lecturer`, `admin`. Sai thông tin và tài khoản khóa dùng chung `401 invalid_credentials`. Tên claim JWT và thời hạn cấu hình 8 giờ vẫn là đề xuất.
+- **Phiên và mật khẩu.** Cookie `uploads_session` có phạm vi `/uploads/`, `HttpOnly`, `SameSite=Lax`, thêm `Secure` khi dùng HTTPS. Với `is_change_pass=false`, chỉ cho đổi mật khẩu và đăng xuất trong nhóm API bảo vệ. Đổi thành công đặt cờ `true`, thu hồi mọi phiên và yêu cầu đăng nhập lại. Đề xuất mật khẩu tối thiểu 10 ký tự.
+- **Cấp và nhập tài khoản.** Cấp lẻ nhận mật khẩu tạm từ admin, trùng email trả `409 email_exists`. Nhập lô đề xuất CSV UTF-8 với `email`, `full_name`, `role`, `cohort`. Máy chủ sinh mật khẩu tạm cho từng dòng tạo thành công và chỉ trả một lần. Giới hạn CSV cần chốt.
+- **Quản trị tài khoản.** Admin sửa họ tên, role, khóa tuyển sinh và trạng thái `active` hoặc `locked`. Khi khóa, đổi role hoặc cấp lại mật khẩu tạm, hủy các phiên cũ. Bản nháp trả số phiên đã thu hồi bằng `revoked_sessions`.
+- **Thống kê.** Chỉ admin gọi được `GET /admin/stats`. Dữ liệu gồm số hiện tại theo tài khoản và tài liệu, bộ đếm theo ngày Việt Nam và trạng thái thu thập. Bản nháp đề xuất các ngày thiếu dữ liệu có dòng giá trị 0 và có trường `collectors` để phân biệt tính sẵn có của bộ thu thập. Phase 01 trả 7 ngày theo ngày Việt Nam, gồm hôm nay. API nhận yêu cầu không có tham số lọc ngày.
+- **Lỗi tệp.** Thiếu phiên trả `401`, không đủ quyền hoặc tệp vắng mặt trả `404`. Phản hồi `HEAD` trên đường truyền chỉ có mã trạng thái và header.
 
 ### Tài liệu
 
-13. **Trường multipart khi nạp.** Tài liệu nêu tệp, `doc_id`, `version`, `cohorts`, `effective_date`, `expires_on`, nhóm được đọc và nguồn. Đề xuất tên `file`, `doc_id`, `version`, `title`, `issuer`, `cohorts`, `read_groups`, `effective_date`, `expires_on`, `source_note`. Mảng `cohorts` và `read_groups` đề xuất gửi dạng chuỗi JSON trong phần văn bản. Cần chốt cách mã hóa mảng trong multipart.
-14. **Quyền đọc khi nạp thêm phiên bản.** Tài liệu nói lấy từ tài liệu hiện có. Đề xuất `read_groups` chỉ bắt buộc khi tạo tài liệu mới, tùy chọn và bị bỏ qua khi `doc_id` đã tồn tại.
-15. **Phản hồi `202`.** Tài liệu chỉ nêu `job_id` và `status`. Đề xuất trả thêm `doc_id` và `version` để client đối chiếu. Phản hồi `200` khi phiên bản đã sẵn sàng đề xuất thêm `version_id`, `effective_date`, `expires_on`, `cohorts`, `read_groups`, `file_url`.
-16. **Xung đột khi nạp.** Đề xuất mã `version_conflict` cho cùng `doc_id` và `version` nhưng hash khác. Tài liệu chưa đặt tên mã lỗi cho các ca xung đột khác.
-17. **Theo dõi tác vụ.** Tài liệu nêu ba trạng thái và `error.code` khi lỗi. Đề xuất thêm `doc_id`, `version`, `version_id`, `chunk_count`, `requested_at`, `finished_at` và các mã lỗi `no_extractable_text`, `parser_failed`, `indexing_failed`, `source_rejected`. Cần chốt danh mục mã lỗi tác vụ.
-18. **Danh sách tài liệu.** Tài liệu nêu hiệu lực, tình trạng nạp, tình trạng truy xuất. Đề xuất `items`, `total`, `current_version`, `latest_job`, `removed`, `retrievable`, `publish_status`. Đề xuất danh sách gồm cả tài liệu đã gỡ với `removed` là `true`.
-19. **Lịch sử phiên bản.** Đề xuất `version`, `version_id`, `effective_date`, `expires_on`, `cohorts`, `read_groups`, `publish_status`, `retrievable`, `file_hash`, `file_url`, `job_id`, `created_at`. Định dạng hash đề xuất `sha256:<hex>`. Cần chốt có trả `file_hash` cho Admin hay không.
-20. **Sửa metadata phiên bản.** Đề xuất cho sửa `title`, `cohorts`, `effective_date`, `expires_on`. Định danh, `version` và tệp giữ nguyên. `expires_on` không sau `effective_date` trả `422` với mã `invalid_input`. Trùng ngày bắt đầu trong cùng phạm vi khóa trả `409` với mã `effective_date_conflict`.
-21. **Gỡ và khôi phục.** Đề xuất `204` cho thành công. Gỡ lại tài liệu đã gỡ và khôi phục tài liệu chưa gỡ đề xuất xử lý idempotent, trả `204`. Thiếu dữ liệu khôi phục trả `409` với mã `restore_conflict`. Tài liệu chưa quy định các ca này.
-22. **Đường dẫn tệp.** `file_url` là đường dẫn tương đối bắt đầu bằng `/uploads/` như tài liệu yêu cầu. Tên tệp lưu do backend tạo. Cần chốt quy tắc đặt tên tệp và cách xử lý trùng tên.
-23. **Định dạng ngày giờ.** Đề xuất ngày hiệu lực dạng `YYYY-MM-DD` theo múi giờ Việt Nam, mốc thời gian dạng ISO 8601 UTC với hậu tố `Z`.
-24. **Giới hạn tệp.** Tài liệu nêu đề xuất 20 MB. Đề xuất giữ 20 MB nhưng cần duyệt trước khi áp dụng. Chưa quy định giới hạn riêng cho TXT, DOCX hay số trang.
+- **Nạp tài liệu.** Multipart nhận tệp tối đa 30 MB cùng metadata. Với tài liệu mới, gửi `group_id`, `access_role` và `context_enabled`. Tài liệu đã tồn tại giữ các giá trị hiện hành. Bản nháp dùng chuỗi JSON cho `cohorts` và kiểu văn bản cho các phần metadata.
+- **Hàng chờ.** Yêu cầu mới trả `202` cùng `job_id`, trạng thái `queued` và `queue_position`. Tác vụ trùng trả lại tác vụ đang chờ hoặc đang chạy. Khi phiên bản đã sẵn sàng trả `200`. Vị trí bắt đầu từ 1 và tính cả tác vụ đang chạy. `ready` và `failed` có `queue_position=null`.
+- **Theo dõi và sửa.** API danh sách phản ánh nhóm, role và cờ context. Theo dõi tác vụ dùng `queued`, `processing`, `ready`, `failed`. Phản hồi lỗi tác vụ gồm mã và thông báo. Khi sửa metadata phiên bản, giữ định danh và tệp. Hạn kết thúc không hợp lệ trả `422`. Trùng ngày công bố trong cùng phạm vi khóa trả `409`.
+- **Nhóm và xóa.** Nhóm đặt cờ `context_enabled`, trùng tên trả `409 group_exists`, nhóm còn tài liệu trả `409 group_not_empty`. Xóa vĩnh viễn tài liệu trả `204` khi hoàn tất hoặc `409 document_busy` khi còn tác vụ chờ hoặc đang chạy.
+- **Tệp và thời gian.** `file_url` là đường dẫn tương đối dưới `/uploads/`. Ngày hiệu lực dùng `YYYY-MM-DD` theo ngày Việt Nam. Mốc thời gian dùng ISO 8601 UTC. Bản nháp dùng hash dạng `sha256:<hex>`.
 
 ### Hỏi đáp và nội bộ
+
+- `GET /chat/sessions` liệt kê phiên của người gọi, có thể tìm theo tên bằng `q`. `GET /chat/sessions/{session_id}` trả chi tiết phiên. Phiên vắng mặt hoặc thuộc tài khoản khác trả `404 session_not_found`. Thời hạn lưu và cách hiển thị lại nội dung từ nguồn đã đổi quyền cần duyệt trước khi triển khai.
 
 25. **Trạng thái hỏi đáp.** Đề xuất dùng đúng `answered`, `clarification_required`, `refused` trong `status`. Lỗi nghiệp vụ mã làm rõ đề xuất `404` với `clarification_not_found` và `409` với `clarification_conflict`.
 26. **Trường trích dẫn.** Tài liệu nêu các thông tin cần hiển thị nhưng chưa chốt tên trường. Đề xuất `citation_id`, `doc_id`, `version`, `chunk_id`, `title`, `effective_date`, `expires_on`, `excerpt`, `location` với `page`, `section`, `paragraph`, và `file_url`. Cần chốt cấu trúc `location` và có bắt buộc `file_url` hay không.
@@ -130,7 +124,7 @@ Các mục dưới đây là tên trường hoặc hành vi tài liệu chưa qu
 35. **Bản nháp Generator.** Đề xuất `draft_id`, `answer_markdown`, `claims`, `context_chunk_ids`, `model`, `generated_at`. Mỗi claim có `claim_id`, `text`, `citation_ids`.
 36. **Kết quả Validator.** Đề xuất `verdict` nhận `accepted`, `rejected`, `error`, `reason` nhận `missing_evidence`, `wrong_version`, `conflicting_sources`, `unsupported_claim`, `validator_unavailable`, cùng `score` và `threshold`.
 37. **Ngân sách hỏi đáp.** Tài liệu chốt 20 giây. Đề xuất `429` và `504` giữ mã `rate_limited` và `deadline_exceeded`, kèm `Retry-After` chỉ cho `429`.
-38. **Chính sách nguồn hạn chế nhóm.** Ví dụ dùng `read_groups` là `student` hoặc `staff`. Cần chốt danh mục nhóm chính thức và quy tắc tài khoản thuộc nhiều nhóm.
+38. **Phạm vi context.** Áp dụng ngưỡng `access_role`, cờ context của nhóm và tài liệu, hiệu lực và phạm vi khóa trước khi xếp hạng.
 
 ## 6. Phần cần người ghép xử lý
 
@@ -140,4 +134,4 @@ Các mục dưới đây là tên trường hoặc hành vi tài liệu chưa qu
 - P1-B chốt tên cookie, claim JWT và hạn phiên theo mục 5 rồi cập nhật fixture trước khi P2-F dùng cookie cho `/uploads/`.
 - P2-E chốt cách mã hóa mảng trong multipart và danh mục mã lỗi tác vụ trước khi P2-G làm giao diện.
 - P3-G chốt cấu trúc `location` của trích dẫn và tập giá trị `rating` trước khi P3-H làm giao diện.
-- Các hợp đồng đang `draft`. Sau khi người dùng duyệt qua PR, đổi `status` thành `approved` và ghi version vào nhật ký kế hoạch.
+- Danh mục ghi trạng thái từng hợp đồng. Khi người dùng duyệt, đổi `status` thành `approved` và ghi version vào nhật ký kế hoạch.

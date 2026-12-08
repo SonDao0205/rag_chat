@@ -18,7 +18,7 @@ API ghi tác vụ nạp vào PostgreSQL để một luồng xử lý nền trong
 
 - Chạy FastAPI với một worker Uvicorn. Khởi tạo Service, Repository, client dùng chung, bge-m3 và reranker một lần trong tiến trình. Giữ kết nối và dữ liệu theo request riêng biệt.
 - Thực hiện suy luận cục bộ và các bước đồng bộ tốn thời gian trong thread pool có giới hạn. Dùng chung một bản chỉ mục BM25 trong bộ nhớ và đồng bộ lúc thay chỉ mục. Bộ đếm tần suất và quota nằm trong bộ nhớ, reset khi backend khởi động lại.
-- Một luồng nạp đọc tác vụ bền vững trong PostgreSQL. Khi khởi động, đưa tác vụ đang chạy dở về hàng chờ sau khi xác nhận tiến trình cũ đã dừng. Dựng chỉ mục BM25 từ PostgreSQL trước khi nhận hỏi đáp. [Tác vụ và phục hồi](DATABASE.md#4-công-bố-và-gỡ-phiên-bản)
+- Một luồng nạp đọc tác vụ bền vững trong PostgreSQL. Khi khởi động, đưa tác vụ đang chạy dở về hàng chờ sau khi xác nhận tiến trình cũ đã dừng. Dựng chỉ mục BM25 từ PostgreSQL trước khi nhận hỏi đáp. [Tác vụ và phục hồi](DATABASE.md#4-vòng-đời-phiên-bản)
 
 ## Rules
 

@@ -1,7 +1,7 @@
 {
   "contract": "documents.versions_list",
   "kind": "http",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "status": "draft",
   "source": [
     "docs/API.md#thao-tác-và-quyền",
@@ -25,6 +25,9 @@
       },
       "body": {
         "doc_id": "doc_example_01",
+        "group_id": "grp_example_01",
+        "access_role": "student",
+        "context_enabled": true,
         "items": [
           {
             "version": "2026.1",
@@ -32,9 +35,6 @@
             "effective_date": "2026-09-01",
             "expires_on": "2027-08-31",
             "cohorts": [],
-            "read_groups": [
-              "student"
-            ],
             "publish_status": "published",
             "retrievable": true,
             "file_hash": "sha256:9f2c1c7d8c0e4a1b3d5e7f9a0b2c4d6e8f0a1c3e5d7f9b1a2c4e6f8a0b1c3d5e",
@@ -50,9 +50,6 @@
             "cohorts": [
               "K2021"
             ],
-            "read_groups": [
-              "student"
-            ],
             "publish_status": "published",
             "retrievable": false,
             "file_hash": "sha256:1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809",
@@ -66,9 +63,6 @@
             "effective_date": "2027-09-01",
             "expires_on": null,
             "cohorts": [],
-            "read_groups": [
-              "student"
-            ],
             "publish_status": "published",
             "retrievable": false,
             "file_hash": "sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0",

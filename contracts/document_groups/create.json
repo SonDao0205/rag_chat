@@ -1,49 +1,62 @@
 {
-  "contract": "documents.restore",
+  "contract": "document_groups.create",
   "kind": "http",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "status": "draft",
   "source": [
     "docs/API.md#thao-tác-và-quyền",
-    "docs/DATABASE.md#4-công-bố-và-gỡ-phiên-bản",
-    "docs/WORKFLOW.md#1-luồng-nạp-tài-liệu"
+    "docs/REQUIREMENTS.md#1-quản-lý-kho-tài-liệu"
   ],
   "request": {
     "method": "POST",
-    "path": "/documents/{doc_id}/restore",
+    "path": "/document-groups",
     "headers": {
+      "Content-Type": "application/json",
       "Authorization": "Bearer <token>"
     },
-    "body": {}
+    "body": {
+      "name": "Biểu mẫu học vụ",
+      "context_enabled": true
+    }
   },
   "responses": [
     {
-      "name": "restored",
-      "status": 204,
-      "headers": {},
-      "body": null
+      "name": "created",
+      "status": 201,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "group_id": "grp_example_03",
+        "name": "Biểu mẫu học vụ",
+        "context_enabled": true,
+        "document_count": 0,
+        "context_document_count": 0,
+        "created_at": "2026-12-03T04:00:00Z",
+        "updated_at": "2026-12-03T04:00:00Z"
+      }
     },
     {
-      "name": "restore_conflict",
+      "name": "group_exists",
       "status": 409,
       "headers": {
         "Content-Type": "application/json"
       },
       "body": {
-        "code": "restore_conflict",
-        "message": "Dữ liệu tệp, chunk hoặc vector cần cho khôi phục không còn nguyên.",
+        "code": "group_exists",
+        "message": "Tên nhóm tài liệu đã tồn tại.",
         "request_id": "req_example"
       }
     },
     {
-      "name": "not_found",
-      "status": 404,
+      "name": "invalid_input",
+      "status": 422,
       "headers": {
         "Content-Type": "application/json"
       },
       "body": {
-        "code": "not_found",
-        "message": "Không tìm thấy tài liệu.",
+        "code": "invalid_input",
+        "message": "Tên nhóm tài liệu rỗng hoặc vượt độ dài cho phép.",
         "request_id": "req_example"
       }
     },

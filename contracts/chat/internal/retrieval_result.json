@@ -1,12 +1,13 @@
 {
   "contract": "chat.internal.retrieval_result",
   "kind": "internal",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "status": "draft",
   "source": [
     "docs/WORKFLOW.md#2-luồng-hỏi-đáp-trực-tuyến",
     "docs/DATABASE.md#4-công-bố-và-gỡ-phiên-bản",
-    "docs/REQUIREMENTS.md#2-hỏi-đáp-và-định-tuyến"
+    "docs/REQUIREMENTS.md#2-hỏi-đáp-và-định-tuyến",
+    "docs/.plans/261203-1600-phan-ra-trien-khai-rag-ptit/SUMMARY.md#quyết-định-thiết-kế-đã-chốt"
   ],
   "producer": "retrieval",
   "consumers": [
@@ -15,9 +16,11 @@
   ],
   "examples": [
     {
-      "name": "evidence_found",
+      "name": "evidence_found_student_scope",
       "value": {
         "query": "Điều kiện tốt nghiệp của khóa 2022 là gì?",
+        "requester_role": "student",
+        "cohort": "K2022",
         "version_ids": [
           "ver_example_01",
           "ver_example_02"
@@ -29,6 +32,9 @@
             "doc_id": "doc_example_01",
             "version": "2026.1",
             "title": "Quy chế đào tạo mẫu",
+            "access_role": "student",
+            "group_context_enabled": true,
+            "doc_context_enabled": true,
             "excerpt": "Sinh viên khóa 2022 cần tích lũy đủ tín chỉ và đạt chuẩn ngoại ngữ.",
             "location": {
               "page": 12,
@@ -51,9 +57,102 @@
       }
     },
     {
+      "name": "lecturer_uses_student_and_lecturer_sources",
+      "value": {
+        "query": "Quy trình chấm điểm và điều kiện tốt nghiệp?",
+        "requester_role": "lecturer",
+        "cohort": "K2022",
+        "version_ids": [
+          "ver_example_01",
+          "ver_example_03"
+        ],
+        "candidates": [
+          {
+            "chunk_id": "chk_example_01",
+            "version_id": "ver_example_01",
+            "doc_id": "doc_example_01",
+            "version": "2026.1",
+            "title": "Quy chế đào tạo mẫu",
+            "access_role": "student",
+            "group_context_enabled": true,
+            "doc_context_enabled": true,
+            "excerpt": "Sinh viên khóa 2022 cần tích lũy đủ tín chỉ và đạt chuẩn ngoại ngữ.",
+            "location": {
+              "page": 12,
+              "section": "Chương III, Điều 15"
+            },
+            "effective_date": "2026-09-01",
+            "expires_on": "2027-08-31",
+            "file_url": "/uploads/quy-che-dao-tao-mau.pdf",
+            "scores": {
+              "dense": 0.78,
+              "bm25": 6.9,
+              "rrf": 0.029,
+              "rerank": 0.88
+            }
+          },
+          {
+            "chunk_id": "chk_example_03",
+            "version_id": "ver_example_03",
+            "doc_id": "doc_example_03",
+            "version": "2026.1",
+            "title": "Quy trình chấm điểm mẫu",
+            "access_role": "lecturer",
+            "group_context_enabled": true,
+            "doc_context_enabled": true,
+            "excerpt": "Quy trình chấm điểm và phúc khảo bài thi dành cho giảng viên phụ trách học phần.",
+            "location": {
+              "page": 2,
+              "section": "Chương I, Điều 3"
+            },
+            "effective_date": "2026-06-01",
+            "expires_on": null,
+            "file_url": "/uploads/quy-trinh-cham-diem-mau.pdf",
+            "scores": {
+              "dense": 0.74,
+              "bm25": 6.1,
+              "rrf": 0.026,
+              "rerank": 0.9
+            }
+          }
+        ],
+        "top_score": 0.9,
+        "supplemental_round_used": false,
+        "insufficient_evidence": false
+      }
+    },
+    {
+      "name": "student_blocked_from_lecturer_source",
+      "value": {
+        "query": "Quy trình chấm điểm và phúc khảo bài thi?",
+        "requester_role": "student",
+        "cohort": "K2022",
+        "version_ids": [],
+        "candidates": [],
+        "top_score": null,
+        "supplemental_round_used": false,
+        "insufficient_evidence": true
+      }
+    },
+    {
+      "name": "eligibility_excluded",
+      "value": {
+        "query": "Điều kiện tốt nghiệp của khóa 2024 là gì?",
+        "requester_role": "student",
+        "cohort": "K2024",
+        "version_ids": [],
+        "candidates": [],
+        "top_score": null,
+        "supplemental_round_used": false,
+        "insufficient_evidence": true
+      }
+    },
+    {
       "name": "no_eligible_version",
       "value": {
         "query": "Quy định lịch thi cá nhân học kỳ này?",
+        "requester_role": "student",
+        "cohort": null,
         "version_ids": [],
         "candidates": [],
         "top_score": null,

@@ -96,6 +96,15 @@ Màn hình trong `design/` quyết định bố cục, thành phần, màu, ki�
 - Fixture phát hành gồm 27 hợp đồng trong `contracts/`, tất cả ở version `0.1.0` và trạng thái `draft`. Danh mục và các điểm cần duyệt nằm trong `contracts/interfaces.md`. Hợp đồng chuyển sang `approved` sau khi người dùng duyệt từng điểm.
 - Nhận bàn giao theo mã nhóm như sau. Worker trả mã nhóm, commit cục bộ, tệp đã sửa, lệnh kiểm tra và kết quả thực tế cùng phần cần người ghép xử lý. Điều phối viên review diff, cherry-pick phần đạt lên nhánh phase, sửa tích hợp trong commit riêng và chạy đích kiểm tra của phase trên chính nhánh đó.
 - Ngày 2026-12-04 phase 00 mở lại với nhóm P0-E để cập nhật hợp đồng và tài liệu theo G1–G11. P0-A đến P0-D giữ kết quả đã ghép.
+- 2026-12-07 16:52 +07 — Người dùng duyệt phân công và bắt đầu P0-E. Coordinator đã fast-forward tới `origin/main` tại `b0b5f28`. Orca đã nhận lệnh giao P0-E.1, P0-E.2 và P0-E.3 cho `phase-1-worker-1`, `phase-1-worker-2` và `phase-1-worker-3` tương ứng. Mỗi task bắt đầu bằng đồng bộ `origin/main` và xác nhận commit. Coordinator phụ trách P0-E.4.
+- 2026-12-07 17:04 +07 — Ba worker đã bàn giao. Coordinator ghép fixture tài khoản, thống kê, tài liệu và hỏi đáp, đồng bộ tài liệu cùng test frontend. `TEST_DATABASE_URL=postgresql://localhost:5432/rag_chat_test zsh scripts/verify.sh foundation` đạt 9/9 bước với 32 fixture, 26 test backend và 28 test frontend. Bản tích hợp đang ở worktree coordinator để duyệt.
+- 2026-12-07 17:08 +07 — Người dùng chốt P0-E.1 và cho phép triển khai Phase 01. Đã đánh dấu hợp đồng tài khoản, xác thực và `admin.stats` version `1.0.0` là `approved`. Phase 01 lấy số liệu 7 ngày theo ngày Việt Nam, gồm hôm nay. Các hợp đồng tài liệu và hỏi đáp vẫn ở trạng thái `draft`.
+
+### Nhật ký Phase 01
+
+- 2026-12-07 17:09 +07 — Coordinator xác nhận `origin/main` tại `b0b5f28`. Đã lưu ba bản bàn giao P0-E trên nhánh local `archive/p0-e-worker-1`, `archive/p0-e-worker-2` và `archive/p0-e-worker-3`. Orca đã nhận lệnh giao P1-A, P1-B/P1-D và P1-C cho ba worktree hiện có. Worker dùng hợp đồng đã duyệt từ worktree coordinator vì bản này chưa có trên `origin/main`. Phần backend cần dependency mới đang chờ duyệt riêng.
+- 2026-12-07 17:31 +07 — Worker 2 bàn giao phần phiên, xác thực và thống kê. Coordinator đã ghép 33 tệp và chạy `verify.sh foundation` với PostgreSQL local, đạt 9/9 bước, 58 test backend và 28 test frontend. Test API xác thực dùng bộ băm và ký token giả. Tích hợp endpoint qua ứng dụng chính còn phụ thuộc repository tài khoản và các dependency backend chờ duyệt.
+- 2026-12-07 18:40 +07 — Đã ghép migration, repository và router tài khoản của worker 1 cùng giao diện RAG của worker 3. Test frontend nạp fixture đã duyệt trực tiếp từ `contracts/`. Đích `auth` dùng bộ kiểm tra chung và đạt 9/9 bước với PostgreSQL local, gồm 130 test backend và 56 test frontend. Đã sửa hai test migration vốn giả định chỉ có migration 0001 để chạy được sau khi ghép 0002 và 0003. Tailwind và plugin Vite đều ở version 4.3.5. Router tài khoản, phiên và thống kê đang chờ ghép vào ứng dụng chính sau khi duyệt dependency. Kiểm tra trên trình duyệt với backend tích hợp cũng đang chờ bước này.
 
 ## Các phase
 

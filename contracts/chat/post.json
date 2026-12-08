@@ -1,13 +1,15 @@
 {
   "contract": "chat.post",
   "kind": "http",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "status": "draft",
   "source": [
     "docs/API.md#thao-tác-và-quyền",
     "docs/API.md#kết-quả-hỏi-đáp",
     "docs/API.md#lỗi-http-dự-kiến",
-    "docs/WORKFLOW.md#2-luồng-hỏi-đáp-trực-tuyến"
+    "docs/WORKFLOW.md#2-luồng-hỏi-đáp-trực-tuyến",
+    "docs/SECURITY.md#1-xác-thực-và-phân-quyền",
+    "docs/.plans/261203-1600-phan-ra-trien-khai-rag-ptit/SUMMARY.md#quyết-định-thiết-kế-đã-chốt"
   ],
   "request": {
     "method": "POST",
@@ -17,7 +19,8 @@
       "Authorization": "Bearer <token>"
     },
     "body": {
-      "question": "Điều kiện tốt nghiệp của khóa 2022 là gì?"
+      "question": "Điều kiện tốt nghiệp của khóa 2022 là gì?",
+      "session_id": null
     }
   },
   "responses": [
@@ -29,6 +32,7 @@
       },
       "body": {
         "status": "answered",
+        "session_id": "ses_example_01",
         "answer_id": "ans_example_01",
         "answer": "Sinh viên cần tích lũy đủ tín chỉ và đạt chuẩn ngoại ngữ [1].",
         "citations": [
@@ -59,6 +63,7 @@
       },
       "body": {
         "status": "clarification_required",
+        "session_id": "ses_example_01",
         "clarification_id": "cl_example",
         "message": "Bạn cho biết đang áp dụng quy chế cho khóa nào để tra đúng văn bản.",
         "expires_at": "2026-12-03T03:00:00Z",
@@ -73,7 +78,20 @@
       },
       "body": {
         "status": "refused",
+        "session_id": "ses_example_01",
         "message": "Câu hỏi nằm ngoài phạm vi tài liệu đã duyệt.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "session_not_found",
+      "status": 404,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "session_not_found",
+        "message": "Không tìm thấy phiên hỏi đáp thuộc tài khoản này.",
         "request_id": "req_example"
       }
     },
@@ -102,6 +120,18 @@
       }
     },
     {
+      "name": "invalid_input",
+      "status": 422,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "invalid_input",
+        "message": "Câu hỏi trống hoặc vượt giới hạn độ dài.",
+        "request_id": "req_example"
+      }
+    },
+    {
       "name": "unauthenticated",
       "status": 401,
       "headers": {
@@ -110,6 +140,18 @@
       "body": {
         "code": "unauthenticated",
         "message": "Phiên đăng nhập không hợp lệ.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "password_change_required",
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "password_change_required",
+        "message": "Tài khoản phải đổi mật khẩu tạm trước khi sử dụng chức năng hỏi đáp.",
         "request_id": "req_example"
       }
     },

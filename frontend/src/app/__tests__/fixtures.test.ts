@@ -17,7 +17,7 @@ describe("nạp fixture hợp đồng", () => {
   it("loadFixture lấy response theo contract và name", () => {
     const fixture = loadFixture("auth.login", "success");
     expect(fixture.status).toBe(200);
-    expect(fixture.body).toMatchObject({ role: "user", token_type: "Bearer" });
+    expect(fixture.body).toMatchObject({ role: "student", token_type: "Bearer", is_change_pass: true });
   });
 
   it("loadExample lấy giá trị từ hợp đồng internal", () => {
@@ -42,7 +42,7 @@ describe("mock fetch dùng fixture", () => {
     });
     const result = await request<{ access_token: string }>("/auth/login", {
       method: "POST",
-      body: { username: "sv_example_01", password: "MatKhauMau#01" },
+      body: { email: "sinhvien.mau@example.com", password: "MatKhauMau#01" },
     });
     expect(result.access_token).toBe("<jwt>");
     expect(mock.calls[0]?.url).toBe("http://localhost:8000/auth/login");

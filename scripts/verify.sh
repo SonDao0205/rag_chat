@@ -74,7 +74,8 @@ TARGET_foundation=(
   step_frontend_build
   step_whitespace
 )
-TARGET_auth=()
+# Các bài kiểm tra Phase 01 nằm trong bộ kiểm tra chung của ứng dụng.
+TARGET_auth=("${TARGET_foundation[@]}")
 TARGET_documents=()
 TARGET_chat=()
 TARGET_delivery=()

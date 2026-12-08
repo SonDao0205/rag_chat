@@ -56,10 +56,10 @@ describe("request ghép origin và header", () => {
 
   it("gửi body JSON với Content-Type application/json", async () => {
     const calls = stubFetch(async () => jsonResponse(200, {}));
-    await request("/auth/login", { method: "POST", body: { username: "sv001" } });
+    await request("/auth/login", { method: "POST", body: { email: "sinhvien.mau@example.com" } });
     const headers = new Headers(calls[0]?.init?.headers);
     expect(headers.get("Content-Type")).toBe("application/json");
-    expect(calls[0]?.init?.body).toBe(JSON.stringify({ username: "sv001" }));
+    expect(calls[0]?.init?.body).toBe(JSON.stringify({ email: "sinhvien.mau@example.com" }));
   });
 
   it("trả undefined cho 204", async () => {

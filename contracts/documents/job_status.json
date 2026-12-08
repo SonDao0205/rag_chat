@@ -1,7 +1,7 @@
 {
   "contract": "documents.job_status",
   "kind": "http",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "status": "draft",
   "source": [
     "docs/API.md#thao-tác-và-quyền",
@@ -9,6 +9,7 @@
     "docs/DATABASE.md#4-công-bố-và-gỡ-phiên-bản",
     "docs/WORKFLOW.md#1-luồng-nạp-tài-liệu"
   ],
+  "description": "queue_position là vị trí 1-based của tác vụ trong hàng chờ xử lý tuần tự. Công thức đồng nhất cho mọi trạng thái: số tác vụ có requested_at nhỏ hơn cộng 1, chỉ đếm tác vụ chưa ready và chưa failed. Tác vụ queued có giá trị >= 1, tác vụ processing luôn là 1 vì đang chiếm luồng nạp duy nhất, tác vụ ready và failed trả null vì đã rời hàng chờ.",
   "request": {
     "method": "GET",
     "path": "/documents/jobs/{job_id}",
@@ -19,6 +20,22 @@
   },
   "responses": [
     {
+      "name": "queued",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "job_id": "job_example_02",
+        "status": "queued",
+        "queue_position": 2,
+        "doc_id": "doc_example_02",
+        "version": "2026.1",
+        "requested_at": "2026-12-03T02:00:05Z",
+        "finished_at": null
+      }
+    },
+    {
       "name": "processing",
       "status": 200,
       "headers": {
@@ -27,9 +44,11 @@
       "body": {
         "job_id": "job_example_01",
         "status": "processing",
+        "queue_position": 1,
         "doc_id": "doc_example_01",
         "version": "2026.1",
-        "requested_at": "2026-12-03T02:00:00Z"
+        "requested_at": "2026-12-03T02:00:00Z",
+        "finished_at": null
       }
     },
     {
@@ -41,6 +60,7 @@
       "body": {
         "job_id": "job_example_01",
         "status": "ready",
+        "queue_position": null,
         "doc_id": "doc_example_01",
         "version": "2026.1",
         "version_id": "ver_example_01",
@@ -58,6 +78,7 @@
       "body": {
         "job_id": "job_example_01",
         "status": "failed",
+        "queue_position": null,
         "doc_id": "doc_example_01",
         "version": "2026.1",
         "error": {
