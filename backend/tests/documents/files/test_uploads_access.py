@@ -14,6 +14,7 @@ from fastapi.testclient import TestClient
 
 from app.auth.cookies import SESSION_COOKIE_NAME
 from app.auth.sessions import create_session, revoke_session
+from app.core.migrate import MIGRATIONS_DIR, run_migrations
 from app.documents.files.catalog import UploadedFileRecord
 from app.documents.files.paths import normalize_relative_path
 from app.main import create_app

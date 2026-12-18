@@ -34,7 +34,8 @@ class DocumentsRuntime:
 RUNTIME = DocumentsRuntime()
 
 
-def configure_documents(*, parser: DocumentParser, indexer: DocumentIndexer) -> None:
+def configure_documents(*, parser: DocumentParser | None, indexer: DocumentIndexer | None) -> None:
+    """Dùng cho test hoặc nhúng: thay parser và chỉ mục. None quay về bản thật."""
     RUNTIME.parser = parser
     RUNTIME.indexer = indexer
 
