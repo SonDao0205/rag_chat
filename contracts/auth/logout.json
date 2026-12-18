@@ -1,11 +1,12 @@
 {
   "contract": "auth.logout",
   "kind": "http",
-  "version": "0.1.0",
-  "status": "draft",
+  "version": "1.0.0",
+  "status": "approved",
   "source": [
     "docs/API.md#thao-tác-và-quyền",
-    "docs/SECURITY.md#1-xác-thực-và-phân-quyền"
+    "docs/SECURITY.md#1-xác-thực-và-phân-quyền",
+    "docs/.plans/261203-1600-phan-ra-trien-khai-rag-ptit/phase-01-tai-khoan-va-phan-quyen.md"
   ],
   "request": {
     "method": "POST",
@@ -18,6 +19,14 @@
   "responses": [
     {
       "name": "success",
+      "status": 204,
+      "headers": {
+        "Set-Cookie": "uploads_session=<token>; Path=/uploads/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"
+      },
+      "body": null
+    },
+    {
+      "name": "success_temporary_password",
       "status": 204,
       "headers": {
         "Set-Cookie": "uploads_session=<token>; Path=/uploads/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"

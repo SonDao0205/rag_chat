@@ -1,5 +1,7 @@
 # Rà soát tính khả thi và khả năng sử dụng thật
 
+Tài liệu này ghi nhận các lần rà soát ngày 03/12/2026. Các quyết định mới về tài khoản, giới hạn nạp, xóa tài liệu và lịch sử phiên nằm trong [bảng G1–G11](.plans/261203-1600-phan-ra-trien-khai-rag-ptit/SUMMARY.md#quyết-định-thiết-kế-đã-chốt).
+
 Rà soát bộ tài liệu thiết kế trong `docs/` ngày 03/12/2026. Thư mục `backend/` và `frontend/` đang trống nên các nhận xét dựa trên tài liệu, chưa kiểm chứng bằng mã chạy thử.
 
 Thiết kế kỹ thuật đủ để triển khai. Lịch hiện tại gần như không thể hoàn thành, và nếu đưa cho sinh viên dùng thật thì còn các lỗ hổng chức năng, vận hành và pháp lý dưới đây.
@@ -13,13 +15,13 @@ Thiết kế kỹ thuật đủ để triển khai. Lịch hiện tại gần nh
 | 1. Làm rõ câu hỏi | Lưu câu chờ, trả mã làm rõ, nối phần bổ sung và dùng khóa từ hồ sơ nếu phù hợp. [API](API.md#kết-quả-hỏi-đáp), [dữ liệu](DATABASE.md#3-siêu-dữ-liệu-và-trích-dẫn) |
 | 2. Phân loại | Phân loại bằng quy tắc trước khi gọi Planner. [Luồng hỏi đáp](WORKFLOW.md#2-luồng-hỏi-đáp-trực-tuyến) |
 | 3. BM25 | Dùng bộ nhớ của một worker, dựng lại từ PostgreSQL và giữ nguyên số hiệu văn bản khi tách token. [Dữ liệu](DATABASE.md) |
-| 4. Dense | Lọc ChromaDB theo `version_id`, giữ `chunk_id` để hợp nhất và trích dẫn. [Dữ liệu](DATABASE.md#4-công-bố-và-gỡ-phiên-bản) |
+| 4. Dense | Lọc ChromaDB theo `version_id`, giữ `chunk_id` để hợp nhất và trích dẫn. [Dữ liệu](DATABASE.md#4-vòng-đời-phiên-bản) |
 | 5. Bảng học phí | Chia theo dòng, giữ tiêu đề cột, đơn vị và chú thích. [Chia đoạn](DATABASE.md#2-tiền-xử-lý-và-chia-đoạn) |
 | 6. Tiếng Việt | Đánh giá ứng viên Generator, gồm Llama 3 nếu endpoint hỗ trợ, trên tập phát triển trước khi chốt. [Nghiệm thu](REQUIREMENTS.md#5-nghiệm-thu-chất-lượng) |
 | 7. Lịch học và thi | Chỉ tra cứu thông báo chung. [Phạm vi](PROJECT.md) |
 | 8. Câu nhắc tham khảo | Bổ sung câu nhắc cạnh vùng hỏi đáp và ca kiểm thử. [Giao diện](REQUIREMENTS.md#4-giao-diện) |
 | 9. Bộ lọc chủ đề | Tra toàn bộ nguồn đủ điều kiện ở bản đầu. Lượt tìm thêm tăng số ứng viên. [Luồng hỏi đáp](WORKFLOW.md#2-luồng-hỏi-đáp-trực-tuyến) |
-| 10. Khởi động lại | Đưa tác vụ nạp đang chạy dở về hàng chờ và giữ `job_id`. [Dữ liệu](DATABASE.md#4-công-bố-và-gỡ-phiên-bản) |
+| 10. Khởi động lại | Đưa tác vụ nạp đang chạy dở về hàng chờ và giữ `job_id`. [Dữ liệu](DATABASE.md#4-vòng-đời-phiên-bản) |
 | 11. Docker | Tùy chọn, với kiểm tra tạo lại container khi dùng để bàn giao. [Môi trường chạy](PROJECT.md), [nghiệm thu](REQUIREMENTS.md#6-lưu-trữ-khi-chạy-local-và-docker) |
 | 12. Khởi tạo đối tượng | Ghi rõ thành phần dùng chung được khởi tạo một lần trong worker. [Kiến trúc](ARCHITECTURE.md#tiến-trình-chạy-bản-đầu) |
 
@@ -31,9 +33,9 @@ Các mục dưới đây đã có phương án trong báo cáo và tài liệu t
 
 | Mục | Cập nhật |
 | --- | --- |
-| 1. Ngày hết hiệu lực và phiên bản tương lai | Thêm ngày kết thúc, mốc bắt đầu và phạm vi áp dụng. [Dữ liệu](DATABASE.md#4-công-bố-và-gỡ-phiên-bản) |
+| 1. Ngày hết hiệu lực và phiên bản tương lai | Thêm ngày kết thúc, mốc bắt đầu và phạm vi áp dụng. [Dữ liệu](DATABASE.md#4-vòng-đời-phiên-bản) |
 | 2. Sửa metadata, lịch sử và khôi phục | Thêm thao tác quản trị riêng cho từng mục. [API](API.md) |
-| 3. Thứ tự phiên bản | Chọn theo hiệu lực và đối tượng áp dụng, giữ định danh phiên bản để đối chiếu. [Dữ liệu](DATABASE.md#4-công-bố-và-gỡ-phiên-bản) |
+| 3. Thứ tự phiên bản | Chọn theo hiệu lực và đối tượng áp dụng, giữ định danh phiên bản để đối chiếu. [Dữ liệu](DATABASE.md#4-vòng-đời-phiên-bản) |
 | 4. Nạp bất đồng bộ | Nhận tác vụ bằng `202`, theo dõi ba trạng thái và lưu kết quả tác vụ. [Luồng nạp](WORKFLOW.md#1-luồng-nạp-tài-liệu) |
 | 5. Mở tệp gốc | Phục vụ đúng phiên bản đã duyệt qua API kiểm tra quyền. [API](API.md) |
 | 6. Quyền đọc | Kiểm tra nhóm được đọc theo tài liệu cho cả truy xuất và mở tệp. [Bảo mật](SECURITY.md#1-xác-thực-và-phân-quyền) |

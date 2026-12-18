@@ -1,12 +1,13 @@
 {
   "contract": "auth.users_create",
   "kind": "http",
-  "version": "0.1.0",
-  "status": "draft",
+  "version": "1.0.0",
+  "status": "approved",
   "source": [
     "docs/API.md#thao-tác-và-quyền",
     "docs/SECURITY.md#1-xác-thực-và-phân-quyền",
-    "docs/REQUIREMENTS.md#7-tài-khoản-và-vận-hành"
+    "docs/REQUIREMENTS.md#7-tài-khoản-và-vận-hành",
+    "docs/.plans/261203-1600-phan-ra-trien-khai-rag-ptit/phase-01-tai-khoan-va-phan-quyen.md"
   ],
   "request": {
     "method": "POST",
@@ -16,13 +17,11 @@
       "Authorization": "Bearer <token>"
     },
     "body": {
-      "username": "sv_example_02",
-      "full_name": "Trần Thị Mẫu",
-      "role": "user",
-      "read_groups": [
-        "student"
-      ],
-      "cohort": "K2023"
+      "email": "sv.moi@example.com",
+      "full_name": "Phạm Văn Mẫu",
+      "role": "student",
+      "cohort": "K2023",
+      "temporary_password": "MatKhauTamMau#01"
     }
   },
   "responses": [
@@ -35,26 +34,24 @@
       "body": {
         "user": {
           "user_id": "usr_example_02",
-          "username": "sv_example_02",
-          "full_name": "Trần Thị Mẫu",
-          "role": "user",
-          "read_groups": [
-            "student"
-          ],
+          "email": "sv.moi@example.com",
+          "full_name": "Phạm Văn Mẫu",
+          "role": "student",
           "cohort": "K2023",
-          "status": "active"
+          "status": "active",
+          "is_change_pass": false
         }
       }
     },
     {
-      "name": "username_exists",
+      "name": "email_exists",
       "status": 409,
       "headers": {
         "Content-Type": "application/json"
       },
       "body": {
-        "code": "username_exists",
-        "message": "Định danh đăng nhập đã được sử dụng.",
+        "code": "email_exists",
+        "message": "Email đã được sử dụng cho một tài khoản khác.",
         "request_id": "req_example"
       }
     },
@@ -91,6 +88,18 @@
       "body": {
         "code": "forbidden",
         "message": "Tài khoản không có quyền quản trị.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "password_change_required",
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "password_change_required",
+        "message": "Tài khoản phải đổi mật khẩu tạm trước khi dùng chức năng này.",
         "request_id": "req_example"
       }
     }

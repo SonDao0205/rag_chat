@@ -1,12 +1,13 @@
 {
   "contract": "auth.login",
   "kind": "http",
-  "version": "0.1.0",
-  "status": "draft",
+  "version": "1.0.0",
+  "status": "approved",
   "source": [
     "docs/API.md#thao-tác-và-quyền",
     "docs/API.md#lỗi-http-dự-kiến",
-    "docs/SECURITY.md#1-xác-thực-và-phân-quyền"
+    "docs/SECURITY.md#1-xác-thực-và-phân-quyền",
+    "docs/.plans/261203-1600-phan-ra-trien-khai-rag-ptit/phase-01-tai-khoan-va-phan-quyen.md"
   ],
   "request": {
     "method": "POST",
@@ -15,7 +16,7 @@
       "Content-Type": "application/json"
     },
     "body": {
-      "username": "sv_example_01",
+      "email": "sinhvien.mau@example.com",
       "password": "MatKhauMau#01"
     }
   },
@@ -30,22 +31,43 @@
       "body": {
         "access_token": "<jwt>",
         "token_type": "Bearer",
-        "expires_at": "2026-12-03T09:00:00Z",
-        "role": "user",
-        "read_groups": [
-          "student"
-        ],
+        "expires_at": "2026-12-07T17:00:00Z",
+        "role": "student",
+        "is_change_pass": true,
         "cohort": "K2022",
         "user": {
           "user_id": "usr_example_01",
-          "username": "sv_example_01",
+          "email": "sinhvien.mau@example.com",
           "full_name": "Nguyễn Văn Mẫu",
-          "role": "user",
-          "read_groups": [
-            "student"
-          ],
+          "role": "student",
           "cohort": "K2022",
-          "status": "active"
+          "status": "active",
+          "is_change_pass": true
+        }
+      }
+    },
+    {
+      "name": "success_temporary_password",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Set-Cookie": "uploads_session=<token>; Path=/uploads/; HttpOnly; Secure; SameSite=Lax"
+      },
+      "body": {
+        "access_token": "<jwt>",
+        "token_type": "Bearer",
+        "expires_at": "2026-12-07T17:00:00Z",
+        "role": "lecturer",
+        "is_change_pass": false,
+        "cohort": null,
+        "user": {
+          "user_id": "usr_example_02",
+          "email": "giangvien.mau@example.com",
+          "full_name": "Trần Thị Mẫu",
+          "role": "lecturer",
+          "cohort": null,
+          "status": "active",
+          "is_change_pass": false
         }
       }
     },

@@ -1,0 +1,274 @@
+{
+  "contract": "admin.stats",
+  "kind": "http",
+  "version": "1.0.0",
+  "status": "approved",
+  "source": [
+    "docs/.plans/261203-1600-phan-ra-trien-khai-rag-ptit/SUMMARY.md#quyết-định-thiết-kế-đã-chốt",
+    "docs/.plans/261203-1600-phan-ra-trien-khai-rag-ptit/phase-01-tai-khoan-va-phan-quyen.md"
+  ],
+  "request": {
+    "method": "GET",
+    "path": "/admin/stats",
+    "headers": {
+      "Authorization": "Bearer <token>"
+    },
+    "body": null
+  },
+  "responses": [
+    {
+      "name": "success",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "generated_at": "2026-12-07T09:00:00Z",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "daily": {
+          "from": "2026-12-01",
+          "to": "2026-12-07",
+          "items": [
+            {
+              "stat_date": "2026-12-01",
+              "questions": 0,
+              "ingestions": 0,
+              "ingestion_errors": 0
+            },
+            {
+              "stat_date": "2026-12-02",
+              "questions": 0,
+              "ingestions": 0,
+              "ingestion_errors": 0
+            },
+            {
+              "stat_date": "2026-12-03",
+              "questions": 0,
+              "ingestions": 0,
+              "ingestion_errors": 0
+            },
+            {
+              "stat_date": "2026-12-04",
+              "questions": 0,
+              "ingestions": 0,
+              "ingestion_errors": 0
+            },
+            {
+              "stat_date": "2026-12-05",
+              "questions": 0,
+              "ingestions": 0,
+              "ingestion_errors": 0
+            },
+            {
+              "stat_date": "2026-12-06",
+              "questions": 120,
+              "ingestions": 8,
+              "ingestion_errors": 1
+            },
+            {
+              "stat_date": "2026-12-07",
+              "questions": 34,
+              "ingestions": 2,
+              "ingestion_errors": 0
+            }
+          ],
+          "totals": {
+            "questions": 154,
+            "ingestions": 10,
+            "ingestion_errors": 1
+          }
+        },
+        "collectors": {
+          "questions": {
+            "module": "chat",
+            "status": "registered"
+          },
+          "ingestions": {
+            "module": "documents",
+            "status": "registered"
+          },
+          "ingestion_errors": {
+            "module": "documents",
+            "status": "registered"
+          }
+        },
+        "accounts": {
+          "total": 324,
+          "by_status": {
+            "active": 318,
+            "locked": 6
+          },
+          "by_role": {
+            "student": 280,
+            "lecturer": 40,
+            "admin": 4
+          }
+        },
+        "documents": {
+          "total": 42,
+          "by_format": {
+            "pdf": 38,
+            "docx": 3,
+            "txt": 1
+          },
+          "chunks": 3850,
+          "indexed": 40,
+          "indexed_ratio": 0.9524,
+          "context_documents": 36,
+          "context_groups": 4
+        }
+      }
+    },
+    {
+      "name": "success_before_collectors_registered",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "generated_at": "2026-12-07T09:00:00Z",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "daily": {
+          "from": "2026-12-01",
+          "to": "2026-12-07",
+          "items": [
+            {
+              "stat_date": "2026-12-01",
+              "questions": 0,
+              "ingestions": 0,
+              "ingestion_errors": 0
+            },
+            {
+              "stat_date": "2026-12-02",
+              "questions": 0,
+              "ingestions": 0,
+              "ingestion_errors": 0
+            },
+            {
+              "stat_date": "2026-12-03",
+              "questions": 0,
+              "ingestions": 0,
+              "ingestion_errors": 0
+            },
+            {
+              "stat_date": "2026-12-04",
+              "questions": 0,
+              "ingestions": 0,
+              "ingestion_errors": 0
+            },
+            {
+              "stat_date": "2026-12-05",
+              "questions": 0,
+              "ingestions": 0,
+              "ingestion_errors": 0
+            },
+            {
+              "stat_date": "2026-12-06",
+              "questions": 0,
+              "ingestions": 0,
+              "ingestion_errors": 0
+            },
+            {
+              "stat_date": "2026-12-07",
+              "questions": 0,
+              "ingestions": 0,
+              "ingestion_errors": 0
+            }
+          ],
+          "totals": {
+            "questions": 0,
+            "ingestions": 0,
+            "ingestion_errors": 0
+          }
+        },
+        "collectors": {
+          "questions": {
+            "module": "chat",
+            "status": "not_registered"
+          },
+          "ingestions": {
+            "module": "documents",
+            "status": "not_registered"
+          },
+          "ingestion_errors": {
+            "module": "documents",
+            "status": "not_registered"
+          }
+        },
+        "accounts": {
+          "total": 324,
+          "by_status": {
+            "active": 318,
+            "locked": 6
+          },
+          "by_role": {
+            "student": 280,
+            "lecturer": 40,
+            "admin": 4
+          }
+        },
+        "documents": {
+          "total": 0,
+          "by_format": {
+            "pdf": 0,
+            "docx": 0,
+            "txt": 0
+          },
+          "chunks": 0,
+          "indexed": 0,
+          "indexed_ratio": 0,
+          "context_documents": 0,
+          "context_groups": 0
+        }
+      }
+    },
+    {
+      "name": "unauthenticated",
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "unauthenticated",
+        "message": "Phiên đăng nhập không hợp lệ.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "forbidden",
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "forbidden",
+        "message": "Tài khoản không có quyền quản trị.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "password_change_required",
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "password_change_required",
+        "message": "Tài khoản phải đổi mật khẩu tạm trước khi dùng chức năng này.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "invalid_input",
+      "status": 422,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "invalid_input",
+        "message": "Khoảng ngày thống kê không hợp lệ.",
+        "request_id": "req_example"
+      }
+    }
+  ]
+}

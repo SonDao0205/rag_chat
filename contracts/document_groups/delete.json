@@ -1,0 +1,75 @@
+{
+  "contract": "document_groups.delete",
+  "kind": "http",
+  "version": "1.0.0",
+  "status": "draft",
+  "source": [
+    "docs/API.md#thao-tác-và-quyền",
+    "docs/REQUIREMENTS.md#1-quản-lý-kho-tài-liệu"
+  ],
+  "description": "Chỉ xóa được nhóm không còn tài liệu. Nhóm còn tài liệu trả 409 group_not_empty, Admin phải chuyển hoặc xóa tài liệu trước.",
+  "request": {
+    "method": "DELETE",
+    "path": "/document-groups/{group_id}",
+    "headers": {
+      "Authorization": "Bearer <token>"
+    },
+    "body": null
+  },
+  "responses": [
+    {
+      "name": "deleted",
+      "status": 204,
+      "headers": {},
+      "body": null
+    },
+    {
+      "name": "group_not_empty",
+      "status": 409,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "group_not_empty",
+        "message": "Nhóm tài liệu còn tài liệu, chưa thể xóa.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "not_found",
+      "status": 404,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "not_found",
+        "message": "Không tìm thấy nhóm tài liệu.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "unauthenticated",
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "unauthenticated",
+        "message": "Phiên đăng nhập không hợp lệ.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "forbidden",
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "forbidden",
+        "message": "Tài khoản không có quyền quản trị.",
+        "request_id": "req_example"
+      }
+    }
+  ]
+}

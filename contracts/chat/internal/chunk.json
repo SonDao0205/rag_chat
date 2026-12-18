@@ -1,12 +1,13 @@
 {
   "contract": "chat.internal.chunk",
   "kind": "internal",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "status": "draft",
   "source": [
     "docs/DATABASE.md#2-tiền-xử-lý-và-chia-đoạn",
     "docs/DATABASE.md#3-siêu-dữ-liệu-và-trích-dẫn",
-    "docs/DATABASE.md#4-công-bố-và-gỡ-phiên-bản"
+    "docs/DATABASE.md#4-công-bố-và-gỡ-phiên-bản",
+    "docs/.plans/261203-1600-phan-ra-trien-khai-rag-ptit/SUMMARY.md#quyết-định-thiết-kế-đã-chốt"
   ],
   "producer": "documents.parsing",
   "consumers": [
@@ -30,6 +31,10 @@
           "paragraph": 2
         },
         "token_count": 22,
+        "group_id": "grp_example_01",
+        "group_context_enabled": true,
+        "doc_context_enabled": true,
+        "access_role": "student",
         "cohorts": [],
         "effective_date": "2026-09-01",
         "expires_on": "2027-08-31"
@@ -59,10 +64,38 @@
             "currency": "VND"
           }
         },
+        "group_id": "grp_example_02",
+        "group_context_enabled": true,
+        "doc_context_enabled": true,
+        "access_role": "student",
         "cohorts": [
           "K2022"
         ],
         "effective_date": "2026-09-01",
+        "expires_on": null
+      }
+    },
+    {
+      "name": "lecturer_only_chunk",
+      "value": {
+        "chunk_id": "chk_example_03",
+        "version_id": "ver_example_03",
+        "doc_id": "doc_example_03",
+        "version": "2026.1",
+        "chunk_index": 4,
+        "text": "Quy trình chấm điểm và phúc khảo bài thi dành cho giảng viên phụ trách học phần.",
+        "location": {
+          "page": 2,
+          "section": "Chương I, Điều 3",
+          "paragraph": 1
+        },
+        "token_count": 18,
+        "group_id": "grp_example_03",
+        "group_context_enabled": true,
+        "doc_context_enabled": true,
+        "access_role": "lecturer",
+        "cohorts": [],
+        "effective_date": "2026-06-01",
         "expires_on": null
       }
     }

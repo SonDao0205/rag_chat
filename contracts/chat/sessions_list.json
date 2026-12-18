@@ -1,0 +1,112 @@
+{
+  "contract": "chat.sessions_list",
+  "kind": "http",
+  "version": "1.0.0",
+  "status": "draft",
+  "source": [
+    "docs/.plans/261203-1600-phan-ra-trien-khai-rag-ptit/SUMMARY.md#quyết-định-thiết-kế-đã-chốt",
+    "docs/.plans/261203-1600-phan-ra-trien-khai-rag-ptit/phase-03-hoi-dap-va-kiem-chung.md",
+    "docs/SECURITY.md#4-bí-mật-và-nhật-ký",
+    "docs/API.md#lỗi-http-dự-kiến"
+  ],
+  "request": {
+    "method": "GET",
+    "path": "/chat/sessions",
+    "headers": {
+      "Authorization": "Bearer <token>"
+    },
+    "body": null,
+    "query": {
+      "q": "quy chế"
+    }
+  },
+  "responses": [
+    {
+      "name": "success",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "items": [
+          {
+            "session_id": "ses_example_01",
+            "title": "Quy chế tốt nghiệp khóa 2022",
+            "message_count": 4,
+            "created_at": "2026-12-03T02:00:00Z",
+            "updated_at": "2026-12-03T02:11:12Z"
+          },
+          {
+            "session_id": "ses_example_02",
+            "title": "Quy chế xét học bổng học kỳ I",
+            "message_count": 6,
+            "created_at": "2026-11-28T09:10:00Z",
+            "updated_at": "2026-11-28T09:25:30Z"
+          }
+        ],
+        "total": 2,
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "empty_result",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "items": [],
+        "total": 0,
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "invalid_input",
+      "status": 422,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "invalid_input",
+        "message": "Tham số q vượt giới hạn độ dài.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "unauthenticated",
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "unauthenticated",
+        "message": "Phiên đăng nhập không hợp lệ.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "password_change_required",
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "password_change_required",
+        "message": "Tài khoản phải đổi mật khẩu tạm trước khi sử dụng chức năng hỏi đáp.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "service_unavailable",
+      "status": 503,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "service_unavailable",
+        "message": "Dịch vụ hỏi đáp tạm thời không khả dụng.",
+        "request_id": "req_example"
+      }
+    }
+  ]
+}

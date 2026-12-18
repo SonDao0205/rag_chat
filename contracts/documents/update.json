@@ -1,7 +1,7 @@
 {
   "contract": "documents.update",
   "kind": "http",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "status": "draft",
   "source": [
     "docs/API.md#thao-tác-và-quyền",
@@ -16,10 +16,9 @@
       "Authorization": "Bearer <token>"
     },
     "body": {
-      "read_groups": [
-        "student",
-        "staff"
-      ]
+      "group_id": "grp_example_02",
+      "access_role": "lecturer",
+      "context_enabled": false
     }
   },
   "responses": [
@@ -32,11 +31,11 @@
       "body": {
         "doc_id": "doc_example_01",
         "title": "Quy chế đào tạo mẫu",
-        "read_groups": [
-          "student",
-          "staff"
-        ],
-        "removed": false,
+        "group_id": "grp_example_02",
+        "group_name": "Tài liệu nội bộ giáo viên",
+        "group_context_enabled": false,
+        "access_role": "lecturer",
+        "context_enabled": false,
         "updated_at": "2026-12-03T03:10:00Z"
       }
     },
@@ -60,7 +59,7 @@
       },
       "body": {
         "code": "invalid_input",
-        "message": "Danh sách nhóm được đọc rỗng hoặc chứa nhóm không hợp lệ.",
+        "message": "group_id hoặc access_role không hợp lệ.",
         "request_id": "req_example"
       }
     },

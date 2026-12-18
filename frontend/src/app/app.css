@@ -1,72 +1,186 @@
-* {
-  box-sizing: border-box;
+@import "tailwindcss";
+
+/*
+ * Bảng thiết kế chuyển từ thẻ tailwind-config của design/ sang @theme của
+ * Tailwind 4 theo quyết định G1. Tên khóa giữ đúng như thiết kế để các lớp
+ * tiện ích trong màn hình dùng lại được (ví dụ bg-light-surface, p-gutter-md).
+ */
+@theme {
+  --color-accent: #0d9488;
+  --color-success: #15803d;
+  --color-warning: #b45309;
+
+  --color-light-primary: #003b1b;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #14532d;
+  --color-light-on-primary-container: #87c695;
+  --color-light-secondary: #4d6451;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #cce7ce;
+  --color-light-on-secondary-container: #516855;
+  --color-light-tertiary: #003934;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-tertiary-container: #00524b;
+  --color-light-on-tertiary-container: #5bc9bc;
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #ffdad6;
+  --color-light-on-error-container: #93000a;
+  --color-light-background: #f8faf4;
+  --color-light-on-background: #191c19;
+  --color-light-surface: #f8faf4;
+  --color-light-surface-dim: #d8dbd5;
+  --color-light-surface-bright: #f8faf4;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f2f4ee;
+  --color-light-surface-container: #eceee9;
+  --color-light-surface-container-high: #e7e9e3;
+  --color-light-surface-container-highest: #e1e3dd;
+  --color-light-on-surface: #191c19;
+  --color-light-surface-variant: #dce5da;
+  --color-light-on-surface-variant: #404941;
+  --color-light-outline: #717970;
+  --color-light-outline-variant: #c0c9be;
+  --color-light-inverse-surface: #2e312d;
+  --color-light-inverse-on-surface: #eff2eb;
+  --color-light-inverse-primary: #96d5a3;
+
+  --color-dark-primary: #96d5a3;
+  --color-dark-on-primary: #00391a;
+  --color-dark-primary-container: #14532d;
+  --color-dark-on-primary-container: #87c695;
+  --color-dark-secondary: #b3cdb5;
+  --color-dark-on-secondary: #1f3525;
+  --color-dark-secondary-container: #354c3a;
+  --color-dark-on-secondary-container: #a2bca4;
+  --color-dark-tertiary: #6bd8cb;
+  --color-dark-on-tertiary: #003732;
+  --color-dark-tertiary-container: #00524b;
+  --color-dark-on-tertiary-container: #5bc9bc;
+  --color-dark-error: #ffb4ab;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000a;
+  --color-dark-on-error-container: #ffdad6;
+  --color-dark-background: #111411;
+  --color-dark-on-background: #e1e3dd;
+  --color-dark-surface: #111411;
+  --color-dark-surface-dim: #111411;
+  --color-dark-surface-bright: #373a36;
+  --color-dark-surface-container-lowest: #0c0f0c;
+  --color-dark-surface-container-low: #191c19;
+  --color-dark-surface-container: #1d201d;
+  --color-dark-surface-container-high: #272b27;
+  --color-dark-surface-container-highest: #323632;
+  --color-dark-on-surface: #e1e3dd;
+  --color-dark-surface-variant: #404941;
+  --color-dark-on-surface-variant: #c0c9be;
+  --color-dark-outline: #8a9389;
+  --color-dark-outline-variant: #404941;
+  --color-dark-inverse-surface: #e1e3dd;
+  --color-dark-inverse-on-surface: #2e312d;
+  --color-dark-inverse-primary: #2e6a41;
+
+  --radius-sm: 6px;
+  --radius-DEFAULT: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 40px;
+  --spacing-page-margin: 24px;
+
+  --font-display: "Gelasio", sans-serif;
+  --font-headline: "Gelasio", sans-serif;
+  --font-title: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+
+  --text-display-lg: 40px;
+  --text-display-lg--line-height: 48px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 28px;
+  --text-headline-lg--line-height: 36px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 30px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 26px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 18px;
+  --text-body-sm--letter-spacing: 0.1px;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 500;
+
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 20px;
+  --text-mono-md--font-weight: 500;
 }
 
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  color: #1c2430;
-  background: #f5f7fa;
+/* Nhịp chuyển trạng thái của thiết kế (120 ms ease-out). */
+@utility duration-state-change {
+  transition-duration: 120ms;
 }
 
-.login-layout {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+@utility ease-state-change {
+  transition-timing-function: ease-out;
 }
 
-.login-layout main {
-  width: min(24rem, 90vw);
-  padding: 2rem;
-  background: #fff;
-  border: 1px solid #d9e0e8;
-  border-radius: 8px;
-}
+@layer base {
+  html {
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
+  }
 
-.admin-layout {
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: 14rem 1fr;
-}
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
 
-.admin-layout aside {
-  padding: 1rem;
-  background: #16202c;
-}
-
-.admin-layout aside nav {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.admin-layout aside a {
-  padding: 0.5rem 0.75rem;
-  border-radius: 6px;
-  color: #cfd8e3;
-  text-decoration: none;
-}
-
-.admin-layout aside a.active {
-  background: #2b3b4e;
-  color: #fff;
-}
-
-.admin-layout main,
-.chat-layout main {
-  padding: 1.5rem;
-}
-
-.chat-layout {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-.chat-layout header {
-  padding: 0.75rem 1.5rem;
-  background: #fff;
-  border-bottom: 1px solid #d9e0e8;
-  font-weight: 600;
+  .material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    line-height: 1;
+  }
 }

@@ -1,0 +1,100 @@
+{
+  "contract": "document_groups.update",
+  "kind": "http",
+  "version": "1.0.0",
+  "status": "draft",
+  "source": [
+    "docs/API.md#thao-tác-và-quyền",
+    "docs/REQUIREMENTS.md#1-quản-lý-kho-tài-liệu"
+  ],
+  "request": {
+    "method": "PATCH",
+    "path": "/document-groups/{group_id}",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer <token>"
+    },
+    "body": {
+      "name": "Quy chế và nội quy (cập nhật)",
+      "context_enabled": false
+    }
+  },
+  "responses": [
+    {
+      "name": "updated",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "group_id": "grp_example_01",
+        "name": "Quy chế và nội quy (cập nhật)",
+        "context_enabled": false,
+        "document_count": 12,
+        "context_document_count": 0,
+        "created_at": "2026-11-01T03:00:00Z",
+        "updated_at": "2026-12-03T04:12:00Z"
+      }
+    },
+    {
+      "name": "not_found",
+      "status": 404,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "not_found",
+        "message": "Không tìm thấy nhóm tài liệu.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "group_exists",
+      "status": 409,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "group_exists",
+        "message": "Tên nhóm tài liệu đã tồn tại.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "invalid_input",
+      "status": 422,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "invalid_input",
+        "message": "Tên nhóm tài liệu rỗng hoặc vượt độ dài cho phép.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "unauthenticated",
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "unauthenticated",
+        "message": "Phiên đăng nhập không hợp lệ.",
+        "request_id": "req_example"
+      }
+    },
+    {
+      "name": "forbidden",
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "code": "forbidden",
+        "message": "Tài khoản không có quyền quản trị.",
+        "request_id": "req_example"
+      }
+    }
+  ]
+}

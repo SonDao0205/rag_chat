@@ -1,13 +1,8 @@
 import { Outlet } from "react-router";
 
-// Khung đăng nhập. P1 gắn màn hình đăng nhập và đặt lại mật khẩu vào Outlet.
+// Khung đăng nhập chuyển tiếp. Màn đăng nhập và đổi mật khẩu tự dựng khung
+// hai cột theo design/login.html trong AuthShell, nên layout này không thêm
+// <main> lồng nhau.
 export function LoginLayout() {
-  return (
-    <div className="login-layout">
-      <main aria-label="Đăng nhập">
-        <h1>RAG PTIT</h1>
-        <Outlet />
-      </main>
-    </div>
-  );
+  return <Outlet />;
 }
