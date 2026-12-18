@@ -1,26 +1,21 @@
-"""Băm mật khẩu, chính sách mật khẩu tạm và sinh mật khẩu tạm.
+"""Băm mật khẩu bằng bcrypt, chính sách mật khẩu tạm và sinh mật khẩu tạm.
 
-Giai đoạn 01 chốt bcrypt theo docs/SECURITY.md nhưng gói `bcrypt` chưa
-được duyệt cài trong lượt này. Vì vậy BcryptPasswordHasher chỉ import
-bcrypt khi thực sự băm hoặc kiểm tra, và báo PasswordHasherUnavailable
-với thông báo an toàn khi gói còn thiếu. Phần còn lại (sinh mật khẩu,
-kiểm tra độ mạnh) không phụ thuộc gói ngoài.
+bcrypt chỉ xét 72 byte đầu và bản 5.x từ chối chuỗi dài hơn, nên băm và so
+khớp cùng cắt về 72 byte để hash cũ và mới luôn khớp nhau.
 """
 
 from __future__ import annotations
 
-import importlib
 import secrets
 import string
-from typing import Final, Protocol, cast
+from typing import Final, Protocol
+
+import bcrypt
 
 MIN_PASSWORD_LENGTH: Final[int] = 10
 TEMP_PASSWORD_LENGTH: Final[int] = 12
 TEMP_PASSWORD_SYMBOLS: Final[str] = "!@#$%^&*-_"
-
-
-class PasswordHasherUnavailable(RuntimeError):
-    """Thiếu gói băm mật khẩu đã duyệt (bcrypt) nên chưa thể băm."""
+BCRYPT_MAX_PASSWORD_BYTES: Final[int] = 72
 
 
 class InvalidPassword(ValueError):
@@ -33,45 +28,23 @@ class PasswordHasher(Protocol):
     def verify(self, password: str, password_hash: str) -> bool: ...
 
 
-class _BcryptModule(Protocol):
-    """Phần API của gói bcrypt mà module này dùng.
-
-    Khai báo tại đây để mypy kiểm tra được mà không cần stub của gói chưa
-    được duyệt cài.
-    """
-
-    def hashpw(self, password: bytes, salt: bytes) -> bytes: ...
-
-    def gensalt(self, rounds: int = ...) -> bytes: ...
-
-    def checkpw(self, password: bytes, hashed_password: bytes) -> bool: ...
+def _password_bytes(password: str) -> bytes:
+    return password.encode("utf-8")[:BCRYPT_MAX_PASSWORD_BYTES]
 
 
 class BcryptPasswordHasher:
-    """Bọc bcrypt. Import lười để module vẫn nạp được khi gói chưa cài."""
+    """Bọc bcrypt với số vòng băm cấu hình được."""
 
     def __init__(self, rounds: int = 12) -> None:
         self._rounds = rounds
 
-    @staticmethod
-    def _module() -> _BcryptModule:
-        try:
-            module = importlib.import_module("bcrypt")
-        except ModuleNotFoundError as exc:
-            raise PasswordHasherUnavailable(
-                "Chưa cài gói bcrypt đã duyệt nên chưa băm được mật khẩu tạm."
-            ) from exc
-        return cast(_BcryptModule, module)
-
     def hash(self, password: str) -> str:
-        bcrypt = self._module()
-        hashed = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt(self._rounds))
+        hashed = bcrypt.hashpw(_password_bytes(password), bcrypt.gensalt(self._rounds))
         return hashed.decode("ascii")
 
     def verify(self, password: str, password_hash: str) -> bool:
-        bcrypt = self._module()
         try:
-            return bool(bcrypt.checkpw(password.encode("utf-8"), password_hash.encode("ascii")))
+            return bcrypt.checkpw(_password_bytes(password), password_hash.encode("ascii"))
         except ValueError:
             return False
 

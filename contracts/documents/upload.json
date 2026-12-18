@@ -2,7 +2,7 @@
   "contract": "documents.upload",
   "kind": "http",
   "version": "1.0.0",
-  "status": "draft",
+  "status": "approved",
   "source": [
     "docs/API.md#thao-tác-và-quyền",
     "docs/API.md#lỗi-http-dự-kiến",

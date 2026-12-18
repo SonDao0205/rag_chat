@@ -1,31 +1,26 @@
-"""Biên giao diện cho băm mật khẩu và ký JWT.
+"""Băm mật khẩu bằng bcrypt và ký, xác minh access token JWT bằng PyJWT.
 
-PyJWT và bcrypt chưa được người dùng duyệt nên gói này không cài, không
-import và không tự viết thuật toán thay thế. Khi được duyệt, người ghép
-cài hai thư viện rồi hiện thực PasswordHasher và TokenIssuer, sau đó gán
-verifier vào app.state.auth_token_verifier.
+Access token dùng HS256 với khóa AUTH_JWT_SECRET. Token mang sub (user_id),
+sid (session_id), role, icp (is_change_pass), iat và exp. Quyền thật vẫn
+đọc lại từ phiên và tài khoản trong PostgreSQL ở mỗi request.
 """
 
 from __future__ import annotations
 
-from datetime import datetime
-from typing import Protocol
+from datetime import UTC, datetime
+from typing import Final, Protocol
 
-PENDING_DEPENDENCIES: tuple[str, ...] = ("PyJWT", "bcrypt")
+import jwt
 
+from app.accounts.passwords import BcryptPasswordHasher as _AccountsBcryptHasher
+from app.auth.dependencies import TokenClaims, unauthenticated
 
-class DependencyPendingError(RuntimeError):
-    """Được ném khi luồng cần thư viện chưa được duyệt."""
-
-    def __init__(self, dependency: str) -> None:
-        super().__init__(
-            f"{dependency} chưa được duyệt nên luồng này chưa chạy được. "
-            "Không tự viết thuật toán thay thế."
-        )
+JWT_ALGORITHM: Final = "HS256"
+MIN_SECRET_LENGTH: Final = 32
 
 
 class PasswordHasher(Protocol):
-    """Băm và so khớp mật khẩu, hiện thực bằng bcrypt sau khi được duyệt."""
+    """Băm và so khớp mật khẩu."""
 
     def hash_password(self, password: str) -> str: ...
 
@@ -33,7 +28,7 @@ class PasswordHasher(Protocol):
 
 
 class TokenIssuer(Protocol):
-    """Ký access token JWT, hiện thực bằng PyJWT sau khi được duyệt."""
+    """Ký access token JWT."""
 
     def issue_access_token(
         self,
@@ -44,3 +39,61 @@ class TokenIssuer(Protocol):
         is_change_pass: bool,
         expires_at: datetime,
     ) -> str: ...
+
+
+class BcryptPasswordHasher:
+    """PasswordHasher dùng chung cách băm với module tài khoản."""
+
+    def __init__(self, rounds: int = 12) -> None:
+        self._hasher = _AccountsBcryptHasher(rounds)
+
+    def hash_password(self, password: str) -> str:
+        return self._hasher.hash(password)
+
+    def verify_password(self, password: str, password_hash: str) -> bool:
+        return self._hasher.verify(password, password_hash)
+
+
+class JwtCodec:
+    """Ký access token và xác minh chữ ký cùng hạn bằng một khóa HS256."""
+
+    def __init__(self, secret: str) -> None:
+        if len(secret) < MIN_SECRET_LENGTH:
+            raise ValueError(f"Khóa JWT phải có ít nhất {MIN_SECRET_LENGTH} ký tự.")
+        self._secret = secret
+
+    def issue_access_token(
+        self,
+        *,
+        user_id: str,
+        session_id: str,
+        role: str,
+        is_change_pass: bool,
+        expires_at: datetime,
+    ) -> str:
+        claims = {
+            "sub": user_id,
+            "sid": session_id,
+            "role": role,
+            "icp": is_change_pass,
+            "iat": datetime.now(UTC),
+            "exp": expires_at,
+        }
+        return jwt.encode(claims, self._secret, algorithm=JWT_ALGORITHM)
+
+    def verify(self, token: str) -> TokenClaims:
+        """Trả claim hợp lệ. Sai chữ ký, thiếu claim hoặc hết hạn đều là 401."""
+        try:
+            payload = jwt.decode(
+                token,
+                self._secret,
+                algorithms=[JWT_ALGORITHM],
+                options={"require": ["exp", "sub", "sid"]},
+            )
+        except jwt.InvalidTokenError as exc:
+            raise unauthenticated() from exc
+        return TokenClaims(
+            user_id=str(payload["sub"]),
+            session_id=str(payload["sid"]),
+            expires_at=datetime.fromtimestamp(int(payload["exp"]), tz=UTC),
+        )

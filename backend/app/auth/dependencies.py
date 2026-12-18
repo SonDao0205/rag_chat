@@ -4,9 +4,8 @@ Yêu cầu thiếu phiên hoặc phiên hết hạn trả 401 unauthenticated. T
 chưa đổi mật khẩu tạm nhận 403 password_change_required ở mọi API bảo vệ
 trừ đổi mật khẩu và đăng xuất. Thiếu quyền admin trả 403 forbidden.
 
-Token là JWT do app.auth.crypto.TokenIssuer ký. Gói này chưa cài PyJWT
-nên phần giải mã nằm sau giao diện AccessTokenVerifier, gán vào
-app.state.auth_token_verifier khi thư viện được duyệt.
+Token là JWT do app.auth.crypto.JwtCodec ký. Phần giải mã nằm sau giao
+diện AccessTokenVerifier, đọc từ app.state.auth_token_verifier.
 """
 
 from __future__ import annotations
@@ -69,7 +68,7 @@ def _verifier(request: Request) -> AccessTokenVerifier:
         getattr(request.app.state, "auth_token_verifier", None),
     )
     if verifier is None:
-        # Chưa cài PyJWT nên chưa xác minh được chữ ký. Báo rõ cấu hình
+        # Chưa gán verifier thì không xác minh được chữ ký. Báo rõ cấu hình
         # thiếu thay vì chấp nhận token chưa kiểm tra.
         raise ApiError(503, "service_unavailable", "Xác thực chưa được cấu hình.")
     return verifier

@@ -2,7 +2,7 @@
   "contract": "documents.list",
   "kind": "http",
   "version": "1.0.0",
-  "status": "draft",
+  "status": "approved",
   "source": [
     "docs/API.md#thao-tác-và-quyền",
     "docs/DATABASE.md#3-siêu-dữ-liệu-và-trích-dẫn"

@@ -54,17 +54,17 @@ Mỗi biên trao đổi giữa module nằm trong `contracts/<area>/internal/<te
 | `auth.uploads_get` | `contracts/auth/uploads_get.json` | 1.0.0 | approved | P2-F, P3-H |
 | `auth.uploads_head` | `contracts/auth/uploads_head.json` | 1.0.0 | approved | P2-F |
 | `admin.stats` | `contracts/admin/stats.json` | 1.0.0 | approved | P1-D, P1-C, P2-G |
-| `documents.upload` | `contracts/documents/upload.json` | 1.0.0 | draft | P2-E, P2-G |
-| `documents.job_status` | `contracts/documents/job_status.json` | 1.0.0 | draft | P2-E, P2-G |
-| `documents.list` | `contracts/documents/list.json` | 1.0.0 | draft | P2-D, P2-G |
-| `documents.versions_list` | `contracts/documents/versions_list.json` | 1.0.0 | draft | P2-D, P2-G |
-| `documents.update` | `contracts/documents/update.json` | 1.0.0 | draft | P2-D, P2-G |
-| `documents.version_update` | `contracts/documents/version_update.json` | 1.0.0 | draft | P2-D, P2-G |
-| `documents.delete` | `contracts/documents/delete.json` | 1.0.0 | draft | P2-D, P2-G |
-| `document_groups.list` | `contracts/document_groups/list.json` | 1.0.0 | draft | P2-D, P2-G |
-| `document_groups.create` | `contracts/document_groups/create.json` | 1.0.0 | draft | P2-D, P2-G |
-| `document_groups.update` | `contracts/document_groups/update.json` | 1.0.0 | draft | P2-D, P2-G |
-| `document_groups.delete` | `contracts/document_groups/delete.json` | 1.0.0 | draft | P2-D, P2-G |
+| `documents.upload` | `contracts/documents/upload.json` | 1.0.0 | approved | P2-E, P2-G |
+| `documents.job_status` | `contracts/documents/job_status.json` | 1.0.0 | approved | P2-E, P2-G |
+| `documents.list` | `contracts/documents/list.json` | 1.0.0 | approved | P2-D, P2-G |
+| `documents.versions_list` | `contracts/documents/versions_list.json` | 1.0.0 | approved | P2-D, P2-G |
+| `documents.update` | `contracts/documents/update.json` | 1.0.0 | approved | P2-D, P2-G |
+| `documents.version_update` | `contracts/documents/version_update.json` | 1.0.0 | approved | P2-D, P2-G |
+| `documents.delete` | `contracts/documents/delete.json` | 1.0.0 | approved | P2-D, P2-G |
+| `document_groups.list` | `contracts/document_groups/list.json` | 1.0.0 | approved | P2-D, P2-G |
+| `document_groups.create` | `contracts/document_groups/create.json` | 1.0.0 | approved | P2-D, P2-G |
+| `document_groups.update` | `contracts/document_groups/update.json` | 1.0.0 | approved | P2-D, P2-G |
+| `document_groups.delete` | `contracts/document_groups/delete.json` | 1.0.0 | approved | P2-D, P2-G |
 | `chat.post` | `contracts/chat/post.json` | 1.0.0 | draft | P3-G, P3-H |
 | `chat.continue` | `contracts/chat/continue.json` | 1.0.0 | draft | P3-F, P3-G, P3-H |
 | `chat.sessions_list` | `contracts/chat/sessions_list.json` | 1.0.0 | draft | P3-G, P3-H |

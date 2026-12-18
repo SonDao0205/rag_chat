@@ -1,7 +1,7 @@
 """Chính sách mật khẩu mới theo đề xuất đã duyệt ở hợp đồng.
 
 Mật khẩu tối thiểu 10 ký tự, tối đa 128 ký tự và không chỉ gồm khoảng
-trắng. Việc băm và so khớp mật khẩu thuộc app.auth.crypto, chờ duyệt bcrypt.
+trắng. Việc băm và so khớp mật khẩu thuộc app.auth.crypto.
 """
 
 from __future__ import annotations

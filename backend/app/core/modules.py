@@ -24,7 +24,14 @@ class AppModule:
     teardown: Callable[[FastAPI], Awaitable[None]] | None = None
 
 
-MODULES: list[AppModule] = []
+def _platform_modules() -> list[AppModule]:
+    # Nhập muộn vì app.platform cần AppModule ở trên.
+    from app.platform import PLATFORM_MODULES
+
+    return list(PLATFORM_MODULES)
+
+
+MODULES: list[AppModule] = _platform_modules()
 
 
 def register_module_routers(app: FastAPI) -> None:

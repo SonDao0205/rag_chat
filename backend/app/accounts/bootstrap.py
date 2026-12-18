@@ -26,7 +26,6 @@ from app.accounts.models import Role
 from app.accounts.passwords import (
     BcryptPasswordHasher,
     InvalidPassword,
-    PasswordHasherUnavailable,
     validate_password_policy,
 )
 from app.accounts.repository import AccountRepository, DuplicateEmail, NewAccount
@@ -95,7 +94,7 @@ def main(argv: list[str] | None = None) -> int:
             full_name=args.full_name.strip(),
             temporary_password=prompt_password(),
         )
-    except (ConfigError, InvalidPassword, DuplicateEmail, PasswordHasherUnavailable) as exc:
+    except (ConfigError, InvalidPassword, DuplicateEmail) as exc:
         print(f"Không tạo được admin đầu tiên: {exc}", file=sys.stderr)
         return 1
     except psycopg.Error as exc:

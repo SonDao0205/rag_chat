@@ -29,7 +29,6 @@ from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ValidationError
 
-from app.accounts.passwords import PasswordHasherUnavailable
 from app.accounts.repository import AccountNotFound
 from app.accounts.schemas import (
     PasswordResetOut,
@@ -131,10 +130,6 @@ def create_router(
             ) from exc
         except AccountValidationError as exc:
             raise ApiError(422, "invalid_input", CREATE_INVALID_MESSAGE) from exc
-        except PasswordHasherUnavailable as exc:
-            raise ApiError(
-                503, "service_unavailable", "Chưa cấu hình được thành phần băm mật khẩu."
-            ) from exc
         return UserEnvelope(user=UserOut.model_validate(account.to_public_dict()))
 
     @router.post("/users/import")
@@ -156,10 +151,6 @@ def create_router(
             )
         except AccountValidationError as exc:
             raise ApiError(422, "invalid_input", IMPORT_INVALID_MESSAGE) from exc
-        except PasswordHasherUnavailable as exc:
-            raise ApiError(
-                503, "service_unavailable", "Chưa cấu hình được thành phần băm mật khẩu."
-            ) from exc
         return JSONResponse(status_code=200, content=result.to_public_dict())
 
     @router.patch("/users/{user_id}")
@@ -204,10 +195,6 @@ def create_router(
             raise ApiError(404, "not_found", "Không tìm thấy tài khoản.") from exc
         except AccountValidationError as exc:
             raise ApiError(422, "invalid_input", RESET_INVALID_MESSAGE) from exc
-        except PasswordHasherUnavailable as exc:
-            raise ApiError(
-                503, "service_unavailable", "Chưa cấu hình được thành phần băm mật khẩu."
-            ) from exc
         return PasswordResetOut(
             revoked_sessions=result.revoked_sessions,
             user_id=result.account.user_id,

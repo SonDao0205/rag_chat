@@ -18,11 +18,10 @@ from fastapi.testclient import TestClient
 
 from app.auth.dependencies import TokenClaims
 from app.auth.password_policy import validate_new_password
-from app.auth.ports import LoginAccount
+from app.auth.gateway import SqlAccountGateway
 from app.auth.rate_limit import LoginRateLimiter
 from app.auth.router import router
 from app.auth.service import AuthService
-from app.core.db import DbConnection
 from app.core.errors import ApiError
 from app.main import create_app
 from tests.conftest import make_settings
@@ -65,64 +64,6 @@ class FakeVerifier:
         )
 
 
-class SqlAccountGateway:
-    """Cổng tài khoản tối thiểu trên bảng accounts của schema kiểm thử."""
-
-    def find_by_email(self, connection: DbConnection, email: str) -> LoginAccount | None:
-        row = connection.execute(
-            """
-            SELECT user_id, email, full_name, role, cohort, status, is_change_pass, password_hash
-            FROM accounts WHERE email = %s
-            """,
-            (email,),
-        ).fetchone()
-        return _to_account(row)
-
-    def find_by_id(self, connection: DbConnection, user_id: str) -> LoginAccount | None:
-        row = connection.execute(
-            """
-            SELECT user_id, email, full_name, role, cohort, status, is_change_pass, password_hash
-            FROM accounts WHERE user_id = %s
-            """,
-            (user_id,),
-        ).fetchone()
-        return _to_account(row)
-
-    def set_password(
-        self,
-        connection: DbConnection,
-        *,
-        user_id: str,
-        password_hash: str,
-        is_change_pass: bool,
-    ) -> bool:
-        row = connection.execute(
-            """
-            UPDATE accounts
-            SET password_hash = %s, is_change_pass = %s, updated_at = now()
-            WHERE user_id = %s
-            RETURNING user_id
-            """,
-            (password_hash, is_change_pass, user_id),
-        ).fetchone()
-        return row is not None
-
-
-def _to_account(row: tuple[object, ...] | None) -> LoginAccount | None:
-    if row is None:
-        return None
-    return LoginAccount(
-        user_id=str(row[0]),
-        email=str(row[1]),
-        full_name=str(row[2]),
-        role=str(row[3]),
-        cohort=None if row[4] is None else str(row[4]),
-        status=str(row[5]),
-        is_change_pass=bool(row[6]),
-        password_hash=str(row[7]),
-    )
-
-
 @pytest.fixture
 def auth_app(
     test_database_url: str, tmp_path: Path
@@ -149,9 +90,6 @@ def auth_app(
         )
         settings = make_settings(tmp_path, database_url=dsn)
         app = create_app(settings)
-        # Worker 2 không sửa core/modules.py dùng chung, nên test tự gắn
-        # router vào app giống bước người ghép sẽ làm.
-        app.include_router(router)
         with TestClient(app) as client:
             app.state.auth_token_verifier = FakeVerifier()
             app.state.auth_service = AuthService(
