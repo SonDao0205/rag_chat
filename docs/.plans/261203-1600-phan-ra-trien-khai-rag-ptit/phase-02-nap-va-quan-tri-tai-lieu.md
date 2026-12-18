@@ -60,16 +60,16 @@ Admin nạp tài liệu vào hàng chờ mà không phải chờ, theo dõi ti�
 
 ### P2-F · Xem tệp có quyền
 
-- [ ] **P2-F.1** Nối cookie phiên với kiểm tra role so với `access_role`, đường dẫn chuẩn hóa và phiên bản đã duyệt trước mount `/uploads/`.
-- [ ] **P2-F.2** Phục vụ PDF hoặc TXT để mở trực tiếp. Kiểm tra `GET`, `HEAD` và request theo khoảng byte đi qua cùng điều kiện quyền.
-- [ ] **P2-F.3** Kiểm thử sinh viên mở tài liệu `lecturer` hoặc `admin`, thiếu phiên, phiên bị thu hồi, tài liệu hết hiệu lực, tệp chưa duyệt và tài liệu đã xóa vĩnh viễn trả `404`.
+- [x] **P2-F.1** Nối cookie phiên với kiểm tra role so với `access_role`, đường dẫn chuẩn hóa và phiên bản đã duyệt trước mount `/uploads/`.
+- [x] **P2-F.2** Phục vụ PDF hoặc TXT để mở trực tiếp. Kiểm tra `GET`, `HEAD` và request theo khoảng byte đi qua cùng điều kiện quyền.
+- [x] **P2-F.3** Kiểm thử sinh viên mở tài liệu `lecturer` hoặc `admin`, thiếu phiên, phiên bị thu hồi, tài liệu hết hiệu lực, tệp chưa duyệt và tài liệu đã xóa vĩnh viễn trả `404`.
 
 ### P2-G · Giao diện quản trị tài liệu
 
-- [ ] **P2-G.1** Làm thẻ thống kê từ `GET /admin/stats`, danh sách tài liệu và lịch sử phiên bản, thể hiện nhóm, role, AI Context, phạm vi khóa và hiệu lực. Thẻ thống kê và bảng kho tài liệu theo `design/admin_management_rag.html`, áp dụng G6 đến G8. Lịch sử phiên bản chưa có trong thiết kế, dựng bằng bảng hoặc modal cùng kiểu.
-- [ ] **P2-G.2** Làm form nạp gồm tệp, nhóm, role, AI Context và metadata hợp đồng, chặn tệp trên 30 MB trước khi gửi. Modal đóng ngay sau khi nhận `202`. Bảng hiển thị trạng thái và vị trí trong hàng chờ, cập nhật theo `job_id` tới khi sẵn sàng hoặc lỗi. Hiển thị kết quả nạp trùng và xung đột. Modal thêm tài liệu theo `design/admin_management_modal_rag.html`, áp dụng G9. Trạng thái hàng chờ, lý do lỗi, nạp trùng và xung đột chưa có trong thiết kế, dựng bằng huy hiệu trạng thái và modal cùng kiểu.
-- [ ] **P2-G.3** Làm sửa metadata, nhóm, role và AI Context, xóa vĩnh viễn kèm xác nhận "không thể hoàn tác". Hiển thị lỗi `document_busy`. Kiểm tra cách trình duyệt mở tệp được cấp quyền qua liên kết do API trả. Modal sửa và xác nhận theo `design/admin_management_modal_rag.html`, áp dụng G8 và G10.
-- [ ] **P2-G.4** Làm modal "Phạm vi AI Context" bật hoặc tắt từng nhóm, thêm nhóm, đổi tên và xóa nhóm rỗng theo `design/admin_management_rag.html`, áp dụng G8. Hiển thị lỗi `group_not_empty`. Đổi tên và xóa nhóm chưa có trong thiết kế, dựng bằng nút biểu tượng cùng kiểu.
+- [x] **P2-G.1** Làm thẻ thống kê từ `GET /admin/stats`, danh sách tài liệu và lịch sử phiên bản, thể hiện nhóm, role, AI Context, phạm vi khóa và hiệu lực. Thẻ thống kê và bảng kho tài liệu theo `design/admin_management_rag.html`, áp dụng G6 đến G8. Lịch sử phiên bản chưa có trong thiết kế, dựng bằng bảng hoặc modal cùng kiểu.
+- [x] **P2-G.2** Làm form nạp gồm tệp, nhóm, role, AI Context và metadata hợp đồng, chặn tệp trên 30 MB trước khi gửi. Modal đóng ngay sau khi nhận `202`. Bảng hiển thị trạng thái và vị trí trong hàng chờ, cập nhật theo `job_id` tới khi sẵn sàng hoặc lỗi. Hiển thị kết quả nạp trùng và xung đột. Modal thêm tài liệu theo `design/admin_management_modal_rag.html`, áp dụng G9. Trạng thái hàng chờ, lý do lỗi, nạp trùng và xung đột chưa có trong thiết kế, dựng bằng huy hiệu trạng thái và modal cùng kiểu.
+- [x] **P2-G.3** Làm sửa metadata, nhóm, role và AI Context, xóa vĩnh viễn kèm xác nhận "không thể hoàn tác". Hiển thị lỗi `document_busy`. Kiểm tra cách trình duyệt mở tệp được cấp quyền qua liên kết do API trả. Modal sửa và xác nhận theo `design/admin_management_modal_rag.html`, áp dụng G8 và G10.
+- [x] **P2-G.4** Làm modal "Phạm vi AI Context" bật hoặc tắt từng nhóm, thêm nhóm, đổi tên và xóa nhóm rỗng theo `design/admin_management_rag.html`, áp dụng G8. Hiển thị lỗi `group_not_empty`. Đổi tên và xóa nhóm chưa có trong thiết kế, dựng bằng nút biểu tượng cùng kiểu.
 
 ## Tiêu chí nghiệm thu
 
