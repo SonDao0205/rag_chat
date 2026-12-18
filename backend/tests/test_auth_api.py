@@ -17,8 +17,8 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from app.auth.dependencies import TokenClaims
-from app.auth.password_policy import validate_new_password
 from app.auth.gateway import SqlAccountGateway
+from app.auth.password_policy import validate_new_password
 from app.auth.rate_limit import LoginRateLimiter
 from app.auth.router import router
 from app.auth.service import AuthService
