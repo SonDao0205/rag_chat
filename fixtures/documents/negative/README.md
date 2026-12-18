@@ -1,0 +1,1 @@
+Ca âm tính cố ý. `danh-sach-ca-nhan-gia-lap.txt` mô phỏng tệp chứa PII; mọi giá trị là giả lập (.invalid, số 000…). Tệp hỏng, sai MIME, PDF scan và tệp trên 30 MB sinh trong test bằng tmp_path, không commit.

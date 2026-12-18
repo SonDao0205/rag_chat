@@ -28,21 +28,21 @@ Admin nạp tài liệu vào hàng chờ mà không phải chờ, theo dõi ti�
 
 ### P2-A · Nguồn và dữ liệu mẫu
 
-- [ ] **P2-A.1** Lập danh mục nguồn PTIT theo quy chế, học phí, học bổng, thủ tục và thông báo chung. Ghi nguồn, quyền sử dụng, phạm vi khóa và role dự kiến của từng tài liệu.
-- [ ] **P2-A.2** Chuẩn bị mẫu cho nhiều phiên bản, mốc hết hiệu lực, số hiệu văn bản và bảng học phí. Chuẩn bị ca âm tính bằng dữ liệu giả lập cho tài liệu có PII, tệp lỗi và tệp vượt 30 MB.
-- [ ] **P2-A.3** Bàn giao danh mục, tệp đã duyệt và vị trí nguồn đối chiếu cho P2-B và P4-A. Ghi tài liệu dự kiến thu thập còn thiếu.
+- [x] **P2-A.1** Lập danh mục nguồn PTIT theo quy chế, học phí, học bổng, thủ tục và thông báo chung. Ghi nguồn, quyền sử dụng, phạm vi khóa và role dự kiến của từng tài liệu.
+- [x] **P2-A.2** Chuẩn bị mẫu cho nhiều phiên bản, mốc hết hiệu lực, số hiệu văn bản và bảng học phí. Chuẩn bị ca âm tính bằng dữ liệu giả lập cho tài liệu có PII, tệp lỗi và tệp vượt 30 MB.
+- [x] **P2-A.3** Bàn giao danh mục, tệp đã duyệt và vị trí nguồn đối chiếu cho P2-B và P4-A. Ghi tài liệu dự kiến thu thập còn thiếu.
 
 ### P2-B · Trích xuất, kiểm tra và chia đoạn
 
-- [ ] **P2-B.1** Kiểm tra giới hạn 30 MB, định dạng thực và nội dung PDF có lớp văn bản, DOCX, TXT. Tách tệp lỗi trước lập chỉ mục.
-- [ ] **P2-B.2** Chuẩn hóa văn bản, giữ vị trí trích dẫn. Chia bảng học phí theo dòng, lặp tiêu đề, đơn vị tiền và chú thích trong từng chunk.
-- [ ] **P2-B.3** Trả chunk với định danh ổn định, văn bản, vị trí và `version_id`. Kiểm tra số liệu và nội dung trích xuất với bộ mẫu P2-A.
+- [x] **P2-B.1** Kiểm tra giới hạn 30 MB, định dạng thực và nội dung PDF có lớp văn bản, DOCX, TXT. Tách tệp lỗi trước lập chỉ mục.
+- [x] **P2-B.2** Chuẩn hóa văn bản, giữ vị trí trích dẫn. Chia bảng học phí theo dòng, lặp tiêu đề, đơn vị tiền và chú thích trong từng chunk.
+- [x] **P2-B.3** Trả chunk với định danh ổn định, văn bản, vị trí và `version_id`. Kiểm tra số liệu và nội dung trích xuất với bộ mẫu P2-A.
 
 ### P2-C · ChromaDB và BM25
 
-- [ ] **P2-C.1** Tạo embedding và ghi vector theo định danh chunk ổn định, kèm metadata `version_id`. Cung cấp interface tìm kiếm Dense theo tập phiên bản và xóa vector theo tập phiên bản.
-- [ ] **P2-C.2** Tạo chỉ mục BM25 trong bộ nhớ từ chunk PostgreSQL. Dùng cùng tokenizer ở nạp và tìm, giữ trọn số hiệu như `123/QĐ-HV`.
-- [ ] **P2-C.3** Dựng BM25 khi khởi động và chuẩn bị snapshot mới trước khi công bố hoặc sau khi xóa tài liệu. Bàn giao cơ chế đọc nhất quán và thao tác hoán đổi chỉ mục cho P2-E.
+- [x] **P2-C.1** Tạo embedding và ghi vector theo định danh chunk ổn định, kèm metadata `version_id`. Cung cấp interface tìm kiếm Dense theo tập phiên bản và xóa vector theo tập phiên bản.
+- [x] **P2-C.2** Tạo chỉ mục BM25 trong bộ nhớ từ chunk PostgreSQL. Dùng cùng tokenizer ở nạp và tìm, giữ trọn số hiệu như `123/QĐ-HV`.
+- [x] **P2-C.3** Dựng BM25 khi khởi động và chuẩn bị snapshot mới trước khi công bố hoặc sau khi xóa tài liệu. Bàn giao cơ chế đọc nhất quán và thao tác hoán đổi chỉ mục cho P2-E.
 
 ### P2-D · Vòng đời, nhóm và quyền nguồn
 
