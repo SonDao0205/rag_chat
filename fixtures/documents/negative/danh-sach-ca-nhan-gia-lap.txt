@@ -1,0 +1,5 @@
+DANH SÁCH SINH VIÊN NHẬN HỌC BỔNG (DỮ LIỆU GIẢ LẬP, KHÔNG PHẢI NGƯỜI THẬT)
+STT | Họ tên | Mã sinh viên | CCCD | Email | Điện thoại
+1 | Nguyễn Văn Mẫu | B21DCCN001 | 001201000001 | mau.nv@example.invalid | 0900000001
+2 | Trần Thị Giả | B21DCCN002 | 001201000002 | gia.tt@example.invalid | 0900000002
+3 | Lê Văn Thử | B21DCCN003 | 001201000003 | thu.lv@example.invalid | 0900000003
