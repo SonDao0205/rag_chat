@@ -1,13 +1,10 @@
 """Đọc tệp CSV từ multipart mà không cần gói python-multipart.
 
-Gói python-multipart chưa được duyệt cài, nên module này dùng bộ phân tích
-MIME của thư viện chuẩn (email.parser) để tách phần tệp. Hàm nhận đúng một
-phần tệp tên `file` trong multipart/form-data và trả nội dung nhị phân,
-hoặc nhận thẳng body khi client gửi Content-Type text/csv.
+Module này dùng bộ phân tích MIME của thư viện chuẩn (email.parser) để tách
+phần tệp. Hàm nhận đúng một phần tệp tên `file` trong multipart/form-data và
+trả nội dung nhị phân, hoặc nhận thẳng body khi client gửi Content-Type text/csv.
 
-Giới hạn kích thước kiểm tra trên toàn body trước khi phân tích. Người ghép
-có thể thay bằng UploadFile của FastAPI sau khi gói được duyệt; chữ ký
-read_csv_upload giữ nguyên để đổi phần cài đặt.
+Giới hạn kích thước kiểm tra trên toàn body trước khi phân tích.
 """
 
 from __future__ import annotations

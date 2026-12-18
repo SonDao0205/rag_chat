@@ -35,6 +35,9 @@ class Settings(BaseSettings):
     thread_pool_size: int = Field(default=4, gt=0)
     cors_allowed_origins: Annotated[list[str], NoDecode] = Field(default_factory=list)
 
+    auth_jwt_secret: SecretStr | None = None
+    auth_cookie_secure: bool = False
+
     model_api_base_url: str | None = None
     model_api_key: SecretStr | None = None
     planner_model: str | None = None
@@ -66,6 +69,7 @@ class Settings(BaseSettings):
     @field_validator(
         "model_api_base_url",
         "model_api_key",
+        "auth_jwt_secret",
         "planner_model",
         "generator_model",
         "validator_model",

@@ -76,7 +76,7 @@ TARGET_foundation=(
 )
 # Các bài kiểm tra Phase 01 nằm trong bộ kiểm tra chung của ứng dụng.
 TARGET_auth=("${TARGET_foundation[@]}")
-TARGET_documents=()
+TARGET_documents=("${TARGET_foundation[@]}")
 TARGET_chat=()
 TARGET_delivery=()
 
