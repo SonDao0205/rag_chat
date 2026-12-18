@@ -46,17 +46,17 @@ Admin nạp tài liệu vào hàng chờ mà không phải chờ, theo dõi ti�
 
 ### P2-D · Vòng đời, nhóm và quyền nguồn
 
-- [ ] **P2-D.1** Lưu tài liệu, nhóm, `access_role`, `context_enabled`, phiên bản, hash, đường dẫn, khóa áp dụng, ngày hiệu lực và ngày hết hạn. Ràng buộc định danh phiên bản và xung đột ngày theo phạm vi.
-- [ ] **P2-D.2** Xác định `version_id` đủ điều kiện theo ngày Việt Nam, role người hỏi so với `access_role`, nhóm bật, tài liệu bật, trạng thái công bố và khóa. Kiểm tra bản tương lai, bản cũ nạp muộn, hết hạn, phạm vi chung, giảng viên đọc tài liệu `student` và sinh viên bị chặn với tài liệu `lecturer`.
-- [ ] **P2-D.3** Sửa metadata, nhóm, `access_role` và `context_enabled`. Xóa vĩnh viễn tài liệu theo G10 bằng cách xóa bản ghi trong một giao dịch rồi trả danh sách tệp và `version_id` cần dọn. Ghi sự kiện quản trị.
-- [ ] **P2-D.4** Tạo bảng và repository `document_groups` với tên duy nhất và `context_enabled`. Liệt kê kèm số tài liệu, tạo, đổi tên, bật hoặc tắt context và xóa nhóm rỗng. Nhóm còn tài liệu trả `409 group_not_empty`.
+- [x] **P2-D.1** Lưu tài liệu, nhóm, `access_role`, `context_enabled`, phiên bản, hash, đường dẫn, khóa áp dụng, ngày hiệu lực và ngày hết hạn. Ràng buộc định danh phiên bản và xung đột ngày theo phạm vi.
+- [x] **P2-D.2** Xác định `version_id` đủ điều kiện theo ngày Việt Nam, role người hỏi so với `access_role`, nhóm bật, tài liệu bật, trạng thái công bố và khóa. Kiểm tra bản tương lai, bản cũ nạp muộn, hết hạn, phạm vi chung, giảng viên đọc tài liệu `student` và sinh viên bị chặn với tài liệu `lecturer`.
+- [x] **P2-D.3** Sửa metadata, nhóm, `access_role` và `context_enabled`. Xóa vĩnh viễn tài liệu theo G10 bằng cách xóa bản ghi trong một giao dịch rồi trả danh sách tệp và `version_id` cần dọn. Ghi sự kiện quản trị.
+- [x] **P2-D.4** Tạo bảng và repository `document_groups` với tên duy nhất và `context_enabled`. Liệt kê kèm số tài liệu, tạo, đổi tên, bật hoặc tắt context và xóa nhóm rỗng. Nhóm còn tài liệu trả `409 group_not_empty`.
 
 ### P2-E · Hàng chờ nạp và API quản trị
 
-- [ ] **P2-E.1** Nhận multipart, chặn tệp trên 30 MB bằng `413`, lưu tệp vào vùng tạm, ghi tác vụ `queued` và trả `202` ngay cùng `job_id` và `queue_position`. Xử lý bản trùng và xung đột theo hợp đồng.
-- [ ] **P2-E.2** Chạy một luồng nạp nền lấy tác vụ `queued` cũ nhất và xử lý tuần tự từng tác vụ qua `processing` tới `ready` hoặc `failed`. Mỗi tác vụ kiểm tra việc duyệt nguồn, xử lý parser và hai chỉ mục, rồi công bố nhất quán với PostgreSQL. Trả trạng thái, vị trí trong hàng chờ và mã lỗi qua endpoint theo dõi.
-- [ ] **P2-E.3** Phục hồi tác vụ dở với cùng `job_id` khi khởi động lại. Ghép danh sách, lịch sử, sửa, xóa vĩnh viễn và API nhóm tài liệu của P2-D vào API quản trị. Xóa tài liệu có tác vụ `queued` hoặc `processing` trả `409 document_busy`. Sau khi xóa bản ghi, dọn tệp `uploads/`, vector và dựng lại BM25, phần dọn còn sót chạy lại khi khởi động. Kiểm tra công bố lỗi giữ bản đang phục vụ.
-- [ ] **P2-E.4** Đăng ký với P1-D số liệu tài liệu theo định dạng, số chunk, tỷ lệ tài liệu đã lập chỉ mục, số tài liệu và nhóm đang làm context. Tăng bộ đếm lượt nạp và lượt nạp lỗi theo ngày.
+- [x] **P2-E.1** Nhận multipart, chặn tệp trên 30 MB bằng `413`, lưu tệp vào vùng tạm, ghi tác vụ `queued` và trả `202` ngay cùng `job_id` và `queue_position`. Xử lý bản trùng và xung đột theo hợp đồng.
+- [x] **P2-E.2** Chạy một luồng nạp nền lấy tác vụ `queued` cũ nhất và xử lý tuần tự từng tác vụ qua `processing` tới `ready` hoặc `failed`. Mỗi tác vụ kiểm tra việc duyệt nguồn, xử lý parser và hai chỉ mục, rồi công bố nhất quán với PostgreSQL. Trả trạng thái, vị trí trong hàng chờ và mã lỗi qua endpoint theo dõi.
+- [x] **P2-E.3** Phục hồi tác vụ dở với cùng `job_id` khi khởi động lại. Ghép danh sách, lịch sử, sửa, xóa vĩnh viễn và API nhóm tài liệu của P2-D vào API quản trị. Xóa tài liệu có tác vụ `queued` hoặc `processing` trả `409 document_busy`. Sau khi xóa bản ghi, dọn tệp `uploads/`, vector và dựng lại BM25, phần dọn còn sót chạy lại khi khởi động. Kiểm tra công bố lỗi giữ bản đang phục vụ.
+- [x] **P2-E.4** Đăng ký với P1-D số liệu tài liệu theo định dạng, số chunk, tỷ lệ tài liệu đã lập chỉ mục, số tài liệu và nhóm đang làm context. Tăng bộ đếm lượt nạp và lượt nạp lỗi theo ngày.
 
 ### P2-F · Xem tệp có quyền
 
