@@ -1,0 +1,157 @@
+{
+  "catalog_version": "1.0.0",
+  "note": "Mọi tệp trong files/ là dữ liệu giả lập do dự án tự soạn, dùng tự do cho kiểm thử. Không phải văn bản chính thức của PTIT.",
+  "documents": [
+    {
+      "file": "files/quy-che-dao-tao-mau-2025.1.txt",
+      "doc_id": "doc_quy_che_dao_tao",
+      "version": "2025.1",
+      "title": "Quy chế đào tạo mẫu",
+      "issuer": "Học viện mẫu",
+      "doc_number": "123/QĐ-HV",
+      "category": "quy_che",
+      "format": "txt",
+      "access_role": "student",
+      "cohorts": ["K2021"],
+      "effective_date": "2025-09-01",
+      "expires_on": "2026-09-01",
+      "source": "Tự soạn, giả lập",
+      "usage_rights": "Dùng tự do trong dự án",
+      "expected": {"credits_to_graduate": 150, "cites": ["123/QĐ-HV"]}
+    },
+    {
+      "file": "files/quy-che-dao-tao-mau-2026.1.txt",
+      "doc_id": "doc_quy_che_dao_tao",
+      "version": "2026.1",
+      "title": "Quy chế đào tạo mẫu",
+      "issuer": "Học viện mẫu",
+      "doc_number": "456/QĐ-HV",
+      "category": "quy_che",
+      "format": "txt",
+      "access_role": "student",
+      "cohorts": ["K2022"],
+      "effective_date": "2026-09-01",
+      "expires_on": null,
+      "source": "Tự soạn, giả lập",
+      "usage_rights": "Dùng tự do trong dự án",
+      "expected": {"credits_to_graduate": 145, "cites": ["456/QĐ-HV", "123/QĐ-HV"]}
+    },
+    {
+      "file": "files/hoc-phi-mau-2026-2027.txt",
+      "doc_id": "doc_hoc_phi",
+      "version": "2026.1",
+      "title": "Thông báo học phí năm học 2026-2027",
+      "issuer": "Học viện mẫu",
+      "doc_number": "789/TB-HV",
+      "category": "hoc_phi",
+      "format": "txt",
+      "access_role": "student",
+      "cohorts": [],
+      "effective_date": "2026-09-01",
+      "expires_on": null,
+      "source": "Tự soạn, giả lập",
+      "usage_rights": "Dùng tự do trong dự án",
+      "expected": {
+        "table_rows": [
+          {"program": "Công nghệ thông tin", "cohort": "K2022", "price_per_credit": 1200000},
+          {"program": "Công nghệ thông tin", "cohort": "K2023", "price_per_credit": 1300000},
+          {"program": "Kế toán", "cohort": "K2022", "price_per_credit": 1100000},
+          {"program": "Kế toán", "cohort": "K2023", "price_per_credit": 1150000}
+        ],
+        "unit": "đồng/tín chỉ"
+      }
+    },
+    {
+      "file": "files/quy-che-hoc-bong-mau.docx",
+      "doc_id": "doc_hoc_bong",
+      "version": "2026.1",
+      "title": "Quy chế học bổng mẫu",
+      "issuer": "Học viện mẫu",
+      "doc_number": "55/QĐ-HV",
+      "category": "hoc_bong",
+      "format": "docx",
+      "access_role": "student",
+      "cohorts": [],
+      "effective_date": "2026-09-01",
+      "expires_on": null,
+      "source": "Tự soạn, giả lập",
+      "usage_rights": "Dùng tự do trong dự án",
+      "expected": {
+        "table_rows": [
+          {"Loại": "Khá", "Điểm trung bình": "3,20 - 3,59", "amount": 6000000},
+          {"Loại": "Giỏi", "Điểm trung bình": "3,60 - 4,00", "amount": 8000000}
+        ]
+      }
+    },
+    {
+      "file": "files/thu-tuc-cap-bang-diem-mau.pdf",
+      "doc_id": "doc_thu_tuc_bang_diem",
+      "version": "2026.1",
+      "title": "Thông báo thủ tục cấp bảng điểm",
+      "issuer": "Học viện mẫu",
+      "doc_number": "21/TB-DT",
+      "category": "thu_tuc",
+      "format": "pdf",
+      "access_role": "student",
+      "cohorts": [],
+      "effective_date": "2026-01-01",
+      "expires_on": null,
+      "source": "Tự soạn, giả lập (PDF 2 trang, chữ không dấu vì dùng phông chuẩn)",
+      "usage_rights": "Dùng tự do trong dự án",
+      "expected": {"pages": 2, "fee": "30.000"}
+    },
+    {
+      "file": "files/thong-bao-lich-chung-mau.txt",
+      "doc_id": "doc_lich_dang_ky",
+      "version": "2026.1",
+      "title": "Thông báo lịch đăng ký học phần học kỳ 1 năm 2026",
+      "issuer": "Phòng Đào tạo, Học viện mẫu",
+      "doc_number": "12/TB-ĐT",
+      "category": "thong_bao",
+      "format": "txt",
+      "access_role": "student",
+      "cohorts": [],
+      "effective_date": "2026-08-01",
+      "expires_on": "2026-08-16",
+      "source": "Tự soạn, giả lập",
+      "usage_rights": "Dùng tự do trong dự án",
+      "expected": {"has_expiry": true}
+    },
+    {
+      "file": "files/quy-trinh-cham-diem-giang-vien-mau.txt",
+      "doc_id": "doc_cham_diem",
+      "version": "2026.1",
+      "title": "Quy trình chấm điểm và phúc khảo",
+      "issuer": "Học viện mẫu",
+      "doc_number": "33/QĐ-ĐT",
+      "category": "quy_che",
+      "format": "txt",
+      "access_role": "lecturer",
+      "cohorts": [],
+      "effective_date": "2026-06-01",
+      "expires_on": null,
+      "source": "Tự soạn, giả lập",
+      "usage_rights": "Dùng tự do trong dự án",
+      "expected": {}
+    }
+  ],
+  "negative_cases": [
+    {"name": "pii_list", "file": "negative/danh-sach-ca-nhan-gia-lap.txt", "expect": "bị loại: chứa danh sách định danh cá nhân (giả lập)"},
+    {"name": "corrupt_pdf", "generated_in_test": true, "expect": "422 invalid_input"},
+    {"name": "corrupt_docx", "generated_in_test": true, "expect": "422 invalid_input"},
+    {"name": "scanned_pdf_no_text", "generated_in_test": true, "expect": "422 invalid_input"},
+    {"name": "mime_mismatch", "generated_in_test": true, "expect": "415 unsupported_media_type"},
+    {"name": "oversize_31mb", "generated_in_test": true, "expect": "413 file_too_large"}
+  ],
+  "pending_collection": [
+    {"category": "quy_che", "item": "Quy chế đào tạo đại học hệ chính quy của PTIT (bản chính thức)", "status": "chưa thu thập, cần xác nhận quyền sử dụng"},
+    {"category": "hoc_phi", "item": "Thông báo mức thu học phí các năm học của PTIT", "status": "chưa thu thập"},
+    {"category": "hoc_bong", "item": "Quy định học bổng khuyến khích học tập của PTIT", "status": "chưa thu thập"},
+    {"category": "thu_tuc", "item": "Hướng dẫn thủ tục hành chính sinh viên (bảng điểm, xác nhận, tạm hoãn)", "status": "chưa thu thập"},
+    {"category": "thong_bao", "item": "Thông báo lịch học, lịch thi chung từng học kỳ", "status": "chưa thu thập"}
+  ],
+  "reference_for": {
+    "P2-B": "expected.* trong từng mục dùng đối chiếu số liệu trích xuất.",
+    "P4-A": "đường dẫn file và doc_id/version làm vị trí nguồn đối chiếu cho tập đánh giá."
+  }
+}

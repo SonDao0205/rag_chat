@@ -19,7 +19,19 @@ import psycopg
 from app.core.config import BACKEND_DIR
 from app.core.migrate import run_migrations
 
-SCHEMA_TABLES = ("auth_sessions", "admin_stats_daily", "accounts", "schema_migrations")
+SCHEMA_TABLES = (
+    "document_cleanup",
+    "ingestion_jobs",
+    "document_chunks",
+    "document_versions",
+    "documents",
+    "document_groups",
+    "admin_audit_log",
+    "auth_sessions",
+    "admin_stats_daily",
+    "accounts",
+    "schema_migrations",
+)
 
 ACCOUNTS_DDL = """
 CREATE TABLE accounts (
@@ -89,11 +101,26 @@ def seed_account(
     )
 
 
-def run_worker_migrations(database_url: str, tmp_path: Path) -> list[int]:
-    """Áp dụng riêng hai migration của worker 2, không phụ thuộc 0001 của P1-A."""
+WORKER_MIGRATIONS = ("0002_auth_sessions.sql", "0003_admin_stats_daily.sql")
+DOCUMENT_MIGRATIONS = (
+    "0004_document_groups.sql",
+    "0005_documents.sql",
+    "0006_ingestion_jobs.sql",
+)
+
+
+def run_worker_migrations(
+    database_url: str, tmp_path: Path, *, with_documents: bool = False
+) -> list[int]:
+    """Áp dụng riêng các migration cần cho test, không phụ thuộc 0001 của P1-A.
+
+    Mặc định chỉ hai migration của worker 2. with_documents=True thêm bảng tài liệu
+    cho test dựng cả ứng dụng, vì DOCUMENTS_MODULE truy vấn hàng chờ nạp khi khởi động.
+    """
     directory = tmp_path / "w2_migrations"
     directory.mkdir(exist_ok=True)
-    for name in ("0002_auth_sessions.sql", "0003_admin_stats_daily.sql"):
+    names = WORKER_MIGRATIONS + (DOCUMENT_MIGRATIONS if with_documents else ())
+    for name in names:
         source = BACKEND_DIR / "migrations" / name
         (directory / name).write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
     return run_migrations(database_url, directory)

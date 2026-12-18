@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes } from "react-router";
+import { DocumentsPage } from "../admin/documents/DocumentsPage";
 import { UsersPage } from "../admin/users/UsersPage";
 import { ChangePasswordPage } from "../auth/ChangePasswordPage";
 import { LandingRedirect, RequireAuth, RequireRole } from "../auth/guards";
@@ -29,7 +30,7 @@ export function App() {
       >
         <Route index element={<Navigate to="users" replace />} />
         <Route path="users" element={<UsersPage />} />
-        <Route path="documents" element={<Placeholder title="Quản lý tài liệu" />} />
+        <Route path="documents" element={<DocumentsPage />} />
         {getAdminRoutes().map((route) => (
           <Route key={route.path} path={route.path} element={route.element} />
         ))}

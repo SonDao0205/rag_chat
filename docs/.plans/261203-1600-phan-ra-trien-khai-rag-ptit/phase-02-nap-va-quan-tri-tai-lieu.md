@@ -28,48 +28,48 @@ Admin nạp tài liệu vào hàng chờ mà không phải chờ, theo dõi ti�
 
 ### P2-A · Nguồn và dữ liệu mẫu
 
-- [ ] **P2-A.1** Lập danh mục nguồn PTIT theo quy chế, học phí, học bổng, thủ tục và thông báo chung. Ghi nguồn, quyền sử dụng, phạm vi khóa và role dự kiến của từng tài liệu.
-- [ ] **P2-A.2** Chuẩn bị mẫu cho nhiều phiên bản, mốc hết hiệu lực, số hiệu văn bản và bảng học phí. Chuẩn bị ca âm tính bằng dữ liệu giả lập cho tài liệu có PII, tệp lỗi và tệp vượt 30 MB.
-- [ ] **P2-A.3** Bàn giao danh mục, tệp đã duyệt và vị trí nguồn đối chiếu cho P2-B và P4-A. Ghi tài liệu dự kiến thu thập còn thiếu.
+- [x] **P2-A.1** Lập danh mục nguồn PTIT theo quy chế, học phí, học bổng, thủ tục và thông báo chung. Ghi nguồn, quyền sử dụng, phạm vi khóa và role dự kiến của từng tài liệu.
+- [x] **P2-A.2** Chuẩn bị mẫu cho nhiều phiên bản, mốc hết hiệu lực, số hiệu văn bản và bảng học phí. Chuẩn bị ca âm tính bằng dữ liệu giả lập cho tài liệu có PII, tệp lỗi và tệp vượt 30 MB.
+- [x] **P2-A.3** Bàn giao danh mục, tệp đã duyệt và vị trí nguồn đối chiếu cho P2-B và P4-A. Ghi tài liệu dự kiến thu thập còn thiếu.
 
 ### P2-B · Trích xuất, kiểm tra và chia đoạn
 
-- [ ] **P2-B.1** Kiểm tra giới hạn 30 MB, định dạng thực và nội dung PDF có lớp văn bản, DOCX, TXT. Tách tệp lỗi trước lập chỉ mục.
-- [ ] **P2-B.2** Chuẩn hóa văn bản, giữ vị trí trích dẫn. Chia bảng học phí theo dòng, lặp tiêu đề, đơn vị tiền và chú thích trong từng chunk.
-- [ ] **P2-B.3** Trả chunk với định danh ổn định, văn bản, vị trí và `version_id`. Kiểm tra số liệu và nội dung trích xuất với bộ mẫu P2-A.
+- [x] **P2-B.1** Kiểm tra giới hạn 30 MB, định dạng thực và nội dung PDF có lớp văn bản, DOCX, TXT. Tách tệp lỗi trước lập chỉ mục.
+- [x] **P2-B.2** Chuẩn hóa văn bản, giữ vị trí trích dẫn. Chia bảng học phí theo dòng, lặp tiêu đề, đơn vị tiền và chú thích trong từng chunk.
+- [x] **P2-B.3** Trả chunk với định danh ổn định, văn bản, vị trí và `version_id`. Kiểm tra số liệu và nội dung trích xuất với bộ mẫu P2-A.
 
 ### P2-C · ChromaDB và BM25
 
-- [ ] **P2-C.1** Tạo embedding và ghi vector theo định danh chunk ổn định, kèm metadata `version_id`. Cung cấp interface tìm kiếm Dense theo tập phiên bản và xóa vector theo tập phiên bản.
-- [ ] **P2-C.2** Tạo chỉ mục BM25 trong bộ nhớ từ chunk PostgreSQL. Dùng cùng tokenizer ở nạp và tìm, giữ trọn số hiệu như `123/QĐ-HV`.
-- [ ] **P2-C.3** Dựng BM25 khi khởi động và chuẩn bị snapshot mới trước khi công bố hoặc sau khi xóa tài liệu. Bàn giao cơ chế đọc nhất quán và thao tác hoán đổi chỉ mục cho P2-E.
+- [x] **P2-C.1** Tạo embedding và ghi vector theo định danh chunk ổn định, kèm metadata `version_id`. Cung cấp interface tìm kiếm Dense theo tập phiên bản và xóa vector theo tập phiên bản.
+- [x] **P2-C.2** Tạo chỉ mục BM25 trong bộ nhớ từ chunk PostgreSQL. Dùng cùng tokenizer ở nạp và tìm, giữ trọn số hiệu như `123/QĐ-HV`.
+- [x] **P2-C.3** Dựng BM25 khi khởi động và chuẩn bị snapshot mới trước khi công bố hoặc sau khi xóa tài liệu. Bàn giao cơ chế đọc nhất quán và thao tác hoán đổi chỉ mục cho P2-E.
 
 ### P2-D · Vòng đời, nhóm và quyền nguồn
 
-- [ ] **P2-D.1** Lưu tài liệu, nhóm, `access_role`, `context_enabled`, phiên bản, hash, đường dẫn, khóa áp dụng, ngày hiệu lực và ngày hết hạn. Ràng buộc định danh phiên bản và xung đột ngày theo phạm vi.
-- [ ] **P2-D.2** Xác định `version_id` đủ điều kiện theo ngày Việt Nam, role người hỏi so với `access_role`, nhóm bật, tài liệu bật, trạng thái công bố và khóa. Kiểm tra bản tương lai, bản cũ nạp muộn, hết hạn, phạm vi chung, giảng viên đọc tài liệu `student` và sinh viên bị chặn với tài liệu `lecturer`.
-- [ ] **P2-D.3** Sửa metadata, nhóm, `access_role` và `context_enabled`. Xóa vĩnh viễn tài liệu theo G10 bằng cách xóa bản ghi trong một giao dịch rồi trả danh sách tệp và `version_id` cần dọn. Ghi sự kiện quản trị.
-- [ ] **P2-D.4** Tạo bảng và repository `document_groups` với tên duy nhất và `context_enabled`. Liệt kê kèm số tài liệu, tạo, đổi tên, bật hoặc tắt context và xóa nhóm rỗng. Nhóm còn tài liệu trả `409 group_not_empty`.
+- [x] **P2-D.1** Lưu tài liệu, nhóm, `access_role`, `context_enabled`, phiên bản, hash, đường dẫn, khóa áp dụng, ngày hiệu lực và ngày hết hạn. Ràng buộc định danh phiên bản và xung đột ngày theo phạm vi.
+- [x] **P2-D.2** Xác định `version_id` đủ điều kiện theo ngày Việt Nam, role người hỏi so với `access_role`, nhóm bật, tài liệu bật, trạng thái công bố và khóa. Kiểm tra bản tương lai, bản cũ nạp muộn, hết hạn, phạm vi chung, giảng viên đọc tài liệu `student` và sinh viên bị chặn với tài liệu `lecturer`.
+- [x] **P2-D.3** Sửa metadata, nhóm, `access_role` và `context_enabled`. Xóa vĩnh viễn tài liệu theo G10 bằng cách xóa bản ghi trong một giao dịch rồi trả danh sách tệp và `version_id` cần dọn. Ghi sự kiện quản trị.
+- [x] **P2-D.4** Tạo bảng và repository `document_groups` với tên duy nhất và `context_enabled`. Liệt kê kèm số tài liệu, tạo, đổi tên, bật hoặc tắt context và xóa nhóm rỗng. Nhóm còn tài liệu trả `409 group_not_empty`.
 
 ### P2-E · Hàng chờ nạp và API quản trị
 
-- [ ] **P2-E.1** Nhận multipart, chặn tệp trên 30 MB bằng `413`, lưu tệp vào vùng tạm, ghi tác vụ `queued` và trả `202` ngay cùng `job_id` và `queue_position`. Xử lý bản trùng và xung đột theo hợp đồng.
-- [ ] **P2-E.2** Chạy một luồng nạp nền lấy tác vụ `queued` cũ nhất và xử lý tuần tự từng tác vụ qua `processing` tới `ready` hoặc `failed`. Mỗi tác vụ kiểm tra việc duyệt nguồn, xử lý parser và hai chỉ mục, rồi công bố nhất quán với PostgreSQL. Trả trạng thái, vị trí trong hàng chờ và mã lỗi qua endpoint theo dõi.
-- [ ] **P2-E.3** Phục hồi tác vụ dở với cùng `job_id` khi khởi động lại. Ghép danh sách, lịch sử, sửa, xóa vĩnh viễn và API nhóm tài liệu của P2-D vào API quản trị. Xóa tài liệu có tác vụ `queued` hoặc `processing` trả `409 document_busy`. Sau khi xóa bản ghi, dọn tệp `uploads/`, vector và dựng lại BM25, phần dọn còn sót chạy lại khi khởi động. Kiểm tra công bố lỗi giữ bản đang phục vụ.
-- [ ] **P2-E.4** Đăng ký với P1-D số liệu tài liệu theo định dạng, số chunk, tỷ lệ tài liệu đã lập chỉ mục, số tài liệu và nhóm đang làm context. Tăng bộ đếm lượt nạp và lượt nạp lỗi theo ngày.
+- [x] **P2-E.1** Nhận multipart, chặn tệp trên 30 MB bằng `413`, lưu tệp vào vùng tạm, ghi tác vụ `queued` và trả `202` ngay cùng `job_id` và `queue_position`. Xử lý bản trùng và xung đột theo hợp đồng.
+- [x] **P2-E.2** Chạy một luồng nạp nền lấy tác vụ `queued` cũ nhất và xử lý tuần tự từng tác vụ qua `processing` tới `ready` hoặc `failed`. Mỗi tác vụ kiểm tra việc duyệt nguồn, xử lý parser và hai chỉ mục, rồi công bố nhất quán với PostgreSQL. Trả trạng thái, vị trí trong hàng chờ và mã lỗi qua endpoint theo dõi.
+- [x] **P2-E.3** Phục hồi tác vụ dở với cùng `job_id` khi khởi động lại. Ghép danh sách, lịch sử, sửa, xóa vĩnh viễn và API nhóm tài liệu của P2-D vào API quản trị. Xóa tài liệu có tác vụ `queued` hoặc `processing` trả `409 document_busy`. Sau khi xóa bản ghi, dọn tệp `uploads/`, vector và dựng lại BM25, phần dọn còn sót chạy lại khi khởi động. Kiểm tra công bố lỗi giữ bản đang phục vụ.
+- [x] **P2-E.4** Đăng ký với P1-D số liệu tài liệu theo định dạng, số chunk, tỷ lệ tài liệu đã lập chỉ mục, số tài liệu và nhóm đang làm context. Tăng bộ đếm lượt nạp và lượt nạp lỗi theo ngày.
 
 ### P2-F · Xem tệp có quyền
 
-- [ ] **P2-F.1** Nối cookie phiên với kiểm tra role so với `access_role`, đường dẫn chuẩn hóa và phiên bản đã duyệt trước mount `/uploads/`.
-- [ ] **P2-F.2** Phục vụ PDF hoặc TXT để mở trực tiếp. Kiểm tra `GET`, `HEAD` và request theo khoảng byte đi qua cùng điều kiện quyền.
-- [ ] **P2-F.3** Kiểm thử sinh viên mở tài liệu `lecturer` hoặc `admin`, thiếu phiên, phiên bị thu hồi, tài liệu hết hiệu lực, tệp chưa duyệt và tài liệu đã xóa vĩnh viễn trả `404`.
+- [x] **P2-F.1** Nối cookie phiên với kiểm tra role so với `access_role`, đường dẫn chuẩn hóa và phiên bản đã duyệt trước mount `/uploads/`.
+- [x] **P2-F.2** Phục vụ PDF hoặc TXT để mở trực tiếp. Kiểm tra `GET`, `HEAD` và request theo khoảng byte đi qua cùng điều kiện quyền.
+- [x] **P2-F.3** Kiểm thử sinh viên mở tài liệu `lecturer` hoặc `admin`, tài liệu hết hiệu lực, tệp chưa duyệt và tài liệu đã xóa vĩnh viễn trả `404`; thiếu phiên hoặc phiên bị thu hồi trả `401` theo hợp đồng `auth.uploads_get`.
 
 ### P2-G · Giao diện quản trị tài liệu
 
-- [ ] **P2-G.1** Làm thẻ thống kê từ `GET /admin/stats`, danh sách tài liệu và lịch sử phiên bản, thể hiện nhóm, role, AI Context, phạm vi khóa và hiệu lực. Thẻ thống kê và bảng kho tài liệu theo `design/admin_management_rag.html`, áp dụng G6 đến G8. Lịch sử phiên bản chưa có trong thiết kế, dựng bằng bảng hoặc modal cùng kiểu.
-- [ ] **P2-G.2** Làm form nạp gồm tệp, nhóm, role, AI Context và metadata hợp đồng, chặn tệp trên 30 MB trước khi gửi. Modal đóng ngay sau khi nhận `202`. Bảng hiển thị trạng thái và vị trí trong hàng chờ, cập nhật theo `job_id` tới khi sẵn sàng hoặc lỗi. Hiển thị kết quả nạp trùng và xung đột. Modal thêm tài liệu theo `design/admin_management_modal_rag.html`, áp dụng G9. Trạng thái hàng chờ, lý do lỗi, nạp trùng và xung đột chưa có trong thiết kế, dựng bằng huy hiệu trạng thái và modal cùng kiểu.
-- [ ] **P2-G.3** Làm sửa metadata, nhóm, role và AI Context, xóa vĩnh viễn kèm xác nhận "không thể hoàn tác". Hiển thị lỗi `document_busy`. Kiểm tra cách trình duyệt mở tệp được cấp quyền qua liên kết do API trả. Modal sửa và xác nhận theo `design/admin_management_modal_rag.html`, áp dụng G8 và G10.
-- [ ] **P2-G.4** Làm modal "Phạm vi AI Context" bật hoặc tắt từng nhóm, thêm nhóm, đổi tên và xóa nhóm rỗng theo `design/admin_management_rag.html`, áp dụng G8. Hiển thị lỗi `group_not_empty`. Đổi tên và xóa nhóm chưa có trong thiết kế, dựng bằng nút biểu tượng cùng kiểu.
+- [x] **P2-G.1** Làm thẻ thống kê từ `GET /admin/stats`, danh sách tài liệu và lịch sử phiên bản, thể hiện nhóm, role, AI Context, phạm vi khóa và hiệu lực. Thẻ thống kê và bảng kho tài liệu theo `design/admin_management_rag.html`, áp dụng G6 đến G8. Lịch sử phiên bản chưa có trong thiết kế, dựng bằng bảng hoặc modal cùng kiểu.
+- [x] **P2-G.2** Làm form nạp gồm tệp, nhóm, role, AI Context và metadata hợp đồng, chặn tệp trên 30 MB trước khi gửi. Modal đóng ngay sau khi nhận `202`. Bảng hiển thị trạng thái và vị trí trong hàng chờ, cập nhật theo `job_id` tới khi sẵn sàng hoặc lỗi. Hiển thị kết quả nạp trùng và xung đột. Modal thêm tài liệu theo `design/admin_management_modal_rag.html`, áp dụng G9. Trạng thái hàng chờ, lý do lỗi, nạp trùng và xung đột chưa có trong thiết kế, dựng bằng huy hiệu trạng thái và modal cùng kiểu.
+- [x] **P2-G.3** Làm sửa metadata, nhóm, role và AI Context, xóa vĩnh viễn kèm xác nhận "không thể hoàn tác". Hiển thị lỗi `document_busy`. Kiểm tra cách trình duyệt mở tệp được cấp quyền qua liên kết do API trả. Modal sửa và xác nhận theo `design/admin_management_modal_rag.html`, áp dụng G8 và G10.
+- [x] **P2-G.4** Làm modal "Phạm vi AI Context" bật hoặc tắt từng nhóm, thêm nhóm, đổi tên và xóa nhóm rỗng theo `design/admin_management_rag.html`, áp dụng G8. Hiển thị lỗi `group_not_empty`. Đổi tên và xóa nhóm chưa có trong thiết kế, dựng bằng nút biểu tượng cùng kiểu.
 
 ## Tiêu chí nghiệm thu
 

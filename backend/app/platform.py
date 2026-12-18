@@ -1,4 +1,4 @@
-"""Ghép module nền tảng của Phase 01: tài khoản, xác thực và thống kê.
+"""Ghép module nền tảng: tài khoản, xác thực, thống kê, tài liệu và tệp nguồn.
 
 Router đăng ký lúc tạo app, còn dịch vụ cần cấu hình và pool nên được dựng
 trong setup của lifespan rồi gán vào app.state cho các router đọc.
@@ -25,6 +25,8 @@ from app.auth.router import router as auth_router
 from app.auth.service import AuthService
 from app.core.config import Settings
 from app.core.modules import AppModule
+from app.documents.files.module import FILES_MODULE
+from app.documents.module import DOCUMENTS_MODULE
 from app.stats.router import router as stats_router
 from app.stats.service import StatsService
 
@@ -70,4 +72,10 @@ ACCOUNTS_MODULE = AppModule(name="accounts", router=_accounts_router())
 AUTH_MODULE = AppModule(name="auth", router=auth_router, setup=_setup_auth)
 STATS_MODULE = AppModule(name="stats", router=stats_router, setup=_setup_stats)
 
-PLATFORM_MODULES: list[AppModule] = [ACCOUNTS_MODULE, AUTH_MODULE, STATS_MODULE]
+PLATFORM_MODULES: list[AppModule] = [
+    ACCOUNTS_MODULE,
+    AUTH_MODULE,
+    STATS_MODULE,
+    DOCUMENTS_MODULE,
+    FILES_MODULE,
+]
