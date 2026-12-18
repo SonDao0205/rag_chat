@@ -30,7 +30,7 @@ def real_client(test_database_url: str, tmp_path: Path) -> Iterator[TestClient]:
         psycopg.connect(dsn, autocommit=True) as seed,
     ):
         seed.execute(ACCOUNTS_DDL)
-        run_worker_migrations(dsn, tmp_path)
+        run_worker_migrations(dsn, tmp_path, with_documents=True)
         seed_account(
             seed,
             user_id="usr_admin",

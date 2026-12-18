@@ -15,12 +15,11 @@ from fastapi.testclient import TestClient
 from app.auth.cookies import SESSION_COOKIE_NAME
 from app.auth.sessions import create_session, revoke_session
 from app.documents.files.catalog import UploadedFileRecord
-from app.documents.files.module import FILES_MODULE
 from app.documents.files.paths import normalize_relative_path
 from app.main import create_app
 from app.stats.vietnam_day import vietnam_today
 from tests.conftest import make_settings
-from tests.w2_db import ACCOUNTS_DDL, run_worker_migrations, seed_account, worker_schema
+from tests.w2_db import seed_account, worker_schema
 
 NOT_FOUND_MESSAGE = "Tệp không tồn tại hoặc tài khoản không có quyền đọc."
 PDF_BYTES = b"%PDF-1.4\n" + bytes(range(256)) * 4
@@ -74,8 +73,7 @@ def ctx(test_database_url: str, tmp_path: Path) -> Iterator[Ctx]:
         worker_schema(test_database_url) as (_schema, dsn),
         psycopg.connect(dsn, autocommit=True) as seed,
     ):
-        seed.execute(ACCOUNTS_DDL)
-        run_worker_migrations(dsn, tmp_path)
+        run_migrations(dsn, MIGRATIONS_DIR)
         seed_account(seed, user_id="usr_admin", email="quantri@example.com", role="admin")
         seed_account(seed, user_id="usr_lecturer", email="giangvien@example.com", role="lecturer")
         seed_account(seed, user_id="usr_student", email="sinhvien@example.com")
@@ -124,11 +122,9 @@ def ctx(test_database_url: str, tmp_path: Path) -> Iterator[Ctx]:
         # Bản ghi còn nhưng tệp đã mất trên đĩa.
         catalog.records["mat-tep.pdf"] = _record("mat-tep.pdf")
 
-        app = create_app(settings)
-        assert FILES_MODULE.router is not None
-        app.include_router(FILES_MODULE.router)
-        app.state.uploaded_file_catalog = catalog
-        with TestClient(app) as client:
+        with TestClient(create_app(settings)) as client:
+            # Thay catalog PostgreSQL bằng bản giả sau khi module tài liệu khởi động.
+            client.app.state.uploaded_file_catalog = catalog  # type: ignore[attr-defined]
             yield Ctx(client=client, tokens=tokens, uploads=uploads, catalog=catalog)
 
 

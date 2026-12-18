@@ -6,7 +6,7 @@ mục xác nhận xong mới chuyển tệp vào uploads/, đặt publish_status
 và job ready trong một giao dịch. Lỗi ở bước nào cũng để các phiên bản đã
 công bố khác nguyên vẹn vì chunk, vector đều gắn với version_id riêng.
 chunk_id sinh từ (version_id, chunk_index) nên chạy lại không ghi trùng.
-Luồng chỉ tạo trong start(), do AppModule.setup gọi.
+Luồng chỉ tạo trong start(), do AppModule.setup gọi; phục hồi chạy ở đầu luồng.
 """
 
 from __future__ import annotations
@@ -37,6 +37,7 @@ from app.stats.vietnam_day import vietnam_today
 logger = logging.getLogger(__name__)
 
 POLL_SECONDS = 1.0
+BOOTSTRAP_WAIT_SECONDS = 1.0
 SOURCE_MISSING = ("source_missing", "Tệp nguồn của tác vụ nạp không còn.")
 INDEX_FAILED = ("index_failed", "Không lập được chỉ mục cho phiên bản này.")
 INTERNAL_FAILED = ("ingestion_failed", "Nạp tài liệu thất bại do lỗi nội bộ.")
@@ -67,13 +68,13 @@ class IngestionWorker:
         self._wake = threading.Event()
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
+        self._ready = False
 
     # ---- vòng đời luồng ---------------------------------------------------
 
     def start(self) -> None:
         if self._thread is not None:
             return
-        self.recover()
         self._stop.clear()
         self._thread = threading.Thread(target=self._run, name="documents-ingestion", daemon=True)
         self._thread.start()
@@ -88,8 +89,29 @@ class IngestionWorker:
     def notify(self) -> None:
         self._wake.set()
 
+    def _bootstrap(self) -> None:
+        """Phục hồi tác vụ dở và dựng lại chỉ mục trong bộ nhớ.
+
+        Khi PostgreSQL chưa sẵn sàng, ứng dụng vẫn khởi động (/health báo
+        unavailable) và luồng nạp thử lại sau mỗi chu kỳ thay vì làm hỏng lifespan.
+        """
+        try:
+            self._pool.wait(timeout=BOOTSTRAP_WAIT_SECONDS)
+            self.recover()
+            self._indexer.restore(self._pool)
+        except Exception:
+            logger.exception("Phục hồi hàng chờ nạp chưa xong, sẽ thử lại")
+            self._ready = False
+        else:
+            self._ready = True
+
     def _run(self) -> None:
         while not self._stop.is_set():
+            if not self._ready:
+                self._bootstrap()
+                if not self._ready:
+                    self._stop.wait(POLL_SECONDS)
+                    continue
             try:
                 worked = self.run_once()
             except Exception:

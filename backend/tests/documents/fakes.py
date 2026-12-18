@@ -5,6 +5,8 @@ from __future__ import annotations
 from collections.abc import Sequence
 from pathlib import Path
 
+from psycopg_pool import ConnectionPool
+
 from app.documents.ingestion.ports import (
     IndexableChunk,
     IndexingError,
@@ -47,3 +49,6 @@ class FakeIndexer:
         for version_id in version_ids:
             self.vectors.pop(version_id, None)
         self.bm25_rebuilds += 1
+
+    def restore(self, pool: ConnectionPool) -> None:
+        return None

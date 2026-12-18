@@ -12,7 +12,6 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.accounts.passwords import BcryptPasswordHasher
-from app.core import modules
 from app.core.migrate import MIGRATIONS_DIR, run_migrations
 from app.documents import module as documents_module
 from app.documents.ingestion.worker import IngestionWorker
@@ -65,7 +64,6 @@ def docs_app(schema_dsn: str, tmp_path: Path) -> Iterator[DocsApp]:
     indexer = FakeIndexer()
     previous = (documents_module.RUNTIME.parser, documents_module.RUNTIME.indexer)
     documents_module.configure_documents(parser=FakeParser(), indexer=indexer)
-    modules.MODULES.append(documents_module.DOCUMENTS_MODULE)
     settings = make_settings(tmp_path, database_url=schema_dsn, auth_jwt_secret="k" * 40)
     try:
         with TestClient(create_app(settings)) as client:
@@ -86,5 +84,4 @@ def docs_app(schema_dsn: str, tmp_path: Path) -> Iterator[DocsApp]:
                 headers=headers,
             )
     finally:
-        modules.MODULES.remove(documents_module.DOCUMENTS_MODULE)
         documents_module.configure_documents(parser=previous[0], indexer=previous[1])

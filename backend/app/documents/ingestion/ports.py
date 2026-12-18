@@ -1,8 +1,7 @@
 """Cổng nối với parser và chỉ mục của W1 (P2-E.2).
 
-W2 chỉ phụ thuộc hai Protocol dưới đây. Khi W1 bàn giao `app/documents/parsing/`
-và `app/indexing/`, viết adapter bên ngoài hai thư mục đó để thỏa Protocol rồi
-truyền vào `create_documents_module`. Test dùng bản giả xác định trong
+Hàng chờ chỉ phụ thuộc hai Protocol dưới đây. Adapter thật nằm ở
+app/documents/backends.py. Test dùng bản giả xác định trong
 tests/documents/fakes.py, không tải model.
 """
 
@@ -12,6 +11,8 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
+
+from psycopg_pool import ConnectionPool
 
 
 class ParseError(Exception):
@@ -70,20 +71,6 @@ class DocumentIndexer(Protocol):
         """Xóa vector của các phiên bản đã xóa rồi dựng lại BM25."""
         ...
 
-
-class UnconfiguredParser:
-    """Mặc định khi chưa nối W1: mọi tác vụ thất bại có chủ đích, không nuốt tệp."""
-
-    def parse(self, path: Path, doc_format: str) -> Sequence[ParsedChunk]:
-        raise ParseError("parser_not_configured", "Bộ trích xuất văn bản chưa được cấu hình.")
-
-
-class UnconfiguredIndexer:
-    def index_version(self, version_id: str, chunks: Sequence[IndexableChunk]) -> None:
-        raise IndexingError("Chỉ mục chưa được cấu hình.")
-
-    def discard_version(self, version_id: str) -> None:
-        return None
-
-    def remove_versions(self, version_ids: Sequence[str]) -> None:
-        return None
+    def restore(self, pool: ConnectionPool) -> None:
+        """Dựng lại phần chỉ mục nằm trong bộ nhớ (BM25) từ PostgreSQL khi khởi động."""
+        ...

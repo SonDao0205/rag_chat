@@ -2,7 +2,7 @@
   "contract": "chat.internal.chunk",
   "kind": "internal",
   "version": "1.0.0",
-  "status": "draft",
+  "status": "approved",
   "source": [
     "docs/DATABASE.md#2-tiền-xử-lý-và-chia-đoạn",
     "docs/DATABASE.md#3-siêu-dữ-liệu-và-trích-dẫn",

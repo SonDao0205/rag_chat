@@ -62,7 +62,7 @@ Admin nạp tài liệu vào hàng chờ mà không phải chờ, theo dõi ti�
 
 - [x] **P2-F.1** Nối cookie phiên với kiểm tra role so với `access_role`, đường dẫn chuẩn hóa và phiên bản đã duyệt trước mount `/uploads/`.
 - [x] **P2-F.2** Phục vụ PDF hoặc TXT để mở trực tiếp. Kiểm tra `GET`, `HEAD` và request theo khoảng byte đi qua cùng điều kiện quyền.
-- [x] **P2-F.3** Kiểm thử sinh viên mở tài liệu `lecturer` hoặc `admin`, thiếu phiên, phiên bị thu hồi, tài liệu hết hiệu lực, tệp chưa duyệt và tài liệu đã xóa vĩnh viễn trả `404`.
+- [x] **P2-F.3** Kiểm thử sinh viên mở tài liệu `lecturer` hoặc `admin`, tài liệu hết hiệu lực, tệp chưa duyệt và tài liệu đã xóa vĩnh viễn trả `404`; thiếu phiên hoặc phiên bị thu hồi trả `401` theo hợp đồng `auth.uploads_get`.
 
 ### P2-G · Giao diện quản trị tài liệu
 
