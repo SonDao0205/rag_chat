@@ -7,6 +7,7 @@ from app.chat.routing.cohort import extract_cohort, extract_cohorts
 from app.chat.routing.planner import plan
 from app.chat.routing.types import (
     Clarification,
+    Classification,
     PlanError,
     PlannerOutput,
     PrincipalScope,
