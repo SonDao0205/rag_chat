@@ -4,10 +4,20 @@ import { UserCard } from "../../auth/UserCard";
 import { useLogout } from "../../auth/useLogout";
 import { roleLabel } from "../../auth/session";
 import { useSession } from "../../auth/useSession";
+import { ChatSessionsProvider } from "../../chat/ChatContext";
+import { ChatSidebar } from "../../chat/ChatSidebar";
 
-// Khung hỏi đáp theo design/client.html. P3 gắn danh sách phiên và màn hội
-// thoại vào Outlet; ở phase 01 thanh bên chưa có lịch sử phiên (G11).
+// Khung hỏi đáp theo design/client.html. Thanh bên hiển thị lịch sử phiên
+// (P3-H), màn hội thoại nằm trong Outlet; hai bên dùng chung ChatSessionsProvider.
 export function ChatLayout() {
+  return (
+    <ChatSessionsProvider>
+      <ChatLayoutFrame />
+    </ChatSessionsProvider>
+  );
+}
+
+function ChatLayoutFrame() {
   const session = useSession();
   const { pending, signOut } = useLogout();
 
@@ -17,42 +27,7 @@ export function ChatLayout() {
         <div className="flex flex-col gap-gutter-md">
           <BrandMark subtitle="Cổng hỏi đáp tri thức" />
 
-          <button
-            type="button"
-            disabled
-            title="Lịch sử phiên hỏi đáp sẽ có ở phase sau"
-            className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg disabled:opacity-50"
-          >
-            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-              add
-            </span>
-            <span>Phiên hỏi đáp mới</span>
-          </button>
-
-          <label className="relative flex items-center">
-            <span className="sr-only">Tìm lịch sử phiên</span>
-            <span
-              className="material-symbols-outlined text-light-on-surface-variant text-[18px] absolute left-gutter-md pointer-events-none"
-              aria-hidden="true"
-            >
-              search
-            </span>
-            <input
-              type="search"
-              disabled
-              placeholder="Tìm phiên hỏi đáp..."
-              className="w-full rounded-full bg-light-surface-container-lowest border border-light-outline-variant pl-10 pr-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant disabled:opacity-50"
-            />
-          </label>
-
-          <nav aria-label="Lịch sử các phiên" className="flex flex-col gap-gutter-xs">
-            <span className="px-gutter-sm font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">
-              Hôm nay
-            </span>
-            <p className="px-gutter-sm font-body text-body-sm text-light-on-surface-variant">
-              Lịch sử phiên hỏi đáp sẽ hiển thị ở phase sau.
-            </p>
-          </nav>
+          <ChatSidebar />
         </div>
 
         <div className="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
