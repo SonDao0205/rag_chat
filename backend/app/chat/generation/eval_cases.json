@@ -1,0 +1,49 @@
+[
+  {
+    "question": "Học phí mỗi tín chỉ là bao nhiêu?",
+    "sources": [
+      {
+        "chunk_id": "chk_eval_01",
+        "title": "Quy định học phí mẫu",
+        "version": "2026.1",
+        "text": "Mức học phí là 1.200.000 đồng mỗi tín chỉ, nộp trước ngày 15 mỗi học kỳ.",
+        "page": 3,
+        "section": "Điều 4"
+      }
+    ],
+    "expected_numbers": ["1200000"],
+    "mock_reply": {
+      "answer": "Học phí là 1.200.000 đồng mỗi tín chỉ [1].",
+      "claims": [{"text": "Học phí là 1.200.000 đồng mỗi tín chỉ", "sources": [1]}]
+    }
+  },
+  {
+    "question": "Cần bao nhiêu tín chỉ để tốt nghiệp và hạn nộp hồ sơ?",
+    "sources": [
+      {
+        "chunk_id": "chk_eval_02",
+        "title": "Quy chế đào tạo mẫu",
+        "version": "2026.1",
+        "text": "Sinh viên cần tích lũy đủ 120 tín chỉ để xét tốt nghiệp.",
+        "page": 12,
+        "section": "Điều 15"
+      },
+      {
+        "chunk_id": "chk_eval_03",
+        "title": "Quy chế đào tạo mẫu",
+        "version": "2026.1",
+        "text": "Hồ sơ xét tốt nghiệp nộp chậm nhất 30 ngày trước kỳ xét.",
+        "page": 13,
+        "section": "Điều 16"
+      }
+    ],
+    "expected_numbers": ["120", "30"],
+    "mock_reply": {
+      "answer": "Cần 120 tín chỉ [1] và nộp hồ sơ chậm nhất 30 ngày trước kỳ xét [2].",
+      "claims": [
+        {"text": "Cần tích lũy 120 tín chỉ", "sources": [1]},
+        {"text": "Nộp hồ sơ chậm nhất 30 ngày trước kỳ xét", "sources": [2]}
+      ]
+    }
+  }
+]
