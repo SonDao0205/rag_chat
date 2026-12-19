@@ -173,7 +173,8 @@ describe("Đăng xuất", () => {
 
     expect(await screen.findByRole("heading", { name: "Đăng nhập tài khoản" })).toBeTruthy();
     expect(getSession()).toBeNull();
-    expect(mock.calls[0]?.url).toBe("http://localhost:8000/auth/logout");
+    // Thanh bên hỏi đáp tải danh sách phiên ngay khi mở /chat nên logout không còn là lệnh gọi đầu.
+    expect(mock.calls.map((call) => call.url)).toContain("http://localhost:8000/auth/logout");
   });
 
   it("backend lỗi vẫn đăng xuất cục bộ", async () => {
