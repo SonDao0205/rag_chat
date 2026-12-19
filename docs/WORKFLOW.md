@@ -29,7 +29,7 @@ Ngân sách toàn request gồm tối đa một lượt truy xuất bổ sung, m
 
 Khi cần làm rõ, lưu câu đã lọc dữ liệu cá nhân cùng trường cần bổ sung, chủ tài khoản và hạn sử dụng. Câu “điều kiện tốt nghiệp là gì?” có thể nhận `clarification_id`. Khi người dùng bổ sung “khóa 2022”, backend xử lý hai phần như một câu hỏi. Nếu phải hỏi tiếp, lưu ngữ cảnh đã bổ sung vào yêu cầu mới. [API hỏi đáp](API.md#kết-quả-hỏi-đáp)
 
-Lịch sử hỏi đáp lưu câu hỏi đã lọc dữ liệu cá nhân, phản hồi cuối và trích dẫn theo tài khoản. Người dùng có thể tìm phiên theo tên và mở lại phiên của mình. Bản ghi chờ làm rõ vẫn được dọn khi hoàn tất hoặc hết hạn. Thời hạn lưu lịch sử phiên chờ duyệt.
+Lịch sử hỏi đáp lưu câu hỏi đã lọc dữ liệu cá nhân, phản hồi cuối và trích dẫn theo tài khoản. Người dùng có thể tìm phiên theo tên và mở lại phiên của mình. Bản ghi chờ làm rõ vẫn được dọn khi hoàn tất hoặc hết hạn. Lịch sử phiên được lưu 90 ngày kể từ tin nhắn cuối (`CHAT_HISTORY_RETENTION_DAYS`) rồi bị dọn.
 
 ## 3. Lỗi phụ thuộc và fallback
 

@@ -39,17 +39,18 @@ Bản thiết kế để review, dựa trên mục 5–6 của [AICourse.md](AIC
 
 ### Phase 3 — Hỏi đáp, kiểm chứng và hiển thị nguồn
 
-**Mục tiêu.** User và Admin hỏi đáp trên kho đã công bố, mở được nguồn của câu trả lời đã kiểm chứng. Mốc đề cương là 03–09/12/2026 cho truy xuất, 03–16/12/2026 cho điều phối và 10–16/12/2026 cho giao diện. P3-A đến P3-G có thể bắt đầu với dữ liệu giả lập sau khi nhóm chốt interface truy xuất, kết quả các vai trò mô hình, trạng thái chat và cấu trúc trích dẫn. Nhóm thực hiện P3-F sở hữu luồng điều phối và ghép các đầu ra backend.
+**Mục tiêu.** User và Admin hỏi đáp trên kho đã công bố, mở được nguồn của câu trả lời đã kiểm chứng. Mốc đề cương là 03–09/12/2026 cho truy xuất, 03–16/12/2026 cho điều phối và 10–16/12/2026 cho giao diện. P3-A đến P3-H có thể bắt đầu với dữ liệu giả lập sau khi nhóm chốt interface truy xuất, kết quả các vai trò mô hình, trạng thái chat và cấu trúc trích dẫn. Nhóm thực hiện P3-G sở hữu luồng điều phối và ghép các đầu ra backend.
 
 | Nhóm | Phạm vi và đầu ra | Phụ thuộc khi ghép |
 | --- | --- | --- |
-| [ ] P3-A · Truy xuất bằng chứng | Lọc Dense và BM25 theo tập `version_id` đủ điều kiện từ PostgreSQL. Hợp nhất bằng RRF rồi xếp hạng lại bằng Cross-Encoder. | P2-C, P2-D |
-| [ ] P3-B · Phân loại và lập kế hoạch | Dùng quy tắc để phân loại và xác định khi nào thiếu khóa áp dụng. Gọi Planner cho câu phức tạp và kiểm tra 1–4 truy vấn con bằng Plan Validator. | P3-E cho phần gọi Planner |
-| [ ] P3-C · Sinh câu trả lời | Triển khai Generator qua endpoint riêng, chạy mẫu tiếng Việt trên tập phát triển và chốt mô hình trước nghiệm thu. Bàn giao bản nháp có trích dẫn để P3-D kiểm chứng. | P3-E |
-| [ ] P3-D · Kiểm chứng và trích dẫn | Triển khai Validator đối chiếu từng khẳng định với đoạn nguồn và đúng phiên bản. Bàn giao kết quả kiểm chứng, lý do chưa đạt và dữ liệu trích dẫn khi đạt. | P3-C, P3-E |
-| [ ] P3-E · Gọi mô hình và bảo vệ dữ liệu | Tích hợp endpoint riêng theo vai trò, lọc PII, giới hạn retry và dùng dự phòng đã chỉ định nếu có. | P1-A, hợp đồng tích hợp endpoint riêng |
-| [ ] P3-F · Decision Gate và API chat | Ghép câu hỏi chờ làm rõ với phần bổ sung, áp dụng quota và deadline 20 giây, trả một kết quả cuối, cung cấp API lịch sử phiên và kiểm tra lại quyền nguồn. | P1-B, P3-A đến P3-E |
-| [ ] P3-G · Giao diện hỏi đáp | Hiển thị lời nhắc tham khảo, gửi phần bổ sung theo mã làm rõ, hiển thị một phản hồi cuối, tìm và mở lại phiên, mở tệp đã duyệt từ liên kết `/uploads/`. | P1-C, P3-F |
+| [ ] P3-A · Client mô hình và bảo vệ dữ liệu | Client dùng chung cho Planner, Generator và Validator qua endpoint riêng. Kiểm tra schema phản hồi, lọc PII trước khi gửi, timeout, retry và dự phòng đã chỉ định. | P1-A, hợp đồng tích hợp endpoint riêng |
+| [ ] P3-B · Phân loại và lập kế hoạch | Dùng quy tắc để phân loại và xác định khi nào thiếu khóa áp dụng. Gọi Planner cho câu phức tạp và kiểm tra 1–4 truy vấn con bằng Plan Validator. | P3-A cho phần gọi Planner |
+| [ ] P3-C · Truy xuất và xếp hạng | Lọc Dense và BM25 theo tập `version_id` đủ điều kiện từ PostgreSQL. Hợp nhất bằng RRF rồi xếp hạng lại bằng Cross-Encoder. | P2-C, P2-D |
+| [ ] P3-D · Generator | Tạo bản nháp có trích dẫn nội dòng qua endpoint riêng, chạy mẫu tiếng Việt trên tập phát triển và chốt mô hình trước nghiệm thu. | P3-A |
+| [ ] P3-E · Validator và trích dẫn | Đối chiếu từng khẳng định với đoạn nguồn và đúng phiên bản. Bàn giao kết quả kiểm chứng, lý do chưa đạt và dữ liệu trích dẫn khi đạt. | P3-A, P3-D |
+| [ ] P3-F · Làm rõ câu hỏi | Lưu mã làm rõ, ghép phần bổ sung với câu gốc, kiểm tra hạn, chủ tài khoản và xử lý đồng thời. | P1-B |
+| [ ] P3-G · Điều phối, API chat, lịch sử phiên và đánh giá | Ghép luồng hỏi đáp, quota và deadline 20 giây, trả một kết quả cuối, cung cấp API lịch sử phiên và feedback, kiểm tra lại quyền nguồn và tăng bộ đếm lượt hỏi. | P1-B, P1-D, P3-A đến P3-F |
+| [ ] P3-H · Giao diện hỏi đáp | Hiển thị lời nhắc tham khảo, gửi phần bổ sung theo mã làm rõ, hiển thị một phản hồi cuối, tìm và mở lại phiên, mở tệp đã duyệt từ liên kết `/uploads/`. | P1-C, P3-G |
 
 **Điều kiện hoàn tất.** Kiểm thử từ giao diện đến kho tài liệu với câu có mã văn bản, câu cần nhiều đoạn bằng chứng, câu mơ hồ, câu ngoài phạm vi và câu có nguồn mâu thuẫn. Nạp bản mới rồi hỏi lại để kiểm tra trích dẫn đổi đúng phiên bản. Kiểm thử giới hạn retry, fallback, deadline và tình huống Validator lỗi. Xác nhận API và giao diện chỉ hiển thị nội dung đã kiểm chứng. [Luồng hỏi đáp](WORKFLOW.md#2-luồng-hỏi-đáp-trực-tuyến), [tiêu chí nghiệp vụ](REQUIREMENTS.md)
 
@@ -80,7 +81,7 @@ Bản thiết kế để review, dựa trên mục 5–6 của [AICourse.md](AIC
 
 - Chỉ tiêu trích dẫn trong đề cương có hai mốc, 100% ở mục 5.2 và đề xuất ≥ 95% ở mục 3.7.4. Bản thảo giữ yêu cầu kiểm chứng cho mọi khẳng định chính khi chạy và giữ mốc ≥ 95% ở trạng thái đề xuất cho phép đo thực nghiệm.
 - Xác nhận mốc nghiệm thu tích hợp, các giá trị trong ngoặc vuông của đề cương, ngưỡng chi phí sau khi có baseline và cách tính độ chính xác trích dẫn.
-- Chốt thời hạn JWT, câu hỏi chờ làm rõ, thời hạn lưu lịch sử hỏi đáp, giới hạn tần suất và quota theo môi trường.
+- Đã chốt thời hạn lưu lịch sử hỏi đáp là 90 ngày. JWT giữ 8 giờ. Hạn câu chờ làm rõ, giới hạn tần suất và quota dùng giá trị mặc định đặt qua biến môi trường `CHAT_*` (xem `backend/.env.example`), có thể chỉnh theo môi trường.
 - URL API mô hình đã được cung cấp. Kiểm tra kết nối từ backend, xác thực và hợp đồng request/response. Chốt mô hình sau khi chạy tập phát triển và xác nhận chính sách dữ liệu của endpoint. [Tích hợp API mô hình](API.md#api-mô-hình-do-người-dùng-cung-cấp)
 
 ## Các quyết định trong bản thảo

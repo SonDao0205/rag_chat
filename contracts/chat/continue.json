@@ -2,7 +2,7 @@
   "contract": "chat.continue",
   "kind": "http",
   "version": "1.0.0",
-  "status": "draft",
+  "status": "approved",
   "source": [
     "docs/API.md#kết-quả-hỏi-đáp",
     "docs/WORKFLOW.md#2-luồng-hỏi-đáp-trực-tuyến",

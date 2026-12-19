@@ -1,7 +1,7 @@
 """Cấu hình backend đọc từ biến môi trường và tệp backend/.env.
 
-Tên biến cố định để các phase sau dùng chung. Nhóm MODEL_* tùy chọn ở
-Phase 00, để trống được. P3-A sẽ chuyển sang bắt buộc. Không ghi giá trị
+Tên biến cố định để các phase sau dùng chung. Nhóm MODEL_* và *_MODEL tùy
+chọn để app và test khởi động được khi thiếu; chỉ yêu cầu khi gọi mô hình thật. Không ghi giá trị
 bí mật vào repo, log hay thông báo lỗi.
 """
 
@@ -44,6 +44,19 @@ class Settings(BaseSettings):
     generator_model: str | None = None
     validator_model: str | None = None
     evaluator_model: str | None = None
+    planner_fallback_model: str | None = None
+    generator_fallback_model: str | None = None
+    validator_fallback_model: str | None = None
+    model_request_timeout_seconds: float = Field(default=15.0, gt=0)
+    model_max_retries: int = Field(default=1, ge=0, le=3)
+
+    chat_deadline_seconds: float = Field(default=20.0, gt=0)
+    chat_rate_limit_per_minute: int = Field(default=10, gt=0)
+    chat_daily_quota: int = Field(default=100, gt=0)
+    chat_history_retention_days: int = Field(default=90, gt=0)
+    clarification_ttl_minutes: int = Field(default=30, gt=0)
+    retrieval_tau1: float = Field(default=0.5, ge=0, le=1)
+    validator_tau2: float = Field(default=0.8, ge=0, le=1)
 
     @field_validator("database_url")
     @classmethod
@@ -74,6 +87,9 @@ class Settings(BaseSettings):
         "generator_model",
         "validator_model",
         "evaluator_model",
+        "planner_fallback_model",
+        "generator_fallback_model",
+        "validator_fallback_model",
         mode="before",
     )
     @classmethod

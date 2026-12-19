@@ -30,7 +30,7 @@ Quy mô dự kiến gồm 30–50 văn bản, 500–1.500 trang và 2.000–6.00
 | Tài khoản | Email chuẩn hóa duy nhất, họ tên, role, mật khẩu băm, trạng thái `active` hoặc `locked`, `is_change_pass` và khóa tuyển sinh tùy chọn. |
 | Nhóm tài liệu | `group_id`, tên và `context_enabled`. Chỉ xóa khi nhóm rỗng. |
 | Tài liệu | `doc_id`, `group_id`, `access_role`, `context_enabled` và người thao tác. |
-| Lịch sử hỏi đáp | `chat_sessions` và `chat_messages` lưu theo chủ tài khoản. Lưu câu hỏi đã lọc PII, phản hồi cuối và thông tin trích dẫn. Thời hạn lưu chờ duyệt. |
+| Lịch sử hỏi đáp | `chat_sessions` và `chat_messages` lưu theo chủ tài khoản. Lưu câu hỏi đã lọc PII, phản hồi cuối và thông tin trích dẫn. Lưu 90 ngày kể từ tin nhắn cuối của phiên (`CHAT_HISTORY_RETENTION_DAYS`), quá hạn thì xóa phiên cùng tin nhắn. |
 | Thống kê hằng ngày | `admin_stats_daily` lưu ngày Việt Nam, mã chỉ số, giá trị và thời điểm cập nhật. Khóa chính gồm ngày và mã chỉ số. |
 | Phiên bản tài liệu | `version_id`, `doc_id`, `version`, danh sách khóa áp dụng (rỗng nếu áp dụng chung), `effective_date`, `expires_on` nếu có, trạng thái công bố, `file_hash`, đường dẫn tương đối đến tệp đã duyệt trong `uploads/`, tên tài liệu, đơn vị ban hành và nguồn gốc. |
 | Tác vụ nạp | `job_id`, phiên bản, người yêu cầu, mốc thời gian và mã lỗi. API công bố `queued`, `processing`, `ready` và `failed`. |

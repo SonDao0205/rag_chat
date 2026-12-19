@@ -1,8 +1,8 @@
 {
   "contract": "chat.feedback",
   "kind": "http",
-  "version": "0.1.0",
-  "status": "draft",
+  "version": "1.0.0",
+  "status": "approved",
   "source": [
     "docs/API.md#thao-tác-và-quyền",
     "docs/SECURITY.md#4-bí-mật-và-nhật-ký",

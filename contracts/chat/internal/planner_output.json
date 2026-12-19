@@ -2,7 +2,7 @@
   "contract": "chat.internal.planner_output",
   "kind": "internal",
   "version": "1.0.0",
-  "status": "draft",
+  "status": "approved",
   "source": [
     "docs/WORKFLOW.md#2-luồng-hỏi-đáp-trực-tuyến",
     "docs/REQUIREMENTS.md#2-hỏi-đáp-và-định-tuyến",

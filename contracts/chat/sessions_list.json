@@ -2,7 +2,7 @@
   "contract": "chat.sessions_list",
   "kind": "http",
   "version": "1.0.0",
-  "status": "draft",
+  "status": "approved",
   "source": [
     "docs/.plans/261203-1600-phan-ra-trien-khai-rag-ptit/SUMMARY.md#quyết-định-thiết-kế-đã-chốt",
     "docs/.plans/261203-1600-phan-ra-trien-khai-rag-ptit/phase-03-hoi-dap-va-kiem-chung.md",

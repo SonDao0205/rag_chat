@@ -2,7 +2,7 @@
   "contract": "chat.internal.retrieval_result",
   "kind": "internal",
   "version": "1.0.0",
-  "status": "draft",
+  "status": "approved",
   "source": [
     "docs/WORKFLOW.md#2-luồng-hỏi-đáp-trực-tuyến",
     "docs/DATABASE.md#4-công-bố-và-gỡ-phiên-bản",

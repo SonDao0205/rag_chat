@@ -1,8 +1,8 @@
 {
   "contract": "chat.internal.generator_draft",
   "kind": "internal",
-  "version": "0.1.0",
-  "status": "draft",
+  "version": "1.0.0",
+  "status": "approved",
   "source": [
     "docs/WORKFLOW.md#2-luồng-hỏi-đáp-trực-tuyến",
     "docs/REQUIREMENTS.md#3-kiểm-chứng-và-trích-dẫn",
