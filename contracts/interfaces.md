@@ -65,16 +65,16 @@ Mỗi biên trao đổi giữa module nằm trong `contracts/<area>/internal/<te
 | `document_groups.create` | `contracts/document_groups/create.json` | 1.0.0 | approved | P2-D, P2-G |
 | `document_groups.update` | `contracts/document_groups/update.json` | 1.0.0 | approved | P2-D, P2-G |
 | `document_groups.delete` | `contracts/document_groups/delete.json` | 1.0.0 | approved | P2-D, P2-G |
-| `chat.post` | `contracts/chat/post.json` | 1.0.0 | draft | P3-G, P3-H |
-| `chat.continue` | `contracts/chat/continue.json` | 1.0.0 | draft | P3-F, P3-G, P3-H |
-| `chat.sessions_list` | `contracts/chat/sessions_list.json` | 1.0.0 | draft | P3-G, P3-H |
-| `chat.sessions_get` | `contracts/chat/sessions_get.json` | 1.0.0 | draft | P3-G, P3-H |
-| `chat.feedback` | `contracts/chat/feedback.json` | 0.1.0 | draft | P3-G, P3-H |
-| `chat.internal.chunk` | `contracts/chat/internal/chunk.json` | 1.0.0 | draft | P2-B, P2-C, P3-C |
-| `chat.internal.retrieval_result` | `contracts/chat/internal/retrieval_result.json` | 1.0.0 | draft | P3-C, P3-G, P3-E |
-| `chat.internal.planner_output` | `contracts/chat/internal/planner_output.json` | 1.0.0 | draft | P3-B, P3-C, P3-G |
-| `chat.internal.generator_draft` | `contracts/chat/internal/generator_draft.json` | 0.1.0 | draft | P3-D, P3-E |
-| `chat.internal.validator_result` | `contracts/chat/internal/validator_result.json` | 0.1.0 | draft | P3-E, P3-G |
+| `chat.post` | `contracts/chat/post.json` | 1.0.0 | approved | P3-G, P3-H |
+| `chat.continue` | `contracts/chat/continue.json` | 1.0.0 | approved | P3-F, P3-G, P3-H |
+| `chat.sessions_list` | `contracts/chat/sessions_list.json` | 1.0.0 | approved | P3-G, P3-H |
+| `chat.sessions_get` | `contracts/chat/sessions_get.json` | 1.0.0 | approved | P3-G, P3-H |
+| `chat.feedback` | `contracts/chat/feedback.json` | 1.0.0 | approved | P3-G, P3-H |
+| `chat.internal.chunk` | `contracts/chat/internal/chunk.json` | 1.0.0 | approved | P2-B, P2-C, P3-C |
+| `chat.internal.retrieval_result` | `contracts/chat/internal/retrieval_result.json` | 1.0.0 | approved | P3-C, P3-G, P3-E |
+| `chat.internal.planner_output` | `contracts/chat/internal/planner_output.json` | 1.0.0 | approved | P3-B, P3-C, P3-G |
+| `chat.internal.generator_draft` | `contracts/chat/internal/generator_draft.json` | 1.0.0 | approved | P3-D, P3-E |
+| `chat.internal.validator_result` | `contracts/chat/internal/validator_result.json` | 1.0.0 | approved | P3-E, P3-G |
 
 `POST /chat` có hai dạng yêu cầu nên được tách thành hai tệp: `chat.post` cho câu mới với `question` và `chat.continue` cho câu đang chờ làm rõ với `clarification_id` và `supplement`. Cả hai dùng chung một đường dẫn, nhận `session_id` tùy chọn và trả `session_id` trong kết quả nghiệp vụ.
 
@@ -109,7 +109,7 @@ Các mục dưới đây là tên trường hoặc hành vi tài liệu chưa qu
 
 ### Hỏi đáp và nội bộ
 
-- `GET /chat/sessions` liệt kê phiên của người gọi, có thể tìm theo tên bằng `q`. `GET /chat/sessions/{session_id}` trả chi tiết phiên. Phiên vắng mặt hoặc thuộc tài khoản khác trả `404 session_not_found`. Thời hạn lưu và cách hiển thị lại nội dung từ nguồn đã đổi quyền cần duyệt trước khi triển khai.
+- `GET /chat/sessions` liệt kê phiên của người gọi, có thể tìm theo tên bằng `q`. `GET /chat/sessions/{session_id}` trả chi tiết phiên. Phiên vắng mặt hoặc thuộc tài khoản khác trả `404 session_not_found`. Thời hạn lưu đã chốt 90 ngày kể từ tin nhắn cuối. Khi mở lại phiên, trích dẫn tới nguồn đã đổi quyền hoặc đã xóa chỉ hiển thị khi người gọi còn quyền mở, nếu không `file_url` bị bỏ và mở tệp trả `404`.
 
 25. **Trạng thái hỏi đáp.** Đề xuất dùng đúng `answered`, `clarification_required`, `refused` trong `status`. Lỗi nghiệp vụ mã làm rõ đề xuất `404` với `clarification_not_found` và `409` với `clarification_conflict`.
 26. **Trường trích dẫn.** Tài liệu nêu các thông tin cần hiển thị nhưng chưa chốt tên trường. Đề xuất `citation_id`, `doc_id`, `version`, `chunk_id`, `title`, `effective_date`, `expires_on`, `excerpt`, `location` với `page`, `section`, `paragraph`, và `file_url`. Cần chốt cấu trúc `location` và có bắt buộc `file_url` hay không.
