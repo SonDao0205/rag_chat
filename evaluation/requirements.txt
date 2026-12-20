@@ -1,0 +1,3 @@
+# Phụ thuộc riêng của bộ đánh giá. Cài thêm vào venv của backend:
+#   backend/.venv/bin/pip install -r evaluation/requirements.txt
+ragas==0.4.4
