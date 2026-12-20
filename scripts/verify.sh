@@ -56,6 +56,21 @@ step_frontend_test() ( require_frontend_env && cd "$FRONTEND_DIR" && npm test )
 
 step_frontend_build() ( require_frontend_env && cd "$FRONTEND_DIR" && npm run build )
 
+# Phase 04: dữ liệu đánh giá, bộ chấm (mock), e2e qua API, sao lưu và phục hồi.
+step_eval_dataset() ( require_backend_env && cd "$REPO_ROOT" && "$BACKEND_PYTHON" evaluation/dataset_tools/check.py )
+
+step_eval_tests() ( require_backend_env && cd "$REPO_ROOT" && "$BACKEND_PYTHON" -m pytest -q -rs evaluation/tests )
+
+step_eval_smoke() (
+  require_backend_env && cd "$REPO_ROOT" &&
+    "$BACKEND_PYTHON" -m evaluation.run --split dev --label verify --mock \
+      --data-dir evaluation/tests/fixtures --latency-runs 4 >/dev/null
+)
+
+step_e2e_tests() ( require_backend_env && cd "$REPO_ROOT" && "$BACKEND_PYTHON" -m pytest -q -rs tests/e2e )
+
+step_ops_tests() ( require_backend_env && cd "$REPO_ROOT" && "$BACKEND_PYTHON" -m pytest -q -rs scripts/tests )
+
 step_whitespace() {
   git -C "$REPO_ROOT" diff --check HEAD || return 1
   if git -C "$REPO_ROOT" rev-parse --verify --quiet origin/main >/dev/null; then
@@ -78,7 +93,14 @@ TARGET_foundation=(
 TARGET_auth=("${TARGET_foundation[@]}")
 TARGET_documents=("${TARGET_foundation[@]}")
 TARGET_chat=("${TARGET_foundation[@]}")
-TARGET_delivery=()
+TARGET_delivery=(
+  step_eval_dataset
+  step_eval_tests
+  step_eval_smoke
+  step_e2e_tests
+  step_ops_tests
+  step_whitespace
+)
 
 PHASE_TARGETS=(foundation auth documents chat delivery)
 
