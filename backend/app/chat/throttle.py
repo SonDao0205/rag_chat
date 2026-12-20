@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import time
 from collections.abc import Callable
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 from app.auth.rate_limit import LoginRateLimiter
 from app.core.db import DbConnection
@@ -50,12 +50,13 @@ def seconds_until_next_vietnam_day(now: datetime | None = None) -> int:
     return max(1, int((tomorrow - moment).total_seconds()) + 1)
 
 
-def consume_daily_quota(connection: DbConnection, *, user_id: str, limit: int) -> None:
-    """Tăng bộ đếm ngày nguyên tử, ném 429 khi đã đạt limit.
+def consume_daily_quota(connection: DbConnection, *, user_id: str, limit: int) -> date:
+    """Tăng bộ đếm ngày nguyên tử, ném 429 khi đã đạt limit, trả ngày đã trừ.
 
-    Lượt vượt không làm tăng bộ đếm. Mỗi lượt được nhận tính một đơn vị, kể cả khi sau đó
-    gặp lỗi dịch vụ.
+    Lượt vượt không làm tăng bộ đếm. Mỗi lượt được nhận tính một đơn vị. Khi lượt kết thúc
+    bằng 503 hoặc 504, gọi `refund_daily_quota` với ngày trả về để hoàn lại đơn vị đó.
     """
+    usage_date = vietnam_today()
     row = connection.execute(
         """
         INSERT INTO chat_daily_usage (user_id, usage_date, request_count)
@@ -65,7 +66,7 @@ def consume_daily_quota(connection: DbConnection, *, user_id: str, limit: int) -
         WHERE chat_daily_usage.request_count < %s
         RETURNING request_count
         """,
-        (user_id, vietnam_today(), limit),
+        (user_id, usage_date, limit),
     ).fetchone()
     if row is None:
         raise ApiError(
@@ -74,3 +75,16 @@ def consume_daily_quota(connection: DbConnection, *, user_id: str, limit: int) -
             QUOTA_MESSAGE,
             headers={"Retry-After": str(seconds_until_next_vietnam_day())},
         )
+    return usage_date
+
+
+def refund_daily_quota(connection: DbConnection, *, user_id: str, usage_date: date) -> None:
+    """Hoàn một đơn vị quota đã trừ ở `usage_date`, không để bộ đếm xuống dưới 0."""
+    connection.execute(
+        """
+        UPDATE chat_daily_usage
+        SET request_count = request_count - 1
+        WHERE user_id = %s AND usage_date = %s AND request_count > 0
+        """,
+        (user_id, usage_date),
+    )

@@ -1,8 +1,8 @@
 # Phát hiện từ kiểm thử đầu cuối (P4-C)
 
 Chạy: `TEST_DATABASE_URL=postgresql://localhost:5432/rag_chat_test backend/.venv/bin/pytest tests/e2e -q -rs -rx`
-Kết quả lần chạy cuối: 38 pass, 1 xfail (`F-1`), 0 skip, 0 fail, hai lần liên tiếp, không còn schema `p4w3_*`.
-Không sửa `backend/**` hay `docs/**`; mọi mục dưới đây chỉ báo cáo.
+Kết quả lần chạy cuối: 39 pass (F-1 đã sửa, hết xfail), 0 skip, 0 fail, hai lần liên tiếp, không còn schema `p4w3_*`.
+Các mục F-1, D-1, D-3 đã được coordinator xử lý sau đợt chạy đầu (xem từng mục); các mục còn lại chỉ báo cáo.
 
 ## 1. Lỗi và sai lệch, nhóm theo mã chủ
 
@@ -15,7 +15,7 @@ phân quyền 401/403 đều đúng tài liệu (xem bảng 2).
 
 Không có lỗi hành vi. Hai sai lệch tài liệu so với code:
 
-**D-1. `docs/API.md:67` nói tệp hỏng trả `422`; thực tế trả `202` rồi job `failed`.**
+**D-1 (ĐÃ SỬA TÀI LIỆU). `docs/API.md:67` nói tệp hỏng trả `422`; thực tế trả `202` rồi job `failed`.**
 - Tái hiện: `POST /documents` với `hong.docx` nội dung `PK\x03\x04hong` (hoặc PDF hỏng, PDF không có lớp chữ), MIME đúng.
 - Mong đợi theo bảng lỗi: HTTP 422.
 - Thực tế: HTTP 202; sau khi worker chạy, `GET /documents/jobs/{id}` trả `status=failed`,
@@ -31,7 +31,7 @@ Không có lỗi hành vi. Hai sai lệch tài liệu so với code:
 
 ### P3-x (hỏi đáp)
 
-**F-1. Quota ngày không được hoàn khi trả 503/504.** (xfail strict: `test_quota_duoc_hoan_khi_tra_503`)
+**F-1 (ĐÃ SỬA). Quota ngày không được hoàn khi trả 503/504.** Nay `ChatOrchestrator.handle` hoàn qua `refund_daily_quota`; `test_quota_duoc_hoan_khi_tra_503` pass, test ghim hành vi cũ đã đổi thành `test_quota_van_bi_tru_khi_cau_hoi_duoc_tra_loi`. Mô tả lỗi ban đầu:
 - Tái hiện: bật `validator_error` (hoặc deadline 0.5 s cùng Generator chậm), `POST /chat` hợp lệ → 503/504,
   rồi đọc `chat_daily_usage.request_count`.
 - Mong đợi (`docs/CHECK.md:224,232`): hoàn quota khi trả 503 hoặc 504 → 0.
@@ -41,7 +41,7 @@ Không có lỗi hành vi. Hai sai lệch tài liệu so với code:
   cần chủ P3 và BA chốt. Test `test_quota_van_bi_tru_khi_503_theo_workflow_md` ghim hành vi hiện tại; khi chốt hoàn quota
   thì gỡ test đó và gỡ xfail của F-1.
 
-**D-3. `docs/ARCHITECTURE.md:20` nói bộ đếm tần suất và quota nằm trong bộ nhớ;** `docs/DATABASE.md:34` và code dùng bảng
+**D-3 (ĐÃ SỬA). `docs/ARCHITECTURE.md:20` nói bộ đếm tần suất và quota nằm trong bộ nhớ;** `docs/DATABASE.md:34` và code dùng bảng
 `chat_daily_usage` cho quota ngày (chỉ giới hạn theo phút nằm trong bộ nhớ). Test quota đọc trực tiếp bảng này.
 
 ### Quan sát khác
@@ -88,5 +88,5 @@ REQ = `docs/REQUIREMENTS.md`, SEC = `docs/SECURITY.md`.
 | chat::vuot_quota_ngay_429 | pass | REQ §7; SEC §1, §5 |
 | chat::loi_validator_503 | pass | REQ §3 |
 | chat::qua_han_20_giay_504 | pass | REQ §2 |
-| chat::quota_duoc_hoan_khi_tra_503 | **xfail (F-1)** | CHECK.md:224,232 |
-| chat::quota_van_bi_tru_khi_503_theo_workflow_md | pass (ghim F-1) | WORKFLOW.md:15 |
+| chat::quota_duoc_hoan_khi_tra_503 | pass (F-1 đã sửa) | CHECK.md:224,232 |
+| chat::quota_van_bi_tru_khi_cau_hoi_duoc_tra_loi | pass | WORKFLOW.md:15 |

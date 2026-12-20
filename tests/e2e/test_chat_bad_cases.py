@@ -176,10 +176,6 @@ def test_qua_han_20_giay_tra_504(env: Env) -> None:
     assert app.today_stats()["questions"] == 0
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="F-1: CHECK.md:224,232 yêu cầu hoàn quota khi 503/504; code vẫn trừ (throttle.py:56)",
-)
 def test_quota_duoc_hoan_khi_tra_503(app: E2EApp, env: Env) -> None:
     student = _setup(app, env)
     env.models.validator_error = True
@@ -190,11 +186,10 @@ def test_quota_duoc_hoan_khi_tra_503(app: E2EApp, env: Env) -> None:
     ) == [(0,)]
 
 
-def test_quota_van_bi_tru_khi_503_theo_workflow_md(app: E2EApp, env: Env) -> None:
-    """WORKFLOW.md:15 trừ quota trước pipeline; code không hoàn. Ghim hành vi hiện tại."""
+def test_quota_van_bi_tru_khi_cau_hoi_duoc_tra_loi(app: E2EApp, env: Env) -> None:
+    """Lượt kết thúc bình thường vẫn tính một đơn vị quota."""
     student = _setup(app, env)
-    env.models.validator_error = True
-    app.ask(student, Q_GRADUATE, expect=503)
+    app.ask(student, Q_GRADUATE)
     assert app.sql(
         "SELECT request_count FROM chat_daily_usage WHERE user_id = %s", (student.user_id,)
     ) == [(1,)]

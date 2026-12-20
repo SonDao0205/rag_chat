@@ -12,7 +12,7 @@ Luồng nghiệp vụ dựa trên mục 3.1–3.5 của [AICourse.md](AICourse.m
 
 ## 2. Luồng hỏi đáp trực tuyến
 
-API xác thực phiên, kiểm tra giới hạn tần suất và trừ quota cho lượt hỏi được chấp nhận trước khi chạy pipeline.
+API xác thực phiên, kiểm tra giới hạn tần suất và trừ quota cho lượt hỏi được chấp nhận trước khi chạy pipeline. Lượt kết thúc bằng `503` hoặc `504` được hoàn lại một đơn vị quota ngày.
 
 | Bước | Điều kiện và chuyển tiếp |
 | --- | --- |

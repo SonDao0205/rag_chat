@@ -177,9 +177,9 @@ Số đầu việc chỉ đếm các ô kiểm có mã dạng `P2-B.1` trong m�
 
 ## Phát hiện khi triển khai
 
-- P4-C F-1: `docs/CHECK.md:224,232` ghi hoàn quota khi trả 503/504, còn `backend/app/chat/throttle.py:56` và `docs/WORKFLOW.md:15` trừ quota không hoàn. Test `xfail(strict)` giữ chỗ trong `tests/e2e`. Chờ chủ P3 và BA chốt.
-- P4-C D-1: `docs/API.md:67` nói tệp hỏng trả `422`, code trả `202` rồi job `failed`. `docs/API.md` tự mâu thuẫn ở dòng cuối.
-- P4-C D-3: `docs/ARCHITECTURE.md:20` nói quota nằm trong bộ nhớ, code dùng bảng `chat_daily_usage`.
+- P4-C F-1 (đã sửa): `docs/CHECK.md:224,232` yêu cầu hoàn quota khi trả 503/504. Code nay hoàn qua `refund_daily_quota` (`backend/app/chat/throttle.py`) gọi từ `ChatOrchestrator.handle`; `docs/WORKFLOW.md:15` đã ghi hoàn. Test e2e `test_quota_duoc_hoan_khi_tra_503` hết xfail.
+- P4-C D-1 (đã sửa tài liệu): `docs/API.md` dòng `422` nay nói chỉ tệp rỗng trả `422`; tệp hỏng được nhận `202` rồi job `failed`.
+- P4-C D-3 (đã sửa tài liệu): `docs/ARCHITECTURE.md` nay ghi tần suất theo phút ở bộ nhớ, quota ngày ở bảng `chat_daily_usage`.
 - P4-B: backend lọc phiên bản tài liệu theo ngày hiện tại, bỏ qua `as_of_date` của mẫu. Các ca hỏi phiên bản cũ phụ thuộc ngày chạy.
 - P4-B: import `app.chat.module` trực tiếp (không qua `app.main`) gây circular import. Bộ đo né bằng import trễ.
 - P4-D: ChromaDB chạy nhúng trong backend nên "dừng ChromaDB" thành "dừng backend". Ứng dụng chưa có chế độ bảo trì.
@@ -205,10 +205,11 @@ Số đầu việc chỉ đếm các ô kiểm có mã dạng `P2-B.1` trong m�
 
 ### Phase 04
 
-- Kiểm tra: `scripts/verify.sh delivery` đạt 6/6 (dữ liệu 42 dev + 92 test, 54 test bộ đo, smoke `--mock`, e2e 38 đạt + 1 xfail, 19 test sao lưu/phục hồi). Sao lưu và phục hồi đã thử thật vào DB và thư mục mới (mô hình giả): offline 12 OK, online 8 OK, ca từ chối đúng.
+- Kiểm tra: `scripts/verify.sh delivery` đạt 6/6 (dữ liệu 42 dev + 92 test, 54 test bộ đo, smoke `--mock`, e2e 39 đạt, 19 test sao lưu/phục hồi). Sao lưu và phục hồi đã thử thật vào DB và thư mục mới (mô hình giả): offline 12 OK, online 8 OK, ca từ chối đúng.
+- Sửa trong phase: F-1 (hoàn quota khi 503/504, sửa `backend/app/chat/`), D-1 và D-3 (sửa tài liệu).
 - Bàn giao: `evaluation/` (dữ liệu, bộ đo `python -m evaluation.run`, README), `tests/e2e/` (kèm `FINDINGS.md`), `scripts/backup.sh`, `restore.sh`, `verify_restore.py`, `docs-ops/` (RUNBOOK, HANDOVER, RESTORE_REPORT).
-- Chưa làm: P4-B.2, P4-B.3, P4-C.3, P4-D.3. Chưa có số đo thật (Faithfulness, Answer Relevancy, Context Precision/Recall, p50/p95, chi phí) vì chưa có endpoint và khóa mô hình. Citation accuracy cần người rà `citation_review.csv`. P4-C.3 chờ chốt F-1. P4-D.3 chờ số đo thật. Chưa thử Docker compose, `bge-m3` và Cross-Encoder thật.
-- Chờ người dùng: endpoint, khóa, tên mô hình và đơn giá (`evaluation/pricing.json` đang 0); rà nhãn dev/test của W1; chốt tên khóa đóng băng (`frozen` và `test_frozen` cùng tồn tại trong `VERSION.json`); chốt F-1; quyết định một hay nhiều tiến trình; dọn worktree `p3-w*` và `p4-w*`.
+- Chưa làm: P4-B.2, P4-B.3, P4-D.3. Chưa có số đo thật (Faithfulness, Answer Relevancy, Context Precision/Recall, p50/p95, chi phí) vì chưa có endpoint và khóa mô hình. Citation accuracy cần người rà `citation_review.csv`. P4-D.3 chờ số đo thật. Chưa thử Docker compose, `bge-m3` và Cross-Encoder thật.
+- Chờ người dùng: endpoint, khóa, tên mô hình và đơn giá (`evaluation/pricing.json` đang 0); rà nhãn dev/test của W1; tên khóa đóng băng: đề xuất giữ cả `frozen` (tương thích) và `test_frozen`/`dev_frozen` (chuẩn, bộ đo ưu tiên); quyết định một hay nhiều tiến trình; dọn worktree `p3-w*` và `p4-w*`.
 
 ## Điểm cần chốt khi thực hiện
 

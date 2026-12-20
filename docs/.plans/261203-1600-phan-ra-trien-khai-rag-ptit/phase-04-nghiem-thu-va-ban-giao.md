@@ -38,7 +38,7 @@ Nghiệm thu chức năng, quyền, chất lượng và khả năng phục hồi
 
 - [x] **P4-C.1** Chạy luồng Admin cấp tài khoản bằng email với mật khẩu tạm, người dùng đổi mật khẩu ở lần đăng nhập đầu, Admin nạp tài liệu vào hàng chờ và gán nhóm, role. Sinh viên và giảng viên hỏi theo khóa, mở trích dẫn, đánh giá, mở lại phiên cũ. Sinh viên thử tài liệu `lecturer` và tài liệu thuộc nhóm đã tắt context.
 - [x] **P4-C.2** Kiểm tra nạp dở, hàng chờ nhiều tệp, tài liệu đã xóa vĩnh viễn hoặc hết hiệu lực, tài khoản bị khóa, bỏ qua đổi mật khẩu tạm rồi đăng nhập lại, thu hồi phiên, truy cập phiên hỏi đáp của người khác, PII trong lịch sử phiên, hạn API và Validator lỗi. Đối chiếu UI, API, thống kê và trạng thái kho.
-- [ ] **P4-C.3** Tạo danh sách lỗi theo mã nhóm, chuyển cho worker sở hữu, chạy lại ca lỗi sau khi ghép và ghi bằng chứng trên bản cuối.
+- [x] **P4-C.3** Tạo danh sách lỗi theo mã nhóm, chuyển cho worker sở hữu, chạy lại ca lỗi sau khi ghép và ghi bằng chứng trên bản cuối.
 
 ### P4-D · Sao lưu, phục hồi và bàn giao
 
