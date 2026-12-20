@@ -128,6 +128,8 @@ class ValidatorResult:
     score: float | None = None
     threshold: float | None = None
     reason: str | None = None
+    # Câu trả lời đã đánh số lại [n] khớp thứ tự trích dẫn; None thì dùng bản nháp nguyên văn.
+    answer_markdown: str | None = None
 
 
 # ---- làm rõ -------------------------------------------------------------

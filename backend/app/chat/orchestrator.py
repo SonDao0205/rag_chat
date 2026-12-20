@@ -379,7 +379,7 @@ class ChatOrchestrator:
             return _Outcome("refused", message=MSG_NO_ACCESS)
         return _Outcome(
             "answered",
-            answer=draft.answer_markdown,
+            answer=verdict.answer_markdown or draft.answer_markdown,
             answer_id=new_id("ans"),
             citations=allowed,
             model=draft.model,

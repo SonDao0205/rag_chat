@@ -23,6 +23,7 @@ from app.auth.principal import AuthPrincipal
 from app.auth.rate_limit import LoginRateLimiter
 from app.auth.router import router as auth_router
 from app.auth.service import AuthService
+from app.chat.module import CHAT_MODULE
 from app.core.config import Settings
 from app.core.modules import AppModule
 from app.documents.files.module import FILES_MODULE
@@ -78,4 +79,5 @@ PLATFORM_MODULES: list[AppModule] = [
     STATS_MODULE,
     DOCUMENTS_MODULE,
     FILES_MODULE,
+    CHAT_MODULE,
 ]

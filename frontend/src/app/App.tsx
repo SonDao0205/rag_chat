@@ -4,11 +4,11 @@ import { UsersPage } from "../admin/users/UsersPage";
 import { ChangePasswordPage } from "../auth/ChangePasswordPage";
 import { LandingRedirect, RequireAuth, RequireRole } from "../auth/guards";
 import { LoginPage } from "../auth/LoginPage";
+import { ChatPage } from "../chat";
 import { getAdminRoutes, getChatRoutes } from "./features";
 import { AdminLayout } from "./layouts/AdminLayout";
 import { ChatLayout } from "./layouts/ChatLayout";
 import { LoginLayout } from "./layouts/LoginLayout";
-import { Placeholder } from "./layouts/Placeholder";
 
 // Router lõi dựng ba khung bố cục. Màn của P1 nằm trong auth và admin/users.
 // Route tính năng khác lấy từ registry features.ts.
@@ -43,7 +43,7 @@ export function App() {
           </RequireAuth>
         }
       >
-        <Route index element={<Placeholder title="Hỏi đáp tài liệu" />} />
+        <Route index element={<ChatPage />} />
         {getChatRoutes().map((route) => (
           <Route key={route.path} path={route.path} element={route.element} />
         ))}

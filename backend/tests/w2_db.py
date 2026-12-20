@@ -20,6 +20,7 @@ from app.core.config import BACKEND_DIR
 from app.core.migrate import run_migrations
 
 SCHEMA_TABLES = (
+    "chat_clarifications",
     "chat_feedback",
     "chat_messages",
     "chat_sessions",

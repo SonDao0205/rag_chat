@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Collection
+from collections.abc import Collection, Sequence
 from dataclasses import replace
 from datetime import date
 from typing import Protocol
@@ -24,9 +24,7 @@ DEFAULT_TOP_K = 5
 
 
 class DenseSearcher(Protocol):
-    def search(
-        self, query: str, version_ids: Collection[str], top_k: int = 10
-    ) -> list[DenseHit]: ...
+    def search(self, query: str, version_ids: Sequence[str], top_k: int = 10) -> list[DenseHit]: ...
 
 
 class Bm25Searcher(Protocol):

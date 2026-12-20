@@ -119,6 +119,8 @@ Màn hình trong `design/` quyết định bố cục, thành phần, màu, ki�
 - 2026-12-19 — Hợp đồng `chat.*` (10 tệp) được coi là đã duyệt theo yêu cầu "tạo nhánh và viết spec", chuyển `approved`. Ba tệp `chat.feedback`, `chat.internal.generator_draft`, `chat.internal.validator_result` nâng `0.1.0` lên `1.0.0`; `interfaces.md` đã đồng bộ. `check_contracts` đạt 32 hợp đồng. Thêm vào `Settings` và `.env.example`: `CHAT_DEADLINE_SECONDS=20`, `CHAT_RATE_LIMIT_PER_MINUTE=10`, `CHAT_DAILY_QUOTA=100`, `CHAT_HISTORY_RETENTION_DAYS=90`, `CLARIFICATION_TTL_MINUTES=30`, `RETRIEVAL_TAU1=0.5`, `VALIDATOR_TAU2=0.8`, `MODEL_REQUEST_TIMEOUT_SECONDS=15`, `MODEL_MAX_RETRIES=1`, ba biến `*_FALLBACK_MODEL`. Các giá trị này là mặc định do coordinator đề xuất, chưa phải ngưỡng nghiệm thu. Đăng ký đích `chat` trong `scripts/verify.sh`.
 - 2026-12-19 — Phân công: W1 = P3-A + P3-B + P3-F, W2 = P3-C + P3-D + P3-E, W3 = P3-G, W4 = P3-H. Coordinator giữ phần ghép: `main.py`, `modules.py`, `platform.py`, thứ tự migration (chat bắt đầu từ `0007`), `verify.sh`, `requirements.txt`, `App.tsx`. Thứ tự ghép W1, W2, W3, W4. Kiểm thử dùng phản hồi mô hình giả lập vì endpoint thật chưa xác minh. Nghiệm thu trên endpoint thật và chính sách dữ liệu của endpoint còn chờ người dùng xác nhận.
 
+- 2026-12-20 — Phase 03 ghép xong trên `phase/03-chat`, người dùng duyệt các điểm lệch nhỏ, chuyển sang commit và mở PR.
+
 ## Các phase
 
 Số đầu việc chỉ đếm các ô kiểm có mã dạng `P2-B.1` trong mục **Đầu việc**. Các bước nghiệm thu và điều kiện ghép nằm ngoài số đếm.
@@ -182,6 +184,14 @@ Chưa có kết quả triển khai.
 ## Kết quả và bàn giao
 
 Điền sau triển khai, gồm kết quả kiểm tra, sai lệch đã được duyệt và phần cần theo dõi.
+
+### Phase 03
+
+- Kiểm tra: backend `ruff`, `mypy app`, `pytest tests` đạt (khoảng 500 test, gồm `tests/chat/test_integration.py` chạy chuỗi thật với mô hình và chỉ mục giả). Frontend `lint`, `typecheck`, `test` (101), `build` đạt. `scripts/verify.sh chat` đạt.
+- Ghép: `app/chat/backends.py` nối Protocol của W3 với kiểu của W1 và W2. `app/chat/module.py` đăng ký module và dọn nền mỗi giờ. Retriever dùng chung chỉ mục với module tài liệu qua `app.state.document_indexer`.
+- Sai lệch đã được người dùng duyệt (2026-12-20): `supplement` là chuỗi tự do. Feedback trả `404` cho cả không tồn tại lẫn của người khác. Rating không hữu ích là `not_helpful`. `[n]` trong câu trả lời được đánh số lại theo `citations`. `request_id` không có tiền tố `req_`.
+- Hạn chế: giới hạn theo phút nằm trong bộ nhớ, chỉ đúng với một tiến trình. Cross-Encoder `BAAI/bge-reranker-v2-m3` nạp lười, chưa kiểm chứng tải được. `evaluate.py` mới chạy `--mock`. Chưa so sánh trực quan UI với `design/client.html`.
+- Chờ người dùng: endpoint mô hình thật `http://monback-server:13765/v1` (xác thực, định danh mô hình, chính sách dữ liệu) và nghiệm thu giá trị mặc định (10 lượt/phút, 100 lượt/ngày, TTL làm rõ 30 phút, τ1=0.5, τ2=0.8, timeout 15s, deadline 20s).
 
 ## Điểm cần chốt khi thực hiện
 
