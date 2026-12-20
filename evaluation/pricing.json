@@ -1,0 +1,10 @@
+{
+  "currency": "USD",
+  "unit_tokens": 1000000,
+  "note": "chưa có đơn giá — điền giá trên mỗi 1.000.000 token cho từng vai trò rồi chạy lại",
+  "roles": {
+    "planner": { "input": 0, "output": 0 },
+    "generator": { "input": 0, "output": 0 },
+    "validator": { "input": 0, "output": 0 }
+  }
+}

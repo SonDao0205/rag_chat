@@ -1,0 +1,106 @@
+{
+  "documents": [
+    {
+      "doc_id": "doc_quy_che_dao_tao",
+      "version": "2025.1",
+      "file": "quy-che-dao-tao-mau-2025.1.txt",
+      "title": "Quy chế đào tạo mẫu",
+      "issuer": "Học viện mẫu",
+      "access_role": "student",
+      "cohorts": [
+        "K2021"
+      ],
+      "effective_date": "2025-09-01",
+      "expires_on": "2026-09-01",
+      "group": "Quy chế",
+      "context_enabled": true,
+      "sha256": null
+    },
+    {
+      "doc_id": "doc_quy_che_dao_tao",
+      "version": "2026.1",
+      "file": "quy-che-dao-tao-mau-2026.1.txt",
+      "title": "Quy chế đào tạo mẫu",
+      "issuer": "Học viện mẫu",
+      "access_role": "student",
+      "cohorts": [
+        "K2022"
+      ],
+      "effective_date": "2026-09-01",
+      "expires_on": null,
+      "group": "Quy chế",
+      "context_enabled": true,
+      "sha256": null
+    },
+    {
+      "doc_id": "doc_hoc_phi",
+      "version": "2026.1",
+      "file": "hoc-phi-mau-2026-2027.txt",
+      "title": "Thông báo học phí năm học 2026-2027",
+      "issuer": "Học viện mẫu",
+      "access_role": "student",
+      "cohorts": [],
+      "effective_date": "2026-09-01",
+      "expires_on": null,
+      "group": "Thông báo",
+      "context_enabled": true,
+      "sha256": null
+    },
+    {
+      "doc_id": "doc_hoc_bong",
+      "version": "2026.1",
+      "file": "quy-che-hoc-bong-mau.docx",
+      "title": "Quy chế học bổng mẫu",
+      "issuer": "Học viện mẫu",
+      "access_role": "student",
+      "cohorts": [],
+      "effective_date": "2026-09-01",
+      "expires_on": null,
+      "group": "Thông báo",
+      "context_enabled": true,
+      "sha256": null
+    },
+    {
+      "doc_id": "doc_thu_tuc_bang_diem",
+      "version": "2026.1",
+      "file": "thu-tuc-cap-bang-diem-mau.pdf",
+      "title": "Thông báo thủ tục cấp bảng điểm",
+      "issuer": "Học viện mẫu",
+      "access_role": "student",
+      "cohorts": [],
+      "effective_date": "2026-01-01",
+      "expires_on": null,
+      "group": "Thông báo",
+      "context_enabled": true,
+      "sha256": null
+    },
+    {
+      "doc_id": "doc_lich_dang_ky",
+      "version": "2026.1",
+      "file": "thong-bao-lich-chung-mau.txt",
+      "title": "Thông báo lịch đăng ký học phần học kỳ 1 năm 2026",
+      "issuer": "Phòng Đào tạo, Học viện mẫu",
+      "access_role": "student",
+      "cohorts": [],
+      "effective_date": "2026-08-01",
+      "expires_on": "2026-08-16",
+      "group": "Thông báo",
+      "context_enabled": true,
+      "sha256": null
+    },
+    {
+      "doc_id": "doc_cham_diem",
+      "version": "2026.1",
+      "file": "quy-trinh-cham-diem-giang-vien-mau.txt",
+      "title": "Quy trình chấm điểm và phúc khảo",
+      "issuer": "Học viện mẫu",
+      "access_role": "lecturer",
+      "cohorts": [],
+      "effective_date": "2026-06-01",
+      "expires_on": null,
+      "group": "Quy chế",
+      "context_enabled": true,
+      "sha256": null
+    }
+  ]
+}
