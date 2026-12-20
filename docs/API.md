@@ -13,7 +13,7 @@ Hợp đồng ở mức thiết kế. Các thay đổi về mã làm rõ, khóa 
 | `GET /admin/stats` | Admin | Trả số liệu tài khoản, tài liệu, bộ đếm theo ngày và trạng thái bộ thu thập. |
 | `POST /chat` | Tài khoản đã xác thực | Nhận `question` hoặc `clarification_id` và `supplement`. Có thể gửi `session_id`. Trả kết quả nghiệp vụ cùng mã phiên trong ngân sách 20 giây. |
 | `GET /chat/sessions`, `GET /chat/sessions/{session_id}` | Chủ tài khoản | Liệt kê phiên của người gọi, có thể tìm tên qua `q`, hoặc lấy chi tiết một phiên. Phiên vắng mặt hoặc thuộc tài khoản khác trả `404 session_not_found`. |
-| `PUT /chat/answers/{answer_id}/feedback` | Người nhận câu trả lời | Gửi hoặc cập nhật đánh giá với `rating` và lý do tùy chọn. Thành công trả `204`. |
+| `PUT /chat/answers/{answer_id}/feedback` | Người nhận câu trả lời | Gửi hoặc cập nhật đánh giá với `rating` (`helpful` hoặc `not_helpful`) và lý do tùy chọn. Thành công trả `204`. Câu trả lời không tồn tại hoặc của người khác trả `404`. |
 | `GET /documents`, `GET /documents/{doc_id}/versions` | Admin | Liệt kê tài liệu và lịch sử phiên bản, gồm hiệu lực, tình trạng nạp và khả năng truy xuất. |
 | `POST /documents` | Admin | Nhận multipart tối đa 30 MB mỗi tệp, cùng metadata phiên bản, phạm vi khóa, `group_id`, `access_role` và `context_enabled` khi tạo tài liệu. `cohorts` rỗng áp dụng chung. Tác vụ mới trả `202` với `job_id`, `status` và `queue_position`. |
 | `GET /documents/jobs/{job_id}` | Admin | Trả `200` với trạng thái `queued`, `processing`, `ready` hoặc `failed`. Vị trí hàng chờ tính từ 1, gồm tác vụ đang chạy. Tác vụ kết thúc trả vị trí `null`. |
@@ -42,7 +42,7 @@ Ví dụ người dùng gửi `{"question":"Điều kiện tốt nghiệp là g�
 
 Một trích dẫn gồm `citation_id`, `doc_id`, `version`, `chunk_id`, `title`, `effective_date`, `expires_on` nếu có, `excerpt` và vị trí nguồn. Nếu tệp đã duyệt có thể mở, trả thêm `file_url` dạng đường dẫn tương đối, ví dụ `/uploads/tailieu.pdf`, được tạo từ đường dẫn lưu trong PostgreSQL. Frontend ghép với origin backend đã cấu hình và mở bằng liên kết thông thường. PDF và TXT được phục vụ để trình duyệt hiển thị trực tiếp. Khả năng hiển thị DOCX gốc phụ thuộc trình duyệt. [Quy tắc trích dẫn](DATABASE.md#3-siêu-dữ-liệu-và-trích-dẫn)
 
-Frontend hiển thị đang xử lý trong lúc chờ một phản hồi. Đọc `status` trong HTTP `200`, hiển thị `503` khi dịch vụ không khả dụng, `504` khi quá hạn và `429` cùng thời gian chờ theo `Retry-After`. Chỉ trả nội dung sau khi Validator chấp nhận.
+Frontend hiển thị đang xử lý trong lúc chờ một phản hồi. Đọc `status` trong HTTP `200`, hiển thị `503` khi dịch vụ không khả dụng, `504` khi quá hạn và `429` cùng thời gian chờ theo `Retry-After`. Chỉ trả nội dung sau khi Validator chấp nhận. Số `[n]` trong `answer` là số thứ tự trong `citations` (1..k, đúng thứ tự `citation_id`), không phải số thứ tự nguồn đưa cho Generator. Nguồn không còn trong `citations` bị bỏ khỏi câu trả lời. `supplement` là chuỗi tự do. `request_id` là chuỗi hex ngẫu nhiên không có tiền tố.
 
 ## API mô hình do người dùng cung cấp
 

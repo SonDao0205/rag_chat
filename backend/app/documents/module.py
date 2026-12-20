@@ -61,6 +61,7 @@ async def _setup(app: FastAPI) -> None:
     app.state.catalog_service = CatalogService()
     app.state.uploaded_file_catalog = PostgresUploadedFileCatalog(app.state.db_pool)
     app.state.ingestion_service = service
+    app.state.document_indexer = indexer
     app.state.ingestion_worker = worker
     previous: StatsService | None = getattr(app.state, "stats_service", None)
     collectors = previous.collectors if previous is not None else None
