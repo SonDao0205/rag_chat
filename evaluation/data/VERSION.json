@@ -1,0 +1,12 @@
+{
+  "dataset_version": "1.0.0",
+  "frozen": true,
+  "dev_frozen": false,
+  "test_frozen": true,
+  "frozen_at": "2026-12-20",
+  "sha256": {
+    "dev": "5a1af4f338fc8acb44aa06b5fbee54d020280788c0e8e87f1b15e0c43d9e9368",
+    "test": "2483021f79424440fb960ec0eba08d8ca4349ee1e4a49dc146b804222d1631b1",
+    "corpus_manifest": "ce2fe41b9f1839a90a21a6c6304ae36fb4174d78dd9610f13614adc59bf7ca00"
+  }
+}

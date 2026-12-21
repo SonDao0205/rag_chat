@@ -1,0 +1,227 @@
+{
+  "manifest_version": "1.0.0",
+  "documents": [
+    {
+      "doc_id": "doc_quy_che_dao_tao",
+      "version": "2025.1",
+      "file": "fixtures/documents/files/quy-che-dao-tao-mau-2025.1.txt",
+      "access_role": "student",
+      "cohorts": [
+        "K2021"
+      ],
+      "effective_date": "2025-09-01",
+      "expires_on": "2026-09-01",
+      "group": "quy_che",
+      "context_enabled": true,
+      "sha256": "0c8d778bafce61237c9b07a1c12b1744b040cef8995b2d4a521282671148427e"
+    },
+    {
+      "doc_id": "doc_quy_che_dao_tao",
+      "version": "2026.1",
+      "file": "fixtures/documents/files/quy-che-dao-tao-mau-2026.1.txt",
+      "access_role": "student",
+      "cohorts": [
+        "K2022"
+      ],
+      "effective_date": "2026-09-01",
+      "expires_on": null,
+      "group": "quy_che",
+      "context_enabled": true,
+      "sha256": "a0bb29e7ebb6ae55e32b1f8f10e43feed99ae3babe1bd0f4a6cc6b986d26d655"
+    },
+    {
+      "doc_id": "doc_hoc_phi",
+      "version": "2025.1",
+      "file": "evaluation/data/corpus/hoc-phi-mau-2025-2026.txt",
+      "access_role": "student",
+      "cohorts": [],
+      "effective_date": "2025-09-01",
+      "expires_on": "2026-09-01",
+      "group": "hoc_phi",
+      "context_enabled": true,
+      "sha256": "3a8529a448518e2afae414f7309d4700dc1a9f542ace034d141751d0cee51a0c"
+    },
+    {
+      "doc_id": "doc_hoc_phi",
+      "version": "2026.1",
+      "file": "fixtures/documents/files/hoc-phi-mau-2026-2027.txt",
+      "access_role": "student",
+      "cohorts": [],
+      "effective_date": "2026-09-01",
+      "expires_on": null,
+      "group": "hoc_phi",
+      "context_enabled": true,
+      "sha256": "f7e003ed6cbaf79b6a97b6dabac1be755e237ad4d8b34219aa00ca8a470469ba"
+    },
+    {
+      "doc_id": "doc_hoc_bong",
+      "version": "2025.1",
+      "file": "evaluation/data/corpus/quy-che-hoc-bong-mau-2025.1.docx",
+      "access_role": "student",
+      "cohorts": [],
+      "effective_date": "2025-09-01",
+      "expires_on": "2026-09-01",
+      "group": "hoc_bong",
+      "context_enabled": true,
+      "sha256": "f54b3b882014f7c7aeb9927998ad9c9d0acf2aa220bf6af96e9b5fe764314ccf"
+    },
+    {
+      "doc_id": "doc_hoc_bong",
+      "version": "2026.1",
+      "file": "fixtures/documents/files/quy-che-hoc-bong-mau.docx",
+      "access_role": "student",
+      "cohorts": [],
+      "effective_date": "2026-09-01",
+      "expires_on": null,
+      "group": "hoc_bong",
+      "context_enabled": true,
+      "sha256": "4cb89a08b8180a66476cbbba3278871722fdf39bcf71cb8268c395c1656927e8"
+    },
+    {
+      "doc_id": "doc_hoc_bong_doanh_nghiep",
+      "version": "2026.1",
+      "file": "evaluation/data/corpus/hoc-bong-doanh-nghiep-k2023.docx",
+      "access_role": "student",
+      "cohorts": [
+        "K2023"
+      ],
+      "effective_date": "2026-09-01",
+      "expires_on": "2026-12-01",
+      "group": "hoc_bong",
+      "context_enabled": true,
+      "sha256": "bc56b4739b6f5022fdf6e071b806462b3ae005531ecc8b8a3a5bc54babce3536"
+    },
+    {
+      "doc_id": "doc_thu_tuc_bang_diem",
+      "version": "2026.1",
+      "file": "fixtures/documents/files/thu-tuc-cap-bang-diem-mau.pdf",
+      "access_role": "student",
+      "cohorts": [],
+      "effective_date": "2026-01-01",
+      "expires_on": null,
+      "group": "thu_tuc",
+      "context_enabled": true,
+      "sha256": "bd40c209b5034facdb6402a037a266b7faf8f7df7ee2302e57ab84fd7c6932b1"
+    },
+    {
+      "doc_id": "doc_thu_tuc_xac_nhan",
+      "version": "2026.1",
+      "file": "evaluation/data/corpus/thu-tuc-xac-nhan-sinh-vien-mau.txt",
+      "access_role": "student",
+      "cohorts": [],
+      "effective_date": "2026-01-01",
+      "expires_on": null,
+      "group": "thu_tuc",
+      "context_enabled": true,
+      "sha256": "4a41106e7778a3025bc7ebb1d84556f2406502561a5d0de4c58f1058e1dc1b8a"
+    },
+    {
+      "doc_id": "doc_huong_dan_dang_ky",
+      "version": "2026.1",
+      "file": "evaluation/data/corpus/huong-dan-dang-ky-hoc-phan-mau.pdf",
+      "access_role": "student",
+      "cohorts": [],
+      "effective_date": "2026-01-01",
+      "expires_on": null,
+      "group": "thu_tuc",
+      "context_enabled": true,
+      "sha256": "a51120231dd02a3dfafe3f0318adad554c3504fd91f8c3a1e4b305693cc7c996"
+    },
+    {
+      "doc_id": "doc_lich_dang_ky",
+      "version": "2026.1",
+      "file": "fixtures/documents/files/thong-bao-lich-chung-mau.txt",
+      "access_role": "student",
+      "cohorts": [],
+      "effective_date": "2026-08-01",
+      "expires_on": "2026-08-16",
+      "group": "thong_bao",
+      "context_enabled": true,
+      "sha256": "06ea09598da22eb6cfdcd1e949ba8de149c19d9a2b0d5a7b1b245fc77e6f4cba"
+    },
+    {
+      "doc_id": "doc_nop_hoc_phi_hk1",
+      "version": "2026.1",
+      "file": "evaluation/data/corpus/thong-bao-nop-hoc-phi-hk1-2026.txt",
+      "access_role": "student",
+      "cohorts": [],
+      "effective_date": "2026-09-01",
+      "expires_on": "2026-10-16",
+      "group": "thong_bao",
+      "context_enabled": true,
+      "sha256": "b29ef762f47ecef7242c32980a5e9a149a38a01a58949cf5781178e95c89611d"
+    },
+    {
+      "doc_id": "doc_quy_che_thi",
+      "version": "2026.1",
+      "file": "evaluation/data/corpus/quy-che-thi-mau-2026.1.txt",
+      "access_role": "student",
+      "cohorts": [],
+      "effective_date": "2026-06-01",
+      "expires_on": null,
+      "group": "quy_che",
+      "context_enabled": true,
+      "sha256": "41ebd4f70a9720350381879bbd483c7dbe0832c0d9160c779f7f26c9e71cac31"
+    },
+    {
+      "doc_id": "doc_quy_dinh_hoc_lai",
+      "version": "2026.1",
+      "file": "evaluation/data/corpus/quy-dinh-hoc-lai-cai-thien-mau.txt",
+      "access_role": "student",
+      "cohorts": [],
+      "effective_date": "2026-01-01",
+      "expires_on": null,
+      "group": "quy_che",
+      "context_enabled": true,
+      "sha256": "6d70b9937ae1c971a6a2bf88b36d0cec1b01466d700b8fbebc3208ec8464747a"
+    },
+    {
+      "doc_id": "doc_chuan_ngoai_ngu",
+      "version": "2026.1",
+      "file": "evaluation/data/corpus/chuan-ngoai-ngu-dau-ra-mau.txt",
+      "access_role": "student",
+      "cohorts": [],
+      "effective_date": "2026-01-01",
+      "expires_on": null,
+      "group": "quy_che",
+      "context_enabled": true,
+      "sha256": "3ed98fe3499f95b54bd204a053b9659214a0a752fd35826d947a2c306b32c4d8"
+    },
+    {
+      "doc_id": "doc_cham_diem",
+      "version": "2026.1",
+      "file": "fixtures/documents/files/quy-trinh-cham-diem-giang-vien-mau.txt",
+      "access_role": "lecturer",
+      "cohorts": [],
+      "effective_date": "2026-06-01",
+      "expires_on": null,
+      "group": "giang_vien",
+      "context_enabled": true,
+      "sha256": "09ca6945f4dd8ded051622960f6eccdbdb1f4d362c8917503f41349429446112"
+    },
+    {
+      "doc_id": "doc_huong_dan_giang_vien",
+      "version": "2026.1",
+      "file": "evaluation/data/corpus/huong-dan-giang-vien-nhap-diem-mau.txt",
+      "access_role": "lecturer",
+      "cohorts": [],
+      "effective_date": "2026-06-01",
+      "expires_on": null,
+      "group": "giang_vien",
+      "context_enabled": true,
+      "sha256": "d252ea0163bead77e2c03fb2b25a21b7238547ded78ef8adf3a2d0c55a56f758"
+    },
+    {
+      "doc_id": "doc_du_thao_hoc_phi",
+      "version": "2027.0",
+      "file": "evaluation/data/corpus/du-thao-hoc-phi-2027-2028.txt",
+      "access_role": "student",
+      "cohorts": [],
+      "effective_date": "2026-10-01",
+      "expires_on": null,
+      "group": "du_thao",
+      "context_enabled": false,
+      "sha256": "ca9936b5d57f1dae3513a6097c3dbd357d012b8da385db3ebee798ebea884817"
+    }
+  ]
+}

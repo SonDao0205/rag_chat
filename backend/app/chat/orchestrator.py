@@ -16,7 +16,7 @@ import asyncio
 import logging
 from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any, Final
 
 from app.accounts import role_meets
@@ -45,7 +45,7 @@ from app.chat.ports import (
 )
 from app.chat.sessions.service import AssistantRecord, SessionService
 from app.chat.stats import count_question
-from app.chat.throttle import ChatRateLimiter, consume_daily_quota
+from app.chat.throttle import ChatRateLimiter, consume_daily_quota, refund_daily_quota
 from app.core.errors import ApiError
 from app.core.timestamps import format_iso_utc, utc_now
 
@@ -152,7 +152,7 @@ class ChatOrchestrator:
             question = history_question = self._pii.scrub(turn.question or "")
 
         try:
-            await self.db.run(
+            usage_date = await self.db.run(
                 lambda c: consume_daily_quota(c, user_id=principal.user_id, limit=self._daily_quota)
             )
         except BaseException:
@@ -164,7 +164,9 @@ class ChatOrchestrator:
         deadline = Deadline(self._deadline_seconds)
         try:
             outcome = await self._run(principal, question, resolved_session, deadline)
-        except BaseException:
+        except BaseException as exc:
+            if isinstance(exc, ApiError) and exc.status_code in (503, 504):
+                await self._refund_quota(principal.user_id, usage_date)
             if claimed is not None:
                 await self._release(claimed)
             raise
@@ -172,6 +174,15 @@ class ChatOrchestrator:
             await self._complete(claimed)
         await self._persist(principal, resolved_session, history_question, outcome)
         return self._body(resolved_session, outcome)
+
+    async def _refund_quota(self, user_id: str, usage_date: date) -> None:
+        """Hoàn quota khi lượt kết thúc bằng 503 hoặc 504; lỗi hoàn không che lỗi gốc."""
+        try:
+            await self.db.run(
+                lambda c: refund_daily_quota(c, user_id=user_id, usage_date=usage_date)
+            )
+        except Exception as exc:
+            logger.warning("Không hoàn được quota: %s", type(exc).__name__)
 
     # ---- làm rõ ----------------------------------------------------------
 

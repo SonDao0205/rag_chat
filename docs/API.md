@@ -64,7 +64,7 @@ Base URL đã gồm tiền tố `/v1`. Cần xác nhận từ môi trường ch�
 | `409` | Xung đột phiên bản, ngày công bố, trạng thái tài liệu hoặc mã làm rõ đang được xử lý. |
 | `413` | Tệp vượt giới hạn upload. |
 | `415` | Kiểu tệp không được hỗ trợ. |
-| `422` | Dữ liệu đầu vào không hợp lệ, hoặc tệp đúng kiểu nhưng hỏng hay không có văn bản đọc được. |
+| `422` | Dữ liệu đầu vào không hợp lệ, hoặc tệp rỗng. Tệp đúng kiểu nhưng hỏng hay không có văn bản đọc được được nhận (`202`), rồi tác vụ nạp kết thúc `failed` kèm lỗi. |
 | `429` | Vượt giới hạn tần suất hoặc quota của ứng dụng. Trả `Retry-After` tính bằng giây. |
 | `503` | `service_unavailable` khi phụ thuộc cần thiết vẫn lỗi sau fallback và request còn thời gian. |
 | `504` | `deadline_exceeded` khi request hỏi đáp hết ngân sách 20 giây. |
