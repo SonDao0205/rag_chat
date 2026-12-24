@@ -40,6 +40,7 @@ THRESHOLDS: tuple[Threshold, ...] = (
     Threshold("context_recall", "Context Recall", 0.75, ">="),
     Threshold("citation_accuracy", "Trích dẫn đúng", 0.95, ">=", proposed=True),
     Threshold("correct_refusal_rate", "Từ chối đúng", 0.90, ">="),
+    Threshold("false_refusal_rate", "Từ chối nhầm", 0.10, "<", proposed=True),
     Threshold("latency_p50_direct_s", "Độ trễ p50 (nhóm direct)", 4.5, "<=", "giây"),
     Threshold("latency_p95_all_s", "Độ trễ p95 (toàn bộ)", 10.0, "<=", "giây"),
     Threshold("error_rate", "Tỷ lệ lỗi kỹ thuật", 0.01, "<"),
