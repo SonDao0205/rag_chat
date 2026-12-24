@@ -1,6 +1,6 @@
 # Bàn giao hệ thống hỏi đáp tài liệu PTIT
 
-Trạng thái ngày 2026-12-24: **bàn giao phần cục bộ; chưa nghiệm thu thật**. Người dùng chốt không gọi mô hình hay judge thật trong lượt này. P4-B.2, P4-B.3 và P4-D.3 vẫn mở. Mọi kết quả "đạt" dưới đây dùng mô hình giả và dữ liệu mẫu tự soạn; chúng không chứng minh chất lượng trả lời.
+Trạng thái ngày 2026-12-24: **MVP sẵn sàng bàn giao để tự chạy thử; chưa nghiệm thu thật**. "Sẵn sàng" chỉ áp dụng cho phạm vi mã và đường cài đặt local đã rà tĩnh. Lượt này không chạy ứng dụng, test, Docker hay mô hình, nên chưa có kết quả runtime nào; người dùng chốt tự chạy thử. Cách cài, chạy và checklist tự thử nằm ở [README](../README.md#chạy-thử-mvp-trên-máy-cá-nhân). P4-B.2, P4-B.3 và P4-D.3 vẫn mở. Mọi kết quả "đạt" dưới đây là của các lượt trước, dùng mô hình giả và dữ liệu mẫu tự soạn; chúng không chứng minh chất lượng trả lời.
 
 ## 1. Gói bàn giao
 
@@ -19,9 +19,9 @@ Trạng thái ngày 2026-12-24: **bàn giao phần cục bộ; chưa nghiệm th
 ## 2. Điều kiện môi trường để chạy đúng
 
 - Một tiến trình duy nhất (`uvicorn --workers 1`): giới hạn theo phút nằm trong bộ nhớ (quota ngày lưu ở bảng `chat_daily_usage` của PostgreSQL), ChromaDB nhúng.
-- API mô hình: `MODEL_API_BASE_URL`, `MODEL_API_KEY`; `PLANNER_MODEL`, `GENERATOR_MODEL`, `VALIDATOR_MODEL`, `EVALUATOR_MODEL` và `*_FALLBACK_MODEL`. Chưa có thì hỏi đáp không chạy được; bộ kiểm hạ tầng dùng mô hình giả. Ngày 2026-12-24 các biến này và `EVAL_JUDGE_*` đều chưa có trong môi trường, không có `backend/.env`; endpoint, tên mô hình và quyền gửi dữ liệu chờ người dùng.
+- API mô hình, bắt buộc để hỏi đáp: `MODEL_API_BASE_URL`, `MODEL_API_KEY`, `PLANNER_MODEL`, `GENERATOR_MODEL`, `VALIDATOR_MODEL`. `*_FALLBACK_MODEL` là tùy chọn. `EVAL_JUDGE_*` chỉ dùng khi nghiệm thu bằng Ragas; `EVALUATOR_MODEL` có trong cấu hình nhưng ứng dụng không gọi. Sản phẩm không có chế độ mô hình giả; bộ kiểm hạ tầng tự dùng mô hình giả. Lần kiểm sẵn sàng ngày 2026-12-24 chưa có biến mô hình, `EVAL_JUDGE_*` hay `backend/.env`; endpoint, tên mô hình và quyền gửi dữ liệu do người dùng quyết định.
 - Tải được `BAAI/bge-m3` và `BAAI/bge-reranker-v2-m3` (cần mạng hoặc cache Hugging Face; máy bàn giao chưa có cache).
-- Thư mục `UPLOADS_DIR`, `TEMP_DIR`, `CHROMA_PATH` bền vững, nằm ngoài repo, nằm trong lịch sao lưu.
+- Thư mục `UPLOADS_DIR`, `TEMP_DIR`, `CHROMA_PATH` bền vững, nằm ngoài repo, nằm trong lịch sao lưu. Riêng tự chạy thử trên máy cá nhân dùng mặc định `backend/.var/` được.
 - Bảo mật: đặt `AUTH_JWT_SECRET` riêng, `AUTH_COOKIE_SECURE=true` khi chạy HTTPS, `CORS_ALLOWED_ORIGINS` đúng origin frontend. Không commit `.env`.
 - Ngưỡng: `RETRIEVAL_TAU1`, `VALIDATOR_TAU2` phải là giá trị đã chốt trên tập phát triển. Chưa chốt: `backend/.env.example` để 0.5 và 0.8 là giá trị mặc định, chưa chạy dev thật.
 - `CHAT_HISTORY_RETENTION_DAYS=90`.
@@ -73,7 +73,7 @@ Cả 134 mẫu có `as_of_date`, nhưng backend lọc phiên bản theo ngày hi
 
 ### Điều kiện còn thiếu để nghiệm thu thật
 
-Khóa và cấu hình gửi qua kênh bí mật, không đưa vào git, báo cáo hay tin nhắn điều phối.
+Khóa và cấu hình gửi qua kênh bí mật, không đưa vào git, báo cáo hay tin nhắn điều phối. Danh sách dưới là điều kiện nghiệm thu; tự chạy thử chỉ cần mục 1, quyền gửi dữ liệu tới endpoint mô hình (mục 3) và tải hai mô hình (mục 5). Người dùng tự điền `backend/.env`.
 
 1. `MODEL_API_BASE_URL`, `MODEL_API_KEY`, `PLANNER_MODEL`, `GENERATOR_MODEL`, `VALIDATOR_MODEL` (mô hình dự phòng nếu dùng).
 2. `EVAL_JUDGE_BASE_URL`, `EVAL_JUDGE_API_KEY`, `EVAL_JUDGE_MODEL`, `EVAL_JUDGE_EMBEDDING_MODEL`.
