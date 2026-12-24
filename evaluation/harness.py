@@ -29,6 +29,7 @@ from app.main import create_app
 from app.models import HttpModelClient, ModelClient
 from app.retrieval import LexicalFakeReranker
 from fastapi.testclient import TestClient
+from pydantic import SecretStr
 
 from evaluation.config import EVAL_OVERRIDES
 from evaluation.dataset import Dataset, DatasetError, ManifestDoc, Persona
@@ -136,7 +137,8 @@ def _build_settings(base: Settings | None, dsn: str, workdir: Path, *, mock: boo
         "chroma_path": workdir / "chroma",
         "temp_dir": workdir / "tmp",
         "uploads_dir": workdir / "uploads",
-        "auth_jwt_secret": JWT_SECRET,
+        # `model_copy` không validate, nên phải truyền đúng kiểu SecretStr.
+        "auth_jwt_secret": SecretStr(JWT_SECRET),
         **EVAL_OVERRIDES,
     }
     if base is not None:
