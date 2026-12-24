@@ -171,7 +171,7 @@ def test_qua_han_20_giay_tra_504(env: Env) -> None:
     late = app.ask(student, Q_GRADUATE, expect=504)
     assert late.json()["code"] == "deadline_exceeded"
     assert set(late.json()) == {"code", "message", "request_id"}
-    assert "145" not in late.text
+    assert "145" not in late.json()["message"]  # không soát request_id vì là chuỗi ngẫu nhiên
     assert app.sql("SELECT count(*) FROM chat_messages WHERE role = 'assistant'") == [(0,)]
     assert app.today_stats()["questions"] == 0
 

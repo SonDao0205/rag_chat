@@ -59,7 +59,7 @@ Cột cuối chỉ ghi phần đã kiểm. "Mô hình giả" nghĩa là chỉ ch
 - Ngữ cảnh chấm lấy từ `citations[].excerpt`: chỉ gồm đoạn được trích, mỗi đoạn cắt ở khoảng 300 ký tự. Đây không phải ngữ cảnh truy xuất đã đưa cho Generator, nên Faithfulness và Context Precision/Recall có thể lệch đáng kể.
 - Độ trễ đo trong tiến trình qua `TestClient`, tuần tự; không phải HTTP đầu cuối.
 - Token ước lượng bằng số ký tự / 3, không phải usage của nhà cung cấp.
-- `evaluation/thresholds.py` không có cổng cho tỷ lệ từ chối nhầm; phải đọc giá trị trong báo cáo và so với mốc < 10%.
+- Cổng tỷ lệ từ chối nhầm dùng mốc < 10%, gắn nhãn "(đề xuất)" trong báo cáo vì mốc này còn chờ chốt.
 - `RagasJudge` mới khởi tạo được ngoại tuyến, chưa chấm lần nào.
 - Lỗi đã sửa ngày 2026-12-24: chế độ thật truyền `auth_jwt_secret` kiểu `str` nên app không khởi động được. Sửa trong `evaluation/harness.py`, có ca hồi quy trong `evaluation/tests/test_end_to_end_mock.py`.
 
@@ -96,4 +96,3 @@ Xem `docs-ops/RUNBOOK.md`: khởi động, sao lưu (dừng backend vài giây),
 - Bản phục hồi thử bằng mô hình giả; chưa thử với API và bge-m3 thật, chưa thử Docker.
 - Không thể mở rộng nhiều tiến trình mà không đổi thiết kế giới hạn tốc độ.
 - README (Python 3.13) và tài liệu (3.10+) lệch nhau.
-- Ca e2e `test_qua_han_20_giay_tra_504` chập chờn: `assert "145" not in late.text` có thể trùng chuỗi con trong `request_id` ngẫu nhiên (đã xảy ra một lần ngày 2026-12-24, chạy lại đạt). Chưa sửa vì ngoài phạm vi; đề xuất kiểm trên `message` thay vì toàn bộ thân phản hồi.

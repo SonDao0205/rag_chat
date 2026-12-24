@@ -52,6 +52,7 @@ def gate_values(
         "context_recall": quality["context_recall"].value,
         "citation_accuracy": citation["accuracy"] if citation else None,
         "correct_refusal_rate": behavior["correct_refusal"]["rate"],
+        "false_refusal_rate": behavior["false_refusal_rate"],
         "latency_p50_direct_s": latency["direct"]["p50_s"],
         "latency_p95_all_s": latency["all"]["p95_s"],
         "error_rate": errors["error_rate"],
@@ -72,6 +73,8 @@ def unmeasured_reasons(
         )
     if behavior["correct_refusal"]["rate"] is None:
         reasons["correct_refusal_rate"] = "bộ dữ liệu không có mẫu cần từ chối"
+    if behavior["false_refusal_rate"] is None:
+        reasons["false_refusal_rate"] = "bộ dữ liệu không có mẫu cần trả lời"
     if latency["direct"]["p50_s"] is None:
         reasons["latency_p50_direct_s"] = "không có mẫu direct để đo độ trễ"
     if latency["all"]["p95_s"] is None:
@@ -142,7 +145,7 @@ def _gate_row(gate: Mapping[str, Any]) -> str:
     return f"| {gate['label']} | {shown} | {gate['op']} {limit_text}{note} | {mark} |"
 
 
-PERCENT_KEYS = {"citation_accuracy", "correct_refusal_rate", "error_rate"}
+PERCENT_KEYS = {"citation_accuracy", "correct_refusal_rate", "false_refusal_rate", "error_rate"}
 
 
 def render_markdown(report: Mapping[str, Any]) -> str:
